@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-lunation
 category: developer
 name: Lunation
-version: "2.27.0"
+version: "2.28.0"
 tagline: The plan as a document you and your agents share
 description: >-
   Lunation is where you and your agents plan, and where you decide. The start
@@ -56,11 +56,9 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Lunation 2.27.0. One rule now says what holds a Work back. Your Unclear, your open objection or
-  your "Not right" on a design an agent wrote stops the Work under it, fix design or not, also after
-  another agent reviewed it as sound. An open objection on a requirement or on a design you wrote
-  holds the Work until you settle it. Agents no longer object to each other's designs: they review
-  them, and one reviewer's "unsound" stands until the design is rewritten. Your plan data stays.
+  Lunation 2.28.0. Nothing changes in what you see. Lunation now stores its plan with the database
+  built into Node instead of a separate driver, so the image carries no native module any more. Your
+  existing plan file opens as it is; your plan data stays.
 icon: https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-lunation/icon.png
 submitter: Bitsperity
 submission: https://github.com/Bitsperitybtc/umbrel-community-app-store
