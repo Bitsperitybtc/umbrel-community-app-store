@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# umbreld runs this on the host before the containers start (install, start, update).
+# It only creates what is missing and fixes owners. It never touches runtime data.
+set -euo pipefail
+
+d="${APP_DATA_DIR:?APP_DATA_DIR is not set}"
+# The image runs as `node` (node:22-bookworm-slim, uid 1000).
+uid=1000
+gid=1000
+
+# Docker would create a missing mount point as root, and then the runner could not write into it.
+mkdir -p "$d/data/workspaces" "$d/data/logs"
+chown "$uid:$gid" "$d/data/workspaces" "$d/data/logs"
+# The store holds transcripts and the keys of the pairings (data/logs/nostr).
+chmod 700 "$d/data/logs"

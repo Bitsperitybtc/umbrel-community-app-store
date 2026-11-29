@@ -1,0 +1,93 @@
+manifestVersion: 1
+id: bitsperity-weaver
+category: developer
+name: Weaver
+version: "0.1.0"
+tagline: Builds what you decide in Lunation
+description: >-
+  Weaver is a forest of five agents on the Canopy runtime. The owner plans and
+  decides in Lunation; Weaver derives the work below those decisions, builds it,
+  has it checked by an agent that did not write it, merges it, updates the app
+  and checks it live. It asks the owner only in Lunation, at
+  http://bitsperity-lunation_web_1:8080.
+
+
+  The keys are App Settings: the token the model driver asks for, the control
+  and the observe token, each agent's own Lunation token, the keys of the five
+  agents, the ids of the GitHub App Weaver pushes as, and the address and token
+  of this Umbrel's MCP server, and the GitHub App's private key. Until every one
+  is set the runner stops and says which one is missing.
+
+
+  The agents sign through the Moonstone app; pair the five identities once in
+  Forester (Identities). Weaver has no pages of its own: this port answers the
+  read-only observe API, only to the observe token, and Forester, its own app,
+  shows the forest. Forester's entry for Weaver needs both tokens: observeToken
+  and controlToken.
+releaseNotes: >-
+  Weaver 0.1.0 is the first package: the planner plans, the builder builds, the checker checks, the fixer brings
+  each pull request to a merge, and the merger merges, on Canopy 3.8.5. What Weaver does in which Area is
+  .weaver.json in the repository it keeps. Run one Weaver per repository: do not start this one while another
+  Weaver (such as one on a laptop) works on the same repository.
+developer: Bitsperity
+website: https://github.com/Bitsperitybtc/bitsperity
+dependencies:
+  - bitsperity-lunation
+  - bitsperity-moonstone
+repo: https://github.com/Bitsperitybtc/bitsperity
+support: https://github.com/Bitsperitybtc/bitsperity/issues
+# Observe UI. Check the host port is free on the Umbrel before install.
+port: 8786
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+icon: https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-weaver/icon.png
+submitter: Bitsperity
+submission: https://github.com/Bitsperitybtc/umbrel-community-app-store
+environment:
+  - name: CLAUDE_CODE_OAUTH_TOKEN
+    services: [runner]
+    note: "The credential of the model driver that canopy.yaml names."
+  - name: CANOPY_CONTROL_TOKEN
+    services: [runner]
+    note: "Token of the control API. Choose one and give Forester the same value (controlToken of its forest entry); without it the runner does not start."
+  - name: CANOPY_OBSERVE_TOKEN
+    services: [runner, observe]
+    note: "Token of the observe API, different from the control token. Choose one and give Forester the same value (observeToken of its forest entry). The observe service answers only to it, and the runner reads what a Work cost with it; neither starts without it."
+  - name: LUNATION_TOKEN_PLANNER
+    services: [runner]
+    note: "The planner's own Lunation MCP token (Lunation, Agents, Add agent). What the planner writes is written under its key."
+  - name: LUNATION_TOKEN_BUILDER
+    services: [runner]
+    note: "The builder's own Lunation MCP token. It takes Work, asks the owner and writes Evidence under the builder's key."
+  - name: LUNATION_TOKEN_CHECKER
+    services: [runner]
+    note: "The checker's own Lunation MCP token. It reads the Work of a pull request, writes the result of a check and answers the live check under the checker's key."
+  - name: LUNATION_TOKEN_MERGER
+    services: [runner]
+    note: "The merger's own Lunation MCP token. It says at the Work that its pull request is merged."
+  - name: LUNATION_TOKEN_TESTER
+    services: [runner]
+    note: "The tester's own Lunation MCP token. The tester is switched off, and the runner still does not start without it."
+  - name: LUNATION_TOKEN_READER
+    services: [runner]
+    note: "The token of the read-only agent \"Weaver Reader\" (Lunation, Agents, Add agent, \"may only read\"). The live check and the reproduction read the live plan with it; Lunation refuses every write it signs."
+  - name: WEAVER_APP_ID
+    services: [runner]
+    note: "The id of the GitHub App Weaver pushes, opens pull requests and merges as."
+  - name: WEAVER_APP_INSTALLATION_ID
+    services: [runner]
+    note: "The id of that App's installation on the organisation."
+  - name: WEAVER_APP_KEY
+    services: [runner]
+    note: "The GitHub App's private key as one line: the base64 of its .pem file (base64 -w0 key.pem). The runner writes it to a file only it reads; without it Weaver cannot clone the repository."
+  - name: WEAVER_AGENT_KEYS
+    services: [runner]
+    note: "The keys of the five agents (planner, builder, checker, merger, tester), as npub or hex, separated by commas. Weaver does not wake for what they wrote."
+  - name: UMBREL_MCP_URL
+    services: [runner]
+    note: "This Umbrel's MCP server as a container reaches it: http://<the Umbrel's IP address>/mcp (a container does not resolve umbrel.local). Its host is also the name the live check and the tester open the apps under."
+  - name: UMBREL_MCP_TOKEN
+    services: [runner]
+    note: "The token of this Umbrel's MCP server (umbrelOS, Settings, MCP). The merger updates apps with it and reads their logs; no model is given it."
