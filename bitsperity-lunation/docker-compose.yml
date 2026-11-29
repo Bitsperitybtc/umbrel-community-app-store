@@ -13,7 +13,7 @@ services:
   web:
     # Multi-arch (linux/amd64 + linux/arm64) build of the lunation/v2.12.1 tag. Tag only here; the community-store copy adds the digest.
     # It never runs ahead of package.json.
-    image: ghcr.io/bitsperitybtc/lunation:2.28.2@sha256:fbf28cbede14576d3c031e939c3f55f90aa470aa8f3d4ff0c96071acebdaa798
+    image: ghcr.io/bitsperitybtc/lunation:2.28.3@sha256:1770bf20bf73cc2965cc1ec8c3c4df89c13d51018a7f5b450ad105ca1f37c65c
     restart: on-failure
     stop_grace_period: 1m
     init: true
