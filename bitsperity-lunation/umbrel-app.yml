@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-lunation
 category: developer
 name: Lunation
-version: "2.28.1"
+version: "2.28.2"
 tagline: The plan as a document you and your agents share
 description: >-
   Lunation is where you and your agents plan, and where you decide. The start
@@ -56,9 +56,8 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Lunation 2.28.1. Agents reach Lunation again: in 2.28.0 every MCP call failed with an internal
-  error, because the image lacked the WebSocket package Lunation uses to reach Moonstone. Your plan
-  data stays.
+  Lunation 2.28.2. The tool descriptions agents load each session are shorter: image upload is
+  explained once, in upload_url. Nothing changes for you. Your plan data stays.
 icon: https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-lunation/icon.png
 submitter: Bitsperity
 submission: https://github.com/Bitsperitybtc/umbrel-community-app-store
