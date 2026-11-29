@@ -19,7 +19,7 @@ services:
 
   web:
     # Multi-arch (linux/amd64 + linux/arm64). Tag only here; the community-store copy adds the digest.
-    image: ghcr.io/bitsperitybtc/forester:3.8.4@sha256:08dcbae3c86aeced8af110bb3a65e2316fbcac52b2e3be5056a7f7058ffb9cd1
+    image: ghcr.io/bitsperitybtc/forester:3.8.5@sha256:37f848be87b3f2a4e9c6c54b5dd9ab803118cd73d8806225027cda118270bb20
     restart: on-failure
     stop_grace_period: 1m
     init: true
@@ -59,6 +59,8 @@ services:
         printf '%s\n' "$$control" | grep -Eq '^https?://[^[:space:]'\''"]+$$'
         test -n "$$token"
         printf 'forests:\n  - observeUrl: %s\n    controlUrl: %s\n    controlToken: CANOPY_CONTROL_TOKEN\n' "$$observe" "$$control" > /tmp/forests.yaml
+        # A forest whose observe API answers only to a token (Weaver) needs it too; an open one (Spero) needs none.
+        if [ -n "$${CANOPY_OBSERVE_TOKEN:-}" ]; then printf '    observeToken: CANOPY_OBSERVE_TOKEN\n' >> /tmp/forests.yaml; fi
         export CANOPY_STUDIO_FORESTS=/tmp/forests.yaml
         exec node build
     healthcheck:

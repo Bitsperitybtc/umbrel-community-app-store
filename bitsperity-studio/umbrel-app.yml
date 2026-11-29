@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-studio
 category: developer
 name: Forester
-version: "3.8.4"
+version: "3.8.5"
 tagline: See what a Canopy forest is doing
 description: >-
   Forester is the window onto a Canopy forest. It shows what each agent is doing,
@@ -31,11 +31,10 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Forester 3.8.4. The MCP overview counts every call of the day instead of the newest thousand and, for one
-  agent, shows only that agent's instances. Now says what an agent between calls is doing and since when each
-  one is in its state. Cost rows match the grouping asked for and add up to the total, and calls without a
-  known price are marked on every row. Detailed event lists read like the short ones, and cancelling a call
-  the forest does not have says so. Every tool says that an agent is one of the forest's, not the caller.
+  Forester 3.8.5, on Canopy 3.8.5, the runtime Weaver 0.1.0 runs on. A new App Setting takes the forest's
+  observe token, for a forest such as Weaver whose observe API answers only to it. A forest's
+  tree that changed takes up only the round that was running, signed requests to a forest are checked with Kit,
+  and a forest's own MCP server command is found next to the forest. Your forests and their records stay.
 icon: https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/23f309215c92891a1a6b9102109992e0f4bc1250/bitsperity-studio/icon.png
 submitter: Bitsperity
 submission: https://github.com/Bitsperitybtc/umbrel-community-app-store
@@ -48,6 +47,10 @@ environment:
     services: [web]
     default: http://127.0.0.1:8788
     note: "Control API of the forest, as this container dials it, for example http://bitsperity-spero_runner_1:8788."
+  - name: CANOPY_OBSERVE_TOKEN
+    services: [web]
+    default: ""
+    note: "The forest's observe token, when its observe API answers only to one (Weaver does). Leave it empty for a forest whose observe API is open (Spero)."
   - name: CANOPY_CONTROL_TOKEN
     services: [web]
     default: change-me
