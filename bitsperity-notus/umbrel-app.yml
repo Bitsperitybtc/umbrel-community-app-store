@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-notus
 category: finance
 name: Notus
-version: "3.8.3"
+version: "3.8.4"
 tagline: Financial news intelligence for Spero
 description: >-
   Notus collects market news, prices and fundamentals into Postgres, scores
@@ -14,12 +14,9 @@ description: >-
   Secrets live in ${APP_DATA_DIR}/notus.env (mode 600), never in this package.
   The paper writer is off until the compose sets it on.
 releaseNotes: >-
-  Notus 3.8.3. The paper account now holds exactly what your theses say. Per symbol it keeps the
-  quantity of the armed theses; every other share is sold at the market on the next run, after its
-  open orders are canceled: shares bought by hand or before Notus under a thesis that is ready but not
-  armed, broken, retired or a draft, and shares of a symbol with no thesis at all. A thesis that is
-  still incomplete leaves its symbol alone, and a position the broker cannot trade is ignored. Your
-  data stays.
+  Notus 3.8.4. A held position keeps its stop and target when its levels move while the market is
+  closed. Before, the broker could refuse the new pair right after the old one was canceled, and
+  the position then stayed without a stop until its levels were written again. Your data stays.
 developer: Bitsperity
 website: https://github.com/Bitsperitybtc/notus
 dependencies: []
