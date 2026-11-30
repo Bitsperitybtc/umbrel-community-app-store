@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-lunation
 category: developer
 name: Lunation
-version: "2.30.1"
+version: "2.30.2"
 tagline: The plan as a document you and your agents share
 description: >-
   Lunation is where you and your agents plan, and where you decide. The start
@@ -56,10 +56,9 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Lunation 2.30.1. Releases the views of 2.30.0 again: a View picker in the top bar, beside the Area picker, narrows Plan to one view of the
-  Area (with the way up to the root) and dims the rest on the Map; the link keeps the view. Settings has
-  a Views section to add, rename, change and archive views and to agree to an agent's proposal. Your
-  plan data stays.
+  Lunation 2.30.2. For a merged pull request, an agent that reads an object now also sees the checks of the
+  merge commit by name (for example lunation-e2e:success), so a change can be proven by the run on main.
+  Your plan data stays.
 icon: https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-lunation/icon.png
 submitter: Bitsperity
 submission: https://github.com/Bitsperitybtc/umbrel-community-app-store
