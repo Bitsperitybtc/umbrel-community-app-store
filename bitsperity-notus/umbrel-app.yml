@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-notus
 category: finance
 name: Notus
-version: "3.9.0"
+version: "3.9.1"
 tagline: Financial news intelligence for Spero
 description: >-
   Notus collects market news, prices and fundamentals into Postgres, scores
@@ -14,13 +14,10 @@ description: >-
   Secrets live in ${APP_DATA_DIR}/notus.env (mode 600), never in this package.
   The paper writer is off until the compose sets it on.
 releaseNotes: >-
-  Notus 3.9.0. Portfolio gets the tabs Readout, Target, Judgments and Decisions: how the book did per
-  trading day, the book the thesis graph asks for under a floor budget of 20 % below its highest close,
-  a judgment for every closed bet, and the weekly decisions an agent writes. A new Book Guard checks every
-  five minutes in market hours that each bet's shares sit under a resting stop and nothing unplanned is
-  held, repairs what it can and tells you in one thread per symbol what it could not. Any US stock or ETF
-  can be traded, never crypto or options. In decision mode the money outside the bets is parked in SGOV.
-  Three new tables are added on start; your data stays.
+  Notus 3.9.1 gets ready for a new paper account. Notus now remembers which Alpaca account each order and
+  fill came from and shows only the account its keys belong to. When you change the keys, the new account
+  starts with a clean book, and the old account's orders and fills stay in the database as an archive.
+  Three columns are added on start; your data stays.
 developer: Bitsperity
 website: https://github.com/Bitsperitybtc/notus
 dependencies: []
