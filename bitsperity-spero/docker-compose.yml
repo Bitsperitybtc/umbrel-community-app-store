@@ -26,8 +26,8 @@ services:
       APP_PORT: "8787"
 
   runner:
-    # Multi-arch (linux/amd64 + linux/arm64) spero:2.0.1, which runs on canopy:3.9.0. Tag only here; the community-store copy adds the digest.
-    image: ghcr.io/bitsperitybtc/spero:2.0.1@sha256:d4fe51f0e7b26007c87ec3b90e4716a5534f36e93e0a30fb91dccbc492eea6d1
+    # Multi-arch (linux/amd64 + linux/arm64) spero:2.1.0, which runs on canopy:3.9.0. Tag only here; the community-store copy adds the digest.
+    image: ghcr.io/bitsperitybtc/spero:2.1.0@sha256:029ea891f30d557773987ecebda8c12072e3fb56c3d7bd3baee6e42879956887
     restart: unless-stopped
     stop_grace_period: 1m
     init: true
@@ -48,7 +48,7 @@ services:
     mem_limit: 4g
 
   observe:
-    image: ghcr.io/bitsperitybtc/spero:2.0.1@sha256:d4fe51f0e7b26007c87ec3b90e4716a5534f36e93e0a30fb91dccbc492eea6d1
+    image: ghcr.io/bitsperitybtc/spero:2.1.0@sha256:029ea891f30d557773987ecebda8c12072e3fb56c3d7bd3baee6e42879956887
     restart: unless-stopped
     init: true
     # observe-http binds loopback by default; app_proxy needs 0.0.0.0.

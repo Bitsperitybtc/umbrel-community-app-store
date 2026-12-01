@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-spero
 category: finance
 name: Spero
-version: "2.0.1"
+version: "2.1.0"
 tagline: Research forest on Canopy
 description: >-
   Spero is a research forest on the Canopy runtime, built around one weekly
@@ -21,10 +21,14 @@ description: >-
   send the owners Nostr direct messages, signed by the Moonstone app; pair the
   identities once in Forester (Identities). Forester is its own app.
 releaseNotes: >-
-  Spero 2.0.1 names its forest Spero again, as before 2.0.0, so Forester keeps the forest's address and every
-  grant on it. The observe service needs CANOPY_OBSERVE_TOKEN, and Forester the same value. Spero 2's
-  identities are paired in Forester (Identities): Spero Committee, Spero Watcher, Spero Research, Spero Judge
-  and Spero Graph.
+  Spero 2.1.0 writes the thesis graph with open scenarios: as many independent developments as the
+  research carries, each with its own chance, without a rule on their sum; a scenario the world has
+  moved past is retired soon. Every scenario of chance 0.5 or more that carries allocations is hedged.
+  A thesis changes only with a reason from this week's research, which Notus logs with it, and what the
+  research changed is changed. A thesis whose horizon ran out, or that no research of the last two weeks
+  carries, is retired or rewritten. Bitcoin only through an ETF; a crypto symbol is refused. A plan or a
+  committee answer refused by these rules is handed back to the model once with the reasons before the
+  week goes without it.
 developer: Bitsperity
 website: https://github.com/Bitsperitybtc/bitsperity
 dependencies:
