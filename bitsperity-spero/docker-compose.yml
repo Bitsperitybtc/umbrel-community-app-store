@@ -12,9 +12,11 @@
 # http://bitsperity-notus_web_1:8096.
 # Forester is its own app (bitsperity-studio): it reads http://bitsperity-spero_observe_1:8787 and controls
 # http://bitsperity-spero_runner_1:8788 with the same CANOPY_CONTROL_TOKEN.
-# The vault is the folder of the Notus app (data/vault), so what Spero writes shows in Notus at once.
-# Steer and notify are on. Nostr signs through the Moonstone app; pair the identities in Forester (Identities).
-# The vault push is off.
+# The vault is the folder of the Notus app (data/vault): the research records Spero writes under weekly/research/
+# show in Notus at once. Nostr signs through the Moonstone app; pair the identities in Forester (Identities).
+#
+# Spero 2's store is data/state and its workspaces data/work. Spero 1's (data/logs, data/workspaces) stay on disk
+# untouched, as its archive; nothing mounts them any more.
 version: "3.7"
 
 services:
@@ -24,43 +26,29 @@ services:
       APP_PORT: "8787"
 
   runner:
-    # Multi-arch (linux/amd64 + linux/arm64) spero:1.4.3, which runs on canopy:3.8.4. Tag only here; the community-store copy adds the digest.
-    image: ghcr.io/bitsperitybtc/spero:1.4.3@sha256:d0e534be539663d094e5aadf9881e8b5b8e30ab036ff4b34fa4e44be1674b8bb
+    # Multi-arch (linux/amd64 + linux/arm64) spero:2.0.0, which runs on canopy:3.9.0. Tag only here; the community-store copy adds the digest.
+    image: ghcr.io/bitsperitybtc/spero:2.0.0@sha256:9ccb00506f60050982bf14a8181575527e33095c0378104fee5e32a0d8e64a90
     restart: unless-stopped
     stop_grace_period: 1m
     init: true
     environment:
       NOTUS_URL: http://bitsperity-notus_web_1:8096
-      # The Notus address the owner opens; the comment links in the owner's direct messages point there.
-      NOTUS_PUBLIC_URL: http://umbrel.local:8796
       # Forester dials the control port from its own container; serve refuses this bind without CANOPY_CONTROL_TOKEN.
       CANOPY_CONTROL_HOST: 0.0.0.0
       # The Moonstone app on this Umbrel signs for the identities; each is paired once in Forester (Identities).
       MOONSTONE_URL: http://bitsperity-moonstone_signer_1:8740
       MOONSTONE_RELAYS: ws://bitsperity-moonstone_relay_1:8080
       VAULT_DIR: /vault
-      VAULT_GIT_PUSH: "0"
-      # Named because the forest's env list is closed; neither is read while the push is off.
-      VAULT_GIT_BRANCH: main
-      VAULT_GIT_SSH_KEY: /state/vault-deploy-key
-      CASH_STATE_DIR: /state
-      CASH_WORK_DIR: /work
-      CASH_LIVE_KINDS: hunt,depth
-      CASH_STEER_LIVE: "1"
-      CASH_NOTIFY_SEND: "1"
-      CASH_HUNT_MAX_RUNS: "5"
-      CASH_HYGIENE_MAX_RUNS: "5"
     volumes:
-      - ${APP_DATA_DIR}/data/workspaces:/work
-      - ${APP_DATA_DIR}/data/logs:/state
+      - ${APP_DATA_DIR}/data/work:/work
+      - ${APP_DATA_DIR}/data/state:/state
       # One vault on the Umbrel: the folder Notus reads and shows. Spero writes it; Notus only indexes it.
       - ${APP_DATA_DIR}/../bitsperity-notus/data/vault:/vault
-      - ${APP_DATA_DIR}/../bitsperity-notus/data/vault:/work/cash/vault:ro
     # Image HEALTHCHECK stays on: it polls the serve control port on this container's loopback.
     mem_limit: 4g
 
   observe:
-    image: ghcr.io/bitsperitybtc/spero:1.4.3@sha256:d0e534be539663d094e5aadf9881e8b5b8e30ab036ff4b34fa4e44be1674b8bb
+    image: ghcr.io/bitsperitybtc/spero:2.0.0@sha256:9ccb00506f60050982bf14a8181575527e33095c0378104fee5e32a0d8e64a90
     restart: unless-stopped
     init: true
     # observe-http binds loopback by default; app_proxy needs 0.0.0.0.
@@ -68,11 +56,11 @@ services:
     environment:
       CANOPY_FOREST: /policy
       # The Now view and /metrics read every fact of the running run; 256 MB (Node's default under
-      # 512m) no longer holds Spero's store. Until that view reads less, it gets 1 GB.
+      # 512m) did not hold Spero 1's store. Until that view reads less, it gets 1 GB.
       NODE_OPTIONS: --max-old-space-size=1024
     volumes:
       # Not :ro: observe opens events.sqlite (WAL) and gets "attempt to write a readonly database" on a ro mount.
-      - ${APP_DATA_DIR}/data/logs:/state
+      - ${APP_DATA_DIR}/data/state:/state
     # The image HEALTHCHECK targets the runner port 8788, which observe does not serve.
     healthcheck:
       disable: true
