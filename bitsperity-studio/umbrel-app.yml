@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-studio
 category: developer
 name: Forester
-version: "3.8.5"
+version: "3.9.0"
 tagline: See what a Canopy forest is doing
 description: >-
   Forester is the window onto a Canopy forest. It shows what each agent is doing,
@@ -31,10 +31,10 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Forester 3.8.5, on Canopy 3.8.5, the runtime Weaver 0.1.0 runs on. A new App Setting takes the forest's
-  observe token, for a forest such as Weaver whose observe API answers only to it. A forest's
-  tree that changed takes up only the round that was running, signed requests to a forest are checked with Kit,
-  and a forest's own MCP server command is found next to the forest. Your forests and their records stay.
+  Forester 3.9.0, on Canopy 3.9.0. Nothing changes in what you see. A forest's facts of one step are stored
+  together, so a restart leaves no half step behind; a full disk no longer stops a forest; wrong numbers and
+  parameters are refused with their name instead of being ignored; and an owner's approval over Nostr
+  decides only the request it answers. Your forests and their records stay.
 icon: https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/23f309215c92891a1a6b9102109992e0f4bc1250/bitsperity-studio/icon.png
 submitter: Bitsperity
 submission: https://github.com/Bitsperitybtc/umbrel-community-app-store
