@@ -11,9 +11,9 @@ services:
       PROXY_AUTH_BLACKLIST: "/mcp-token"
 
   web:
-    # Multi-arch (linux/amd64 + linux/arm64) build of the lunation/v2.12.1 tag. Tag only here; the community-store copy adds the digest.
+    # Multi-arch (linux/amd64 + linux/arm64) build of the tag on the image line. Tag only here; the community-store copy adds the digest.
     # It never runs ahead of package.json.
-    image: ghcr.io/bitsperitybtc/lunation:2.30.2@sha256:c9707138a710dfbc5f969756ee637c88f50dc6d229e0373ae037ec3d3f5c19e1
+    image: ghcr.io/bitsperitybtc/lunation:2.30.3@sha256:05de0b154beb085cf92cd00a2a89beac9c635a60c5037b2e67e31a7772858e26
     restart: on-failure
     stop_grace_period: 1m
     init: true
@@ -24,7 +24,7 @@ services:
     environment:
       HOST: 0.0.0.0
       PORT: "8080"
-      # New file for the v1.1 model. The v0.2.x database stays where it is, untouched.
+      # New file for the current model. The older database stays where it is, untouched.
       LUNATION_DB: /data/lunation-v1.sqlite
       # The app backs up here every night at 03:00 (Europe/Berlin) and keeps 7 daily, 4 weekly, 12 monthly.
       LUNATION_BACKUP_DIR: /backups
@@ -34,7 +34,7 @@ services:
       MOONSTONE_URL: http://${DEVICE_DOMAIN_NAME}:8740
       MOONSTONE_RELAYS: ws://bitsperity-moonstone_relay_1:8080
       # The browser reaches the same Moonstone on the host it loaded Lunation from: UI on this
-      # port, mailbox at /mailbox on it (Moonstone 0.3.4 or later). So umbrel.local, the IP and a
+      # port, mailbox at /mailbox on it (a Moonstone that serves it). So umbrel.local, the IP and a
       # Tailscale name all work; the container name above does not resolve in a browser.
       MOONSTONE_BROWSER_PORT: "8740"
       # Owner keys (npub or hex, comma-separated): they always write, and their statements count
