@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-lunation
 category: developer
 name: Lunation
-version: "2.32.1"
+version: "2.33.0"
 tagline: The plan as a document you and your agents share
 description: >-
   Lunation is where you and your agents plan, and where you decide. The start
@@ -56,8 +56,8 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Lunation 2.32.1. The end-to-end test now proves that the header, the Plan and the MCP needs-you lines name the same
-  places. Nothing changes for you. Your plan data stays.
+  Lunation 2.33.0. Agents are offered free Work in the order of your plan: earliest deadline first, then in the order
+  the Plan shows it, so moving Work in the Plan moves it in their list. Your plan data stays.
 icon: https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-lunation/icon.png
 submitter: Bitsperity
 submission: https://github.com/Bitsperitybtc/umbrel-community-app-store
