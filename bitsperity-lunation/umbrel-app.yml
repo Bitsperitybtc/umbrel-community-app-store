@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-lunation
 category: developer
 name: Lunation
-version: "2.36.0"
+version: "2.37.0"
 tagline: The plan as a document you and your agents share
 description: >-
   Lunation is where you and your agents plan, and where you decide. The start
@@ -56,8 +56,9 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Lunation 2.36.0. Work marked needs_agree is not offered or handed to an agent until you agree to its current text;
-  plan shows it as waiting for your Agree. Your plan data stays.
+  Lunation 2.37.0. On the Plan and in the sidebar, Work marked needs_agree shows "waits for your Agree to start" with an
+  "Agree and start" button; a requirement or design with such Work below it offers "Agree to start all N Work below".
+  Held Work is no card on Review, and the header counts it among what waits for you. Your plan data stays.
 icon: https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-lunation/icon.png
 submitter: Bitsperity
 submission: https://github.com/Bitsperitybtc/umbrel-community-app-store
