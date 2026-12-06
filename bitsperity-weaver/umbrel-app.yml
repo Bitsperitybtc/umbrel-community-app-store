@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.1.0"
+version: "0.1.1"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -12,7 +12,7 @@ description: >-
   http://bitsperity-lunation_web_1:8080.
 
 
-  The keys are App Settings: the token the model driver asks for, the control
+  The keys are App Settings: the API key and the plan token the models run on, the control
   and the observe token, each agent's own Lunation token, the keys of the five
   agents, the ids of the GitHub App Weaver pushes as, and the address and token
   of this Umbrel's MCP server, and the GitHub App's private key. Until every one
@@ -20,12 +20,12 @@ description: >-
 
 
   The agents sign through the Moonstone app; pair the five identities once in
-  Forester (Identities). Weaver has no pages of its own: this port answers the
-  read-only observe API, only to the observe token, and Forester, its own app,
-  shows the forest. Forester's entry for Weaver needs both tokens: observeToken
-  and controlToken.
+  Forester (Identities). The app's page shows what Weaver does and steers
+  nothing. Only the owners named in WEAVER_OWNERS get in; they sign in with
+  Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
+  needs both tokens: observeToken and controlToken.
 releaseNotes: >-
-  Weaver 0.1.0 is the first package: the planner plans, the builder builds, the checker checks, the fixer brings
+  Weaver 0.1.1: before the planner asks how to fix a reproduced observation, or files a Work of its own accord, it judges whether that is worth doing. An intended observation gets the recommended answer "Leave as is, it is intended" with the reason; a Work not worth doing is not filed. Weaver 0.1.0 was the first package: the planner plans, the builder builds, the checker checks, the fixer brings
   each pull request to a merge, and the merger merges, on Canopy 3.8.5. What Weaver does in which Area is
   .weaver.json in the repository it keeps. Run one Weaver per repository: do not start this one while another
   Weaver (such as one on a laptop) works on the same repository.
@@ -36,7 +36,7 @@ dependencies:
   - bitsperity-moonstone
 repo: https://github.com/Bitsperitybtc/bitsperity
 support: https://github.com/Bitsperitybtc/bitsperity/issues
-# Observe UI. Check the host port is free on the Umbrel before install.
+# The web front end (service web). Check the host port is free on the Umbrel before install.
 port: 8786
 gallery: []
 path: ""
@@ -46,15 +46,22 @@ icon: https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store
 submitter: Bitsperity
 submission: https://github.com/Bitsperitybtc/umbrel-community-app-store
 environment:
+  - name: ANTHROPIC_API_KEY
+    services: [runner]
+    note: "An API key of the account whose credit the models use first (the monthly API credit of the Claude plan). Turn off its auto-reload in the Console, or the calls go on at the card's expense instead of moving to the plan."
   - name: CLAUDE_CODE_OAUTH_TOKEN
     services: [runner]
-    note: "The credential of the model driver that canopy.yaml names."
+    note: "The token of claude setup-token: the Claude plan, which the models run on once the API has no credit left."
   - name: CANOPY_CONTROL_TOKEN
     services: [runner]
     note: "Token of the control API. Choose one and give Forester the same value (controlToken of its forest entry); without it the runner does not start."
   - name: CANOPY_OBSERVE_TOKEN
-    services: [runner, observe]
-    note: "Token of the observe API, different from the control token. Choose one and give Forester the same value (observeToken of its forest entry). The observe service answers only to it, and the runner reads what a Work cost with it; neither starts without it."
+    services: [runner, observe, web]
+    note: "Token of the observe API, different from the control token. Choose one and give Forester the same value (observeToken of its forest entry). The observe service answers only to it, the runner reads what a Work cost with it, and the app's page reads Weaver with it; runner and observe do not start without it."
+  - name: WEAVER_OWNERS
+    services: [web]
+    default: npub1r22hluhx79hymaa3g83lhd43d75lhuyh0pgt3v46vvv5vpsmtvusegap9v
+    note: "Owner keys, npub or hex, comma-separated. Only they can open the app's page; they sign in with Moonstone. With none the page does not start."
   - name: LUNATION_TOKEN_PLANNER
     services: [runner]
     note: "The planner's own Lunation MCP token (Lunation, Agents, Add agent). What the planner writes is written under its key."
@@ -71,17 +78,17 @@ environment:
     services: [runner]
     note: "The tester's own Lunation MCP token. The tester is switched off, and the runner still does not start without it."
   - name: LUNATION_TOKEN_READER
-    services: [runner]
-    note: "The token of the read-only agent \"Weaver Reader\" (Lunation, Agents, Add agent, \"may only read\"). The live check and the reproduction read the live plan with it; Lunation refuses every write it signs."
+    services: [runner, web]
+    note: "The token of the read-only agent \"Weaver Reader\" (Lunation, Agents, Add agent, \"may only read\"). The live check and the reproduction read the live plan with it, and the app's page reads Work and questions with it; Lunation refuses every write it signs."
   - name: WEAVER_APP_ID
-    services: [runner]
-    note: "The id of the GitHub App Weaver pushes, opens pull requests and merges as."
+    services: [runner, web]
+    note: "The id of the GitHub App Weaver pushes, opens pull requests and merges as. The app's page reads pull requests as it, with a token that may only read."
   - name: WEAVER_APP_INSTALLATION_ID
-    services: [runner]
+    services: [runner, web]
     note: "The id of that App's installation on the organisation."
   - name: WEAVER_APP_KEY
-    services: [runner]
-    note: "The GitHub App's private key as one line: the base64 of its .pem file (base64 -w0 key.pem). The runner writes it to a file only it reads; without it Weaver cannot clone the repository."
+    services: [runner, web]
+    note: "The GitHub App's private key as one line: the base64 of its .pem file (base64 -w0 key.pem). The runner writes it to a file only it reads; without it Weaver cannot clone the repository. The app's page holds it in memory and asks GitHub only for a token that may read."
   - name: WEAVER_AGENT_KEYS
     services: [runner]
     note: "The keys of the five agents (planner, builder, checker, merger, tester), as npub or hex, separated by commas. Weaver does not wake for what they wrote."

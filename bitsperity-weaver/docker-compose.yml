@@ -11,12 +11,17 @@
 # clone the private repository, so no Work is planned, built or checked.
 #
 # Bridge, not host: umbreld puts every service on umbrel_main_network. Containers are
-# <app id>_<service>_1: bitsperity-weaver_runner_1, bitsperity-weaver_observe_1. Lunation is
-# http://bitsperity-lunation_web_1:8080.
+# <app id>_<service>_1: bitsperity-weaver_runner_1, bitsperity-weaver_observe_1, bitsperity-weaver_web_1.
+# Lunation is http://bitsperity-lunation_web_1:8080.
 # The observe API answers only to CANOPY_OBSERVE_TOKEN (every route but /health). The forest asks
 # for that name at start, because the runner reads what a Work cost from the observe service with
-# it (scripts/cost.mjs), so observe never runs open here. The app's own page on the Umbrel is that
-# API behind the Umbrel login: a browser sends no token and reads 401 there.
+# it (scripts/cost.mjs), so observe never runs open here.
+# The app's own page on the Umbrel (port 8786) is the web front end, the service web: what Weaver
+# does, for the owner alone. It has its own sign-in (WEAVER_OWNERS, through Moonstone), so the
+# Umbrel login is switched off for it, as for Lunation. It reads the observe service with the
+# observe token, Lunation with the read-only token LUNATION_TOKEN_READER, and GitHub as the App
+# (WEAVER_APP_KEY) with an installation token it asks for read rights only; it gets no control token,
+# no agent's token, and steers nothing.
 # Forester is its own app (bitsperity-studio): it reads http://bitsperity-weaver_observe_1:8787 and controls
 # http://bitsperity-weaver_runner_1:8788. Its App Settings take both of Weaver's tokens: CANOPY_OBSERVE_TOKEN
 # and CANOPY_CONTROL_TOKEN, the same values as here.
@@ -26,12 +31,14 @@ version: "3.7"
 services:
   app_proxy:
     environment:
-      APP_HOST: bitsperity-weaver_observe_1
-      APP_PORT: "8787"
+      APP_HOST: bitsperity-weaver_web_1
+      APP_PORT: "8785"
+      # No Umbrel login: the web front end lets in only the owners it is told (WEAVER_OWNERS), who sign in with Nostr.
+      PROXY_AUTH_WHITELIST: "*"
 
   runner:
-    # Multi-arch (linux/amd64 + linux/arm64) weaver:0.1.0, which runs on canopy:3.8.5. Tag only here; the community-store copy adds the digest.
-    image: ghcr.io/bitsperitybtc/weaver:0.1.0@sha256:6c581ab127181d15e12cb078e08a3c7cce715d9eec5aaf258b244293a790614c
+    # Multi-arch (linux/amd64 + linux/arm64) weaver:0.1.1, which runs on canopy:3.8.5. Tag only here; the community-store copy adds the digest.
+    image: ghcr.io/bitsperitybtc/weaver:0.1.1@sha256:c503b5f41108fb1765440adb9dd127f4738e61a4c43c522052e657e342b5d12b
     restart: unless-stopped
     stop_grace_period: 1m
     init: true
@@ -55,10 +62,10 @@ services:
     mem_limit: 6g
 
   observe:
-    image: ghcr.io/bitsperitybtc/weaver:0.1.0@sha256:6c581ab127181d15e12cb078e08a3c7cce715d9eec5aaf258b244293a790614c
+    image: ghcr.io/bitsperitybtc/weaver:0.1.1@sha256:c503b5f41108fb1765440adb9dd127f4738e61a4c43c522052e657e342b5d12b
     restart: unless-stopped
     init: true
-    # observe-http binds loopback by default; app_proxy needs 0.0.0.0.
+    # observe-http binds loopback by default; the web service and Forester, in their own containers, need 0.0.0.0.
     # It starts only with its token (an App Setting): without one observe-http would answer
     # everyone on the Umbrel's network.
     command:
@@ -76,3 +83,27 @@ services:
     healthcheck:
       disable: true
     mem_limit: 1g
+
+  web:
+    # Weaver's web front end (apps/weaver-web), multi-arch like the runner's image and released with it:
+    # the same tag as weaver above, always. Tag only here; the community-store copy adds the digest.
+    image: ghcr.io/bitsperitybtc/weaver-web:0.1.1@sha256:87b7ad291afcc42bdf533c085f5ce2e4fa18bccbd61802b65d3c79300ce80fe9
+    restart: unless-stopped
+    init: true
+    environment:
+      # Owner keys (npub or hex, comma-separated): only they get in. App Settings can change it.
+      # With none the app ends at start and its log says so.
+      WEAVER_OWNERS: npub1r22hluhx79hymaa3g83lhd43d75lhuyh0pgt3v46vvv5vpsmtvusegap9v
+      # The browser reaches the Moonstone app on the host it loaded Weaver from: UI on this port,
+      # mailbox at /mailbox on it. So umbrel.local, the IP and a Tailscale name all work.
+      MOONSTONE_BROWSER_PORT: "8740"
+      # It reads Weaver from the observe service above, with its token (an App Setting).
+      CANOPY_OBSERVE_URL: http://bitsperity-weaver_observe_1:8787
+      # Lunation with the read-only token (an App Setting), and the names Lunation shows for Weaver's agents.
+      LUNATION_MCP_URL: http://bitsperity-lunation_web_1:8080/mcp
+      WEAVER_AGENT_NAMES: weaver-planner,weaver-builder,weaver-checker,weaver-merger,weaver-tester
+      # GitHub as Weaver's App (its id, installation and key are App Settings), for WEAVER_REPO, which must name the same
+      # repository as canopy.yaml (workspace.repos): weaver-web does not read that file.
+      WEAVER_REPO: Bitsperitybtc/bitsperity
+    # The image HEALTHCHECK stays on: it asks this container for the sign-in page.
+    mem_limit: 512m
