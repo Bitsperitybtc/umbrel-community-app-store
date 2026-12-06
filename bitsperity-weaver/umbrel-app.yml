@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.1.1"
+version: "0.1.2"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -25,6 +25,10 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
+  Weaver 0.1.2: the checker first says whether a pull request as a whole is worth merging. A no parks it with the
+  reason not-worth and the checker's comment, with no repair, and Weaver closes no pull request itself any more.
+  A Dependabot pull request that bumps a dependency to a new major version waits for the owner.
+
   Weaver 0.1.1: before the planner asks how to fix a reproduced observation, or files a Work of its own accord, it judges whether that is worth doing. An intended observation gets the recommended answer "Leave as is, it is intended" with the reason; a Work not worth doing is not filed. Weaver 0.1.0 was the first package: the planner plans, the builder builds, the checker checks, the fixer brings
   each pull request to a merge, and the merger merges, on Canopy 3.8.5. What Weaver does in which Area is
   .weaver.json in the repository it keeps. Run one Weaver per repository: do not start this one while another
