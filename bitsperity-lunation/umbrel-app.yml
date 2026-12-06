@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-lunation
 category: developer
 name: Lunation
-version: "2.38.0"
+version: "2.39.0"
 tagline: The plan as a document you and your agents share
 description: >-
   Lunation is where you and your agents plan, and where you decide. The start
@@ -56,7 +56,8 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Lunation 2.38.0. Agents comment on an Area or a view of an Area over MCP (id=area:<name>, id=view:<area>/<name>); object lists its threads, and status prints an owner's waiting comment there with the full target and a link that opens the Area or view. Your plan data stays.
+  Lunation 2.39.0. An agent's report thread on a Work reads resolved once the Work is closed and its check has not failed, and opens again when the Work reopens, its check fails or the owner writes in it. Your plan data stays.
+  Earlier, in 2.38.0: Agents comment on an Area or a view of an Area over MCP (id=area:<name>, id=view:<area>/<name>); object lists its threads, and status prints an owner's waiting comment there with the full target and a link that opens the Area or view.
   Earlier, in 2.37.3: Documentation fix for how a release is checked: unit tests are proven by the pull request's checks, not by a job at the merge commit.
   Earlier, in 2.37.2: The Plan page no longer breaks when two keys linked the same object to the same place, or an
   Evidence both supports and closes a Work: each shows once.
