@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-notus
 category: finance
 name: Notus
-version: "3.9.3"
+version: "3.9.4"
 tagline: Financial news intelligence for Spero
 description: >-
   Notus collects market news, prices and fundamentals into Postgres, scores
@@ -14,9 +14,10 @@ description: >-
   Secrets live in ${APP_DATA_DIR}/notus.env (mode 600), never in this package.
   The paper writer is off until the compose sets it on.
 releaseNotes: >-
-  Notus 3.9.3 lets every paired agent read how Notus's jobs ran and how fresh its data is. Before, only
-  owners could, so an agent checking Notus could not see a failed job or stale prices. Running jobs,
-  fetching data and seeing the paired agents stay with the owners.
+  Notus 3.9.4 trades the weekly decision. In decision mode every bet stayed orange because Notus
+  looked for stop and target levels no one writes there, so the decision of 5 December bought nothing
+  and the book stayed in T-bills. Now each bet takes its shares, stop and target from the decision,
+  shows green, and the next run buys it.
 developer: Bitsperity
 website: https://github.com/Bitsperitybtc/notus
 dependencies: []

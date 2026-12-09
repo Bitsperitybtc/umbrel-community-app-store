@@ -60,7 +60,7 @@ services:
 
   web:
     # Tag from .github/workflows/release.yml. Tag only here; the community-store copy adds the digest.
-    image: ghcr.io/bitsperitybtc/notus:3.9.3@sha256:741088a6b115d1fa89347bfff950d6583e8de6f53b53d6f9f9118bf4924f5f57
+    image: ghcr.io/bitsperitybtc/notus:3.9.4@sha256:384b27636a84f04c48f3377ad65348b41794bdcd3c1270bda7a60f592346be6c
     restart: unless-stopped
     stop_grace_period: 30s
     init: true
