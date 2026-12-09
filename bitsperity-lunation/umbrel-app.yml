@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-lunation
 category: developer
 name: Lunation
-version: "2.42.0"
+version: "2.42.1"
 tagline: The plan as a document you and your agents share
 description: >-
   Lunation is where you and your agents plan, and where you decide. The start
@@ -57,7 +57,8 @@ defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
 
-  Lunation 2.42.0. A click on an Area's label or a view's label on Sky opens its side sheet with its name, counts and threads: comment, reply and resolve there as under an object. A view archived since that still has threads is listed in the view picker as "archived, n threads" and opens the same sheet. Your plan data stays.
+  Lunation 2.42.1. Documentation fix for how a release is checked: a live check waits until lunation-e2e has a result, because it can queue behind other apps' E2E jobs. No change to the app's behaviour. Your plan data stays.
+  Earlier, in 2.42.0: A click on an Area's label or a view's label on Sky opens its side sheet with its name, counts and threads: comment, reply and resolve there as under an object. A view archived since that still has threads is listed in the view picker as "archived, n threads" and opens the same sheet. Your plan data stays.
   Earlier, in 2.41.0: On the Sky map, each view of an Area is a named, lightly shaded region around its members at the far and middle zoom levels, and a click on an Area's label or a view's label zooms until it fills the window. The view picker filters as before. Your plan data stays.
   Earlier, in 2.40.0: The one list of what waits for you also holds a problem or requirement you never agreed to that holds back open Work (an Inbox card with Agree and Unclear) and Work that waits for your Agree to start. Your plan data stays.
   Earlier, in 2.39.1: Fix for how comments on an Area or a view are checked live; no change to the plan or the app's behaviour. Your plan data stays.
