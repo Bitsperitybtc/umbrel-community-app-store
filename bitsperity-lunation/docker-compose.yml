@@ -13,7 +13,7 @@ services:
   web:
     # Multi-arch (linux/amd64 + linux/arm64) build of the tag on the image line. Tag only here; the community-store copy adds the digest.
     # It never runs ahead of package.json.
-    image: ghcr.io/bitsperitybtc/lunation:2.44.2@sha256:2b36c02729e14872e951c3da66f3fac5a00b6671b2690e2d32de147d8e787c59
+    image: ghcr.io/bitsperitybtc/lunation:2.45.0@sha256:d8293de76adaea598605f118cc013716fd046e383c36103ef6a37dd62a9328f8
     restart: on-failure
     stop_grace_period: 1m
     init: true
