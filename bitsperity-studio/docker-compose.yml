@@ -19,7 +19,7 @@ services:
 
   web:
     # Multi-arch (linux/amd64 + linux/arm64). Tag only here; the community-store copy adds the digest.
-    image: ghcr.io/bitsperitybtc/forester:3.9.0@sha256:8d5e6eea9191dea19f75d6e667a65b52cf4ff75d19865fa043568a1246fa9ead
+    image: ghcr.io/bitsperitybtc/forester:3.10.0@sha256:c6afc111e2172501dbf2e33078f404d740e172244c65d5fa3a8bf27a42cbe5b2
     restart: on-failure
     stop_grace_period: 1m
     init: true
@@ -61,6 +61,16 @@ services:
         printf 'forests:\n  - observeUrl: %s\n    controlUrl: %s\n    controlToken: CANOPY_CONTROL_TOKEN\n' "$$observe" "$$control" > /tmp/forests.yaml
         # A forest whose observe API answers only to a token (Weaver) needs it too; an open one (Spero) needs none.
         if [ -n "$${CANOPY_OBSERVE_TOKEN:-}" ]; then printf '    observeToken: CANOPY_OBSERVE_TOKEN\n' >> /tmp/forests.yaml; fi
+        # A second forest (Weaver, on its own machine) is listed only when its observe URL is set; then all four of its settings are required.
+        if [ -n "$${WEAVER_OBSERVE_URL:-}" ]; then
+          wobserve="$$WEAVER_OBSERVE_URL"
+          wcontrol="$${WEAVER_CONTROL_URL:-}"
+          printf '%s\n' "$$wobserve" | grep -Eq '^https?://[^[:space:]'\''"]+$$'
+          printf '%s\n' "$$wcontrol" | grep -Eq '^https?://[^[:space:]'\''"]+$$'
+          test -n "$${WEAVER_OBSERVE_TOKEN:-}"
+          test -n "$${WEAVER_CONTROL_TOKEN:-}"
+          printf '  - observeUrl: %s\n    controlUrl: %s\n    controlToken: WEAVER_CONTROL_TOKEN\n    observeToken: WEAVER_OBSERVE_TOKEN\n' "$$wobserve" "$$wcontrol" >> /tmp/forests.yaml
+        fi
         export CANOPY_STUDIO_FORESTS=/tmp/forests.yaml
         exec node build
     healthcheck:

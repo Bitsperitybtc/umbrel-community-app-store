@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-studio
 category: developer
 name: Forester
-version: "3.9.0"
+version: "3.10.0"
 tagline: See what a Canopy forest is doing
 description: >-
   Forester is the window onto a Canopy forest. It shows what each agent is doing,
@@ -10,7 +10,7 @@ description: >-
   copy of the forest: every value comes from that forest's observe API.
 
 
-  Point it at a forest in App Settings. Observe and control URLs are how this
+  Point it at a forest in App Settings; a second forest (Weaver, on another machine) can be set beside it. Observe and control URLs are how this
   container reaches the forest, not how a browser does; the forest names itself.
   The control token is the forest's CANOPY_CONTROL_TOKEN. Until those match, Forester opens and the forest
   shows as unreachable; control stays refused.
@@ -31,10 +31,12 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Forester 3.9.0, on Canopy 3.9.0. Nothing changes in what you see. A forest's facts of one step are stored
-  together, so a restart leaves no half step behind; a full disk no longer stops a forest; wrong numbers and
-  parameters are refused with their name instead of being ignored; and an owner's approval over Nostr
-  decides only the request it answers. Your forests and their records stay.
+  Forester 3.10.0, on Canopy 3.10.0: the event store keeps its facts in typed columns with an index for every
+  reader (store version 3). A forest's runner migrates its old store by itself at its first start on this
+  version, keeping every sequence number, and leaves the old file beside it as events.sqlite.v2; a runner
+  still on the old version has a store this Forester shows as unavailable, with what to do. Your forests and
+  their records stay. A second forest can be set in App Settings (WEAVER_OBSERVE_URL, WEAVER_CONTROL_URL and
+  the two tokens) as before.
 icon: https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/23f309215c92891a1a6b9102109992e0f4bc1250/bitsperity-studio/icon.png
 submitter: Bitsperity
 submission: https://github.com/Bitsperitybtc/umbrel-community-app-store
@@ -55,3 +57,19 @@ environment:
     services: [web]
     default: change-me
     note: "The forest's control token. Reads work without it. Control (pause, cancel, approve) is refused until this matches the forest."
+  - name: WEAVER_OBSERVE_URL
+    services: [web]
+    default: ""
+    note: "Second forest (Weaver): its observe API as this container dials it, for example http://<LAN address of the machine running Weaver>:8787. Empty shows no second forest; when set, the other three Weaver settings are required."
+  - name: WEAVER_CONTROL_URL
+    services: [web]
+    default: ""
+    note: "Second forest (Weaver): its control API, for example http://<LAN address of the machine running Weaver>:8788."
+  - name: WEAVER_OBSERVE_TOKEN
+    services: [web]
+    default: ""
+    note: "Second forest (Weaver): Weaver's CANOPY_OBSERVE_TOKEN from its env file. Its observe API refuses a request without it."
+  - name: WEAVER_CONTROL_TOKEN
+    services: [web]
+    default: ""
+    note: "Second forest (Weaver): Weaver's CANOPY_CONTROL_TOKEN from its env file."
