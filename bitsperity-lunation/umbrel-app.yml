@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-lunation
 category: developer
 name: Lunation
-version: "2.44.0"
+version: "2.44.1"
 tagline: The plan as a document you and your agents share
 description: >-
   Lunation is where you and your agents plan, and where you decide. The start
@@ -56,7 +56,8 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Lunation 2.44.0. Work that waits for your Agree to start is one Inbox card per design, with Agree and start for each Work and Agree to all. Your plan data stays.
+  Lunation 2.44.1. No change to what you see: this release carries the Inbox Agree-to-start cards of 2.44.0 to the live check, which reads lunation-e2e. Your plan data stays.
+  Earlier, in 2.44.0: Work that waits for your Agree to start is one Inbox card per design, with Agree and start for each Work and Agree to all. Your plan data stays.
   Earlier, in 2.43.0: Everything that failed is shown in the brand's red (an error, an error toast, a refused write, a failed check, a pull request whose checks fail, a failed card on Sky), and orange is left for what only wants attention. Your plan data stays.
   Earlier, in 2.42.2: No change to what you see; the checks of Flow now prove that its Stuck heading carries the count. Your plan data stays.
   Earlier, in 2.42.1: Documentation fix for how a release is checked: a live check waits until lunation-e2e has a result, because it can queue behind other apps' E2E jobs. No change to the app's behaviour. Your plan data stays.
