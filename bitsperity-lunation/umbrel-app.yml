@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-lunation
 category: developer
 name: Lunation
-version: "2.45.0"
+version: "2.45.1"
 tagline: The plan as a document you and your agents share
 description: >-
   Lunation is where you and your agents plan, and where you decide. The start
@@ -57,7 +57,8 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Lunation 2.45.0. Sky, the Map, is the start page at /; the Plan page is gone, and /map leads to / with its query. Read any branch as a document with "Read the branch" in the side sheet, with the reading depth on top. A button "N places need you" and the key n walk the places that wait for you on the Map, in reading order; a folded branch around the place opens and stays open, and a folded card says "N waits for you". Links with ?o= open that object on Sky with its sheet. Your plan data stays.
+  Lunation 2.45.1. No change to what you see or how it works. Your plan data stays.
+  Earlier, in 2.45.0: Sky, the Map, is the start page at /; the Plan page is gone, and /map leads to / with its query. Read any branch as a document with "Read the branch" in the side sheet, with the reading depth on top. A button "N places need you" and the key n walk the places that wait for you on the Map, in reading order; a folded branch around the place opens and stays open, and a folded card says "N waits for you". Links with ?o= open that object on Sky with its sheet. Your plan data stays.
   Earlier, in 2.44.2: An answer in the Inbox can be undone for 6 seconds: nothing is sent until then, and it is sent at once when you leave the Inbox or hide the tab. A "Recently decided" column stands beside the cards, with "All decisions". The Map explains its four marks in a legend beside "Only what needs me", and the legend keeps Fit readable on a phone. Your plan data stays.
   Earlier, in 2.44.1: No change to what you see: this release carries the Inbox Agree-to-start cards of 2.44.0 to the live check, which reads lunation-e2e. Your plan data stays.
   Earlier, in 2.44.0: Work that waits for your Agree to start is one Inbox card per design, with Agree and start for each Work and Agree to all. Your plan data stays.
