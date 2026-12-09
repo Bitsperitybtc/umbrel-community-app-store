@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.1.2"
+version: "0.2.0"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -25,6 +25,13 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
+  Weaver 0.2.0, on Canopy 3.10.0: the event store keeps its facts in typed columns with an index for every
+  reader (store version 3). Weaver migrates its store by itself at its first start on this version, keeping every
+  sequence number, so the update can take a while on a long history and the runner is back when it is done; the
+  old file stays beside it as events.sqlite.v2 (going back to it is safe only before the first new write, and
+  Forester needs 3.10.0 to show the new store). Delete events.sqlite.v2 when you no longer need it. Tick facts
+  older than two days are not carried over.
+
   Weaver 0.1.2: the checker first says whether a pull request as a whole is worth merging. A no parks it with the
   reason not-worth and the checker's comment, with no repair, and Weaver closes no pull request itself any more.
   A Dependabot pull request that bumps a dependency to a new major version waits for the owner.
