@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-studio
 category: developer
 name: Forester
-version: "3.12.0"
+version: "3.13.0"
 tagline: See what a Canopy forest is doing
 description: >-
   Forester is the window onto a Canopy forest. It shows what each agent is doing,
@@ -31,6 +31,9 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
+  Forester 3.13.0, on Canopy 3.13.0: workspace.command_prefix checks out a cloned repository behind a command (for
+  example as the user the model runs as), so that user owns the files it works on.
+
   Forester 3.12.0, on Canopy 3.12.0: a runner is back at work faster after a restart. What it reads at its start
   (the events a wait still has to take up, the spend of its budgets, the tasks still open) no longer grows with
   the length of the history. Nothing changes in Forester itself.
