@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.5"
+version: "0.3.6"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -26,6 +26,10 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
+  Weaver 0.3.6: the repository Weaver keeps is a setting of the installation, WEAVER_REPO (owner/repository), which
+  the App Settings and the settings file in Weaver's data folder can change; it is no longer fixed in the image. The
+  update keeps it at Bitsperitybtc/bitsperity. Without it the runner does not start and says so.
+
   Weaver 0.3.5: the page Einrichtung has the step Lunation. For the planner, builder, checker, merger, tester and the reader
   it has one row each: a link that opens Lunation where the agent is added and gets its token, a field for the token, the
   link to approve the pairing in Moonstone for an identity that is not paired yet (the button "Paaren"; before, only
@@ -104,6 +108,10 @@ environment:
     services: [web]
     default: npub1r22hluhx79hymaa3g83lhd43d75lhuyh0pgt3v46vvv5vpsmtvusegap9v
     note: "Owner keys, npub or hex, comma-separated. Only they can open the app's page; they sign in with Moonstone. With none the page does not start."
+  - name: WEAVER_REPO
+    services: [runner, web]
+    default: Bitsperitybtc/bitsperity
+    note: "The repository Weaver keeps, as owner/repository. The runner clones it from github.com and the GitHub App must be installed on it; the app's page reads its pull requests. A change takes effect when the runner restarts."
   - name: LUNATION_TOKEN_PLANNER
     services: [runner, web]
     note: "The planner's own Lunation MCP token (Lunation, Agents, Add agent). What the planner writes is written under its key."
