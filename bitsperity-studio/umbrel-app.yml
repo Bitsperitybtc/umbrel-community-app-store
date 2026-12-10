@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-studio
 category: developer
 name: Forester
-version: "3.10.0"
+version: "3.11.0"
 tagline: See what a Canopy forest is doing
 description: >-
   Forester is the window onto a Canopy forest. It shows what each agent is doing,
@@ -31,6 +31,9 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
+  Forester 3.11.0, on Canopy 3.11.0: a model row of the Claude Code driver can set options.command_prefix, which starts
+  its program behind a command (for example as another user). A list option of a driver must not be empty.
+
   Forester 3.10.0, on Canopy 3.10.0: the event store keeps its facts in typed columns with an index for every
   reader (store version 3). A forest's runner migrates its old store by itself at its first start on this
   version, keeping every sequence number, and leaves the old file beside it as events.sqlite.v2; a runner
