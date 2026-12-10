@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.2"
+version: "0.3.3"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -25,6 +25,10 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
+  Weaver 0.3.3: a merge whose build named a release no longer waits 45 minutes for the Umbrel to say one. The pull request is
+  merged, its Work is closed with the line "waits for the next release", and it is noted under waiting:<Area> until the next
+  release of its Area; nothing is updated or checked for it at the merge, in the repository neither.
+
   Weaver 0.3.2, on Canopy 3.12.0: the runner is back at work within seconds of a restart however long its history.
   What it reads at its start (the events a wait has still to take up, the spend of its budgets, the tasks still
   open) is only what it needs, through the store's indexes. Nothing to do on the update.
