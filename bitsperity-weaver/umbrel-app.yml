@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.7"
+version: "0.3.8"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -26,6 +26,11 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
+  Weaver 0.3.8: on the page Einrichtung, "GitHub-App anlegen" creates the GitHub App from a template in one click: GitHub
+  shows the App with exactly Weaver's rights, you confirm there, and the App's number and key are saved without you copying
+  anything. A second step, "Auf dem Repo installieren", leads to GitHub and saves the installation. Each step must be finished
+  within an hour. "Erneut prüfen" then turns GitHub green. Entering an existing App by hand works as before.
+
   Weaver 0.3.7, on Canopy 3.13.0: the files of a clone belong to the model's user. Weaver and Canopy clone without a
   working tree and check it out as `model`, so `npm ci` in a clone no longer stops with EPERM; a script the model
   runs no longer starts git or npm through sudo a second time.
