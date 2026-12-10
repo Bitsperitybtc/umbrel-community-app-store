@@ -21,8 +21,9 @@
 # does, for the owner alone. It has its own sign-in (WEAVER_OWNERS, through Moonstone), so the
 # Umbrel login is switched off for it, as for Lunation. It reads the observe service with the
 # observe token, Lunation with the read-only token LUNATION_TOKEN_READER, and GitHub as the App
-# (WEAVER_APP_KEY) with an installation token it asks for read rights only; it gets no control token,
-# no agent's token, and steers nothing.
+# (WEAVER_APP_KEY) with an installation token it asks for read rights only; it gets no control token
+# and no agent's token in its environment, and steers nothing; it mounts the settings folder and can read
+# every value saved there, so a token kept in the settings file is not withheld from it.
 # Forester is its own app (bitsperity-studio): it reads http://bitsperity-weaver_observe_1:8787 and controls
 # http://bitsperity-weaver_runner_1:8788. Its App Settings take both of Weaver's tokens: CANOPY_OBSERVE_TOKEN
 # and CANOPY_CONTROL_TOKEN, the same values as here.
@@ -38,8 +39,8 @@ services:
       PROXY_AUTH_WHITELIST: "*"
 
   runner:
-    # Multi-arch (linux/amd64 + linux/arm64) weaver:0.3.0, which runs on canopy:3.11.0. Tag only here; the community-store copy adds the digest.
-    image: ghcr.io/bitsperitybtc/weaver:0.3.0@sha256:17a3827a8dfc35eff36597e20e171b7cf15d89ded780cc80af3b1438f062b811
+    # Multi-arch (linux/amd64 + linux/arm64) weaver:0.3.1, which runs on canopy:3.11.0. Tag only here; the community-store copy adds the digest.
+    image: ghcr.io/bitsperitybtc/weaver:0.3.1@sha256:2ab72432f576076ab4ba2033fb2dd470bfc6ba3b8a783681396b3cd96fa3084a
     restart: unless-stopped
     stop_grace_period: 1m
     init: true
@@ -64,7 +65,7 @@ services:
     mem_limit: 6g
 
   observe:
-    image: ghcr.io/bitsperitybtc/weaver:0.3.0@sha256:17a3827a8dfc35eff36597e20e171b7cf15d89ded780cc80af3b1438f062b811
+    image: ghcr.io/bitsperitybtc/weaver:0.3.1@sha256:2ab72432f576076ab4ba2033fb2dd470bfc6ba3b8a783681396b3cd96fa3084a
     restart: unless-stopped
     init: true
     # observe-http on 0.0.0.0, for the web service and Forester in their own containers, after the settings file
@@ -85,7 +86,7 @@ services:
   web:
     # Weaver's web front end (apps/weaver-web), multi-arch like the runner's image and released with it:
     # the same tag as weaver above, always. Tag only here; the community-store copy adds the digest.
-    image: ghcr.io/bitsperitybtc/weaver-web:0.3.0@sha256:2b45cefe18f1031e0342956ddbac565d7d8f294411091b0f74f1bfd522dba073
+    image: ghcr.io/bitsperitybtc/weaver-web:0.3.1@sha256:c7269a80bdbc0cf152574a71a82982128a11797492fde4730297ebe60a355526
     restart: unless-stopped
     init: true
     environment:
@@ -103,5 +104,8 @@ services:
       # GitHub as Weaver's App (its id, installation and key are App Settings), for WEAVER_REPO, which must name the same
       # repository as canopy.yaml (workspace.repos): weaver-web does not read that file.
       WEAVER_REPO: Bitsperitybtc/bitsperity
+    volumes:
+      # The page Einrichtung writes the settings file here, for the runner's next start.
+      - ${APP_DATA_DIR}/data/settings:/settings
     # The image HEALTHCHECK stays on: it asks this container for the sign-in page.
     mem_limit: 512m
