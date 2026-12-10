@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.1"
+version: "0.3.2"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -25,6 +25,10 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
+  Weaver 0.3.2, on Canopy 3.12.0: the runner is back at work within seconds of a restart however long its history.
+  What it reads at its start (the events a wait has still to take up, the spend of its budgets, the tasks still
+  open) is only what it needs, through the store's indexes. Nothing to do on the update.
+
   Weaver 0.3.1: the page Einrichtung takes the GitHub settings (the App's id, installation and key): "Speichern und prüfen"
   saves them to the settings file in Weaver's data folder, which only Weaver's user reads, and then checks them against
   GitHub. No answer of the page ever holds a value; a setting from the App Settings or the env file shows as
