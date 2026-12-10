@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.4"
+version: "0.3.5"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -13,18 +13,27 @@ description: >-
 
 
   The keys are App Settings: the API key and the plan token the models run on, the control
-  and the observe token, each agent's own Lunation token, the keys of the five
-  agents, the ids of the GitHub App Weaver pushes as, and the address and token
-  of this Umbrel's MCP server, and the GitHub App's private key. Until every one
-  is set the runner stops and says which one is missing.
+  and the observe token, each agent's own Lunation token, the ids of the GitHub
+  App Weaver pushes as, and the address and token of this Umbrel's MCP server,
+  and the GitHub App's private key. The keys of the five agents are no App
+  Setting: the page Einrichtung (step Lunation) works them out from the identities
+  it checked. Until every value is set the runner stops and says which one is missing.
 
 
-  The agents sign through the Moonstone app; pair the five identities once in
-  Forester (Identities). The app's page shows what Weaver does and steers
+  The agents sign through the Moonstone app; pair the five identities once, in
+  the app's page (Einrichtung, Lunation) or in Forester (Identities). The app's page shows what Weaver does and steers
   nothing. Only the owners named in WEAVER_OWNERS get in; they sign in with
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
+  Weaver 0.3.5: the page Einrichtung has the step Lunation. For the planner, builder, checker, merger, tester and the reader
+  it has one row each: a link that opens Lunation where the agent is added and gets its token, a field for the token, the
+  link to approve the pairing in Moonstone for an identity that is not paired yet (the button "Paaren"; before, only
+  `canopy pair` in a terminal gave it), and the result: signed in as which identity, paired or not, and that the reader's
+  token cannot write. WEAVER_AGENT_KEYS is no App Setting any more: "Speichern und prüfen" writes it from the checked
+  identities. The runner starts without it, so that "Paaren" can reach it on a fresh install; after the update, open
+  Einrichtung, Lunation once and press "Speichern und prüfen" so that the look at Lunation has the keys. The tokens and the control token you set as App Settings now also reach the app's page.
+
   Weaver 0.3.4: when the settings file in the data folder (weaver.env) changes, the runner and the observe service
   end by themselves within ten seconds and Docker starts them again with the new values; a running job is taken up
   from Canopy's journal, and the app's page says "Weaver startet neu" meanwhile. No hand restart after a change.
@@ -86,8 +95,8 @@ environment:
     services: [runner]
     note: "The token of claude setup-token: the Claude plan, which the models run on once the API has no credit left."
   - name: CANOPY_CONTROL_TOKEN
-    services: [runner]
-    note: "Token of the control API. Choose one and give Forester the same value (controlToken of its forest entry); without it the runner does not start."
+    services: [runner, web]
+    note: "Token of the control API. Choose one and give Forester the same value (controlToken of its forest entry); without it the runner does not start. The app's page sends one call with it: pairing an identity (Einrichtung, Lunation)."
   - name: CANOPY_OBSERVE_TOKEN
     services: [runner, observe, web]
     note: "Token of the observe API, different from the control token. Choose one and give Forester the same value (observeToken of its forest entry). The observe service answers only to it, the runner reads what a Work cost with it, and the app's page reads Weaver with it; runner and observe do not start without it."
@@ -96,19 +105,19 @@ environment:
     default: npub1r22hluhx79hymaa3g83lhd43d75lhuyh0pgt3v46vvv5vpsmtvusegap9v
     note: "Owner keys, npub or hex, comma-separated. Only they can open the app's page; they sign in with Moonstone. With none the page does not start."
   - name: LUNATION_TOKEN_PLANNER
-    services: [runner]
+    services: [runner, web]
     note: "The planner's own Lunation MCP token (Lunation, Agents, Add agent). What the planner writes is written under its key."
   - name: LUNATION_TOKEN_BUILDER
-    services: [runner]
+    services: [runner, web]
     note: "The builder's own Lunation MCP token. It takes Work, asks the owner and writes Evidence under the builder's key."
   - name: LUNATION_TOKEN_CHECKER
-    services: [runner]
+    services: [runner, web]
     note: "The checker's own Lunation MCP token. It reads the Work of a pull request, writes the result of a check and answers the live check under the checker's key."
   - name: LUNATION_TOKEN_MERGER
-    services: [runner]
+    services: [runner, web]
     note: "The merger's own Lunation MCP token. It says at the Work that its pull request is merged."
   - name: LUNATION_TOKEN_TESTER
-    services: [runner]
+    services: [runner, web]
     note: "The tester's own Lunation MCP token. The tester is switched off, and the runner still does not start without it."
   - name: LUNATION_TOKEN_READER
     services: [runner, web]
@@ -122,9 +131,6 @@ environment:
   - name: WEAVER_APP_KEY
     services: [runner, web]
     note: "The GitHub App's private key as one line: the base64 of its .pem file (base64 -w0 key.pem). The runner writes it to a file only it reads; without it Weaver cannot clone the repository. The app's page holds it in memory and asks GitHub only for a token that may read."
-  - name: WEAVER_AGENT_KEYS
-    services: [runner]
-    note: "The keys of the five agents (planner, builder, checker, merger, tester), as npub or hex, separated by commas. Weaver does not wake for what they wrote."
   - name: UMBREL_MCP_URL
     services: [runner]
     note: "This Umbrel's MCP server as a container reaches it: http://<the Umbrel's IP address>/mcp (a container does not resolve umbrel.local). Its host is also the name the live check and the tester open the apps under."
