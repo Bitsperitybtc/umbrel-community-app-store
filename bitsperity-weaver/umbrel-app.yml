@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.6"
+version: "0.3.7"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -26,6 +26,10 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
+  Weaver 0.3.7, on Canopy 3.13.0: the files of a clone belong to the model's user. Weaver and Canopy clone without a
+  working tree and check it out as `model`, so `npm ci` in a clone no longer stops with EPERM; a script the model
+  runs no longer starts git or npm through sudo a second time.
+
   Weaver 0.3.6: the repository Weaver keeps is a setting of the installation, WEAVER_REPO (owner/repository), which
   the App Settings and the settings file in Weaver's data folder can change; it is no longer fixed in the image. The
   update keeps it at Bitsperitybtc/bitsperity. Without it the runner does not start and says so.
