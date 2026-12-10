@@ -4,11 +4,12 @@
 #
 # The package brings everything: the image holds the Canopy runtime, this forest as /policy, the
 # Lunation skills and a headless browser; the keys are App Settings (umbrel-app.yml `environment`),
-# and hooks/pre-start makes the data folders. Until every one of them is set the runner stops with
-# `env.missing` and Docker starts it again, and so does the observe service until it has its
-# token. The GitHub App's private key is an App Setting too (WEAVER_APP_KEY, the key's base64):
-# scripts/serve.sh writes it to a file only the runner's user reads. Without it the runner cannot
-# clone the private repository, so no Work is planned, built or checked.
+# and hooks/pre-start makes the data folders. A value that is no App Setting the runner and the observe
+# service take from the settings file data/settings/weaver.env (scripts/serve.sh); an App Setting wins.
+# Until every one of them is set the runner stops with `env.missing` and Docker starts it again, and
+# so does the observe service until it has its token. The GitHub App's private key is an App Setting
+# too (WEAVER_APP_KEY, the key's base64): scripts/serve.sh writes it to a file only the runner's user
+# reads. Without it the runner cannot clone the private repository, so no Work is planned, built or checked.
 #
 # Bridge, not host: umbreld puts every service on umbrel_main_network. Containers are
 # <app id>_<service>_1: bitsperity-weaver_runner_1, bitsperity-weaver_observe_1, bitsperity-weaver_web_1.
@@ -37,8 +38,8 @@ services:
       PROXY_AUTH_WHITELIST: "*"
 
   runner:
-    # Multi-arch (linux/amd64 + linux/arm64) weaver:0.2.0, which runs on canopy:3.10.0. Tag only here; the community-store copy adds the digest.
-    image: ghcr.io/bitsperitybtc/weaver:0.2.0@sha256:c6f1b423671e41361c1dc4c4122cc530cca3877dddf4baf60399b13412439c70
+    # Multi-arch (linux/amd64 + linux/arm64) weaver:0.3.0, which runs on canopy:3.11.0. Tag only here; the community-store copy adds the digest.
+    image: ghcr.io/bitsperitybtc/weaver:0.3.0@sha256:17a3827a8dfc35eff36597e20e171b7cf15d89ded780cc80af3b1438f062b811
     restart: unless-stopped
     stop_grace_period: 1m
     init: true
@@ -55,6 +56,7 @@ services:
     volumes:
       - ${APP_DATA_DIR}/data/workspaces:/work
       - ${APP_DATA_DIR}/data/logs:/state
+      - ${APP_DATA_DIR}/data/settings:/settings
     # Chromium keeps its pages in /dev/shm, and Docker's 64 MB there crash it.
     shm_size: 1g
     # Image HEALTHCHECK stays on: it polls the serve control port on this container's loopback.
@@ -62,23 +64,19 @@ services:
     mem_limit: 6g
 
   observe:
-    image: ghcr.io/bitsperitybtc/weaver:0.2.0@sha256:c6f1b423671e41361c1dc4c4122cc530cca3877dddf4baf60399b13412439c70
+    image: ghcr.io/bitsperitybtc/weaver:0.3.0@sha256:17a3827a8dfc35eff36597e20e171b7cf15d89ded780cc80af3b1438f062b811
     restart: unless-stopped
     init: true
-    # observe-http binds loopback by default; the web service and Forester, in their own containers, need 0.0.0.0.
-    # It starts only with its token (an App Setting): without one observe-http would answer
-    # everyone on the Umbrel's network.
-    command:
-      - sh
-      - -c
-      - |
-        test -n "$$CANOPY_OBSERVE_TOKEN" || { echo "CANOPY_OBSERVE_TOKEN is not set (App Settings)" >&2; exit 1; }
-        exec canopy observe-http --policy /policy --state /state --host 0.0.0.0 --port 8787
+    # observe-http on 0.0.0.0, for the web service and Forester in their own containers, after the settings file
+    # (scripts/serve.sh). It starts only with its token (an App Setting or the settings file): observe-http
+    # refuses that bind without one, so it never answers everyone on the Umbrel's network.
+    command: ["sh", "/policy/scripts/serve.sh", "observe"]
     environment:
       CANOPY_FOREST: /policy
     volumes:
       # Not :ro: observe opens events.sqlite (WAL) and gets "attempt to write a readonly database" on a ro mount.
       - ${APP_DATA_DIR}/data/logs:/state
+      - ${APP_DATA_DIR}/data/settings:/settings
     # The image HEALTHCHECK targets the runner port 8788, which observe does not serve.
     healthcheck:
       disable: true
@@ -87,7 +85,7 @@ services:
   web:
     # Weaver's web front end (apps/weaver-web), multi-arch like the runner's image and released with it:
     # the same tag as weaver above, always. Tag only here; the community-store copy adds the digest.
-    image: ghcr.io/bitsperitybtc/weaver-web:0.2.0@sha256:c1a94248b58cb729920b359c174de3d02eb90fdf96cde68c78960fa95945f4ec
+    image: ghcr.io/bitsperitybtc/weaver-web:0.3.0@sha256:2b45cefe18f1031e0342956ddbac565d7d8f294411091b0f74f1bfd522dba073
     restart: unless-stopped
     init: true
     environment:

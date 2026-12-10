@@ -9,7 +9,8 @@ uid=1000
 gid=1000
 
 # Docker would create a missing mount point as root, and then the runner could not write into it.
-mkdir -p "$d/data/workspaces" "$d/data/logs"
-chown "$uid:$gid" "$d/data/workspaces" "$d/data/logs"
-# The store holds transcripts and the keys of the pairings (data/logs/nostr).
-chmod 700 "$d/data/logs"
+mkdir -p "$d/data/workspaces" "$d/data/logs" "$d/data/settings"
+chown "$uid:$gid" "$d/data/workspaces" "$d/data/logs" "$d/data/settings"
+# The store holds transcripts and the keys of the pairings (data/logs/nostr), the settings folder the settings
+# file weaver.env (scripts/serve.sh).
+chmod 700 "$d/data/logs" "$d/data/settings"

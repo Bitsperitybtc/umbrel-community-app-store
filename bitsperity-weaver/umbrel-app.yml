@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.2.0"
+version: "0.3.0"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -25,6 +25,11 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
+  Weaver 0.3.0, on Canopy 3.11.0: the model runs as its own user. Claude Code starts as `model`, which cannot read the
+  GitHub App's key, the runner's environment or its state; it works in its clone under /work through a shared group,
+  and everything that acts as the App stays with Weaver's own scripts. Sessions of the model are kept in the
+  container, so an update starts a conversation again.
+
   Weaver 0.2.0, on Canopy 3.10.0: the event store keeps its facts in typed columns with an index for every
   reader (store version 3). Weaver migrates its store by itself at its first start on this version, keeping every
   sequence number, so the update can take a while on a long history and the runner is back when it is done; the
