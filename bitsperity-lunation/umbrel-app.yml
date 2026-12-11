@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-lunation
 category: developer
 name: Lunation
-version: "2.47.2"
+version: "2.48.0"
 tagline: The plan as a document you and your agents share
 description: >-
   Lunation is where you and your agents plan, and where you decide. The start
@@ -57,7 +57,8 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Lunation 2.47.2. No change to what you see or how it works; connecting GitHub now runs on the code Kit shares with Weaver.
+  Lunation 2.48.0. Threads is the fourth place in the top bar and the phone tabs, and the key 4 opens it. On a phone the list of threads fills the screen and a thread opens full screen with a Back to the list, and the reply field stays above the keyboard. Your plan data stays.
+  Earlier, in 2.47.2: No change to what you see or how it works; connecting GitHub now runs on the code Kit shares with Weaver.
   Earlier, in 2.47.1: No change to what you see or how it works. Your plan data stays.
   Earlier, in 2.47.0: The top bar and the phone tabs show Sky, Inbox, Flow and Settings, and keys 1 to 3 open the three places. The Inbox carries the one count, of what waits for you in the chosen Areas; the count of Check is gone. Your plan data stays.
   Earlier, in 2.46.1: No change to what you see or how it works; Sky is still the start page at /, the Plan page is gone, and "N places need you" and the key n still walk the places that wait for you. Your plan data stays.
