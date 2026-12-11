@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-notus
 category: finance
 name: Notus
-version: "3.9.4"
+version: "3.9.5"
 tagline: Financial news intelligence for Spero
 description: >-
   Notus collects market news, prices and fundamentals into Postgres, scores
@@ -14,10 +14,12 @@ description: >-
   Secrets live in ${APP_DATA_DIR}/notus.env (mode 600), never in this package.
   The paper writer is off until the compose sets it on.
 releaseNotes: >-
-  Notus 3.9.4 trades the weekly decision. In decision mode every bet stayed orange because Notus
-  looked for stop and target levels no one writes there, so the decision of 5 December bought nothing
-  and the book stayed in T-bills. Now each bet takes its shares, stop and target from the decision,
-  shows green, and the next run buys it.
+  Notus 3.9.5 buys the weekly decision once the money is there. On 10 December Notus sent the
+  decision's buys overnight before the sale of T-bills that paid them had filled, the paper broker
+  refused them, and they waited for the next decision while the money sat in cash. Now a bet buys
+  right after the sale fills, and Notus keeps bringing the broker back to the plan: a refused order
+  is sent again after a pause, the order check says why each order has not gone out, and an order
+  still out after 30 minutes of market hours reaches the owner with the reason.
 developer: Bitsperity
 website: https://github.com/Bitsperitybtc/notus
 dependencies: []
