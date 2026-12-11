@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.11"
+version: "0.3.12"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -26,6 +26,10 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
+  Weaver 0.3.12: the planner places a reproduced observation like any other input, by any row of `lunation-change`: a fix
+  design or fix question, but also a new requirement, a changed decision or technical debt (a flaky test is a Work, not
+  a question). Everything it writes follows from the observation. Nothing to do on the update.
+
   Weaver 0.3.11: a merge whose version a conflict moved keeps its "How to check" on that version: the fixer moves every place
   that names the old one with it.
 
