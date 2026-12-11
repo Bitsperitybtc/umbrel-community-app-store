@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-studio
 category: developer
 name: Forester
-version: "3.13.0"
+version: "3.13.1"
 tagline: See what a Canopy forest is doing
 description: >-
   Forester is the window onto a Canopy forest. It shows what each agent is doing,
@@ -31,6 +31,9 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
+  Forester 3.13.1, on Canopy 3.13.1: the same bounded reads at start and per tick as 3.12.0, released again so they
+  can be checked on the live system. Nothing changes in behaviour.
+
   Forester 3.13.0, on Canopy 3.13.0: workspace.command_prefix checks out a cloned repository behind a command (for
   example as the user the model runs as), so that user owns the files it works on.
 
