@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.10"
+version: "0.3.11"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -26,6 +26,9 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
+  Weaver 0.3.11: a merge whose version a conflict moved keeps its "How to check" on that version: the fixer moves every place
+  that names the old one with it.
+
   Weaver 0.3.10, on Canopy 3.13.1: the same bounded reads at start and per tick as 0.3.2, released again so they can
   be checked on the live system. Nothing changes in behaviour. Nothing to do on the update.
 
