@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-studio
 category: developer
 name: Forester
-version: "3.13.1"
+version: "3.14.0"
 tagline: See what a Canopy forest is doing
 description: >-
   Forester is the window onto a Canopy forest. It shows what each agent is doing,
@@ -31,6 +31,11 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
+  Forester 3.14.0, on Canopy 3.14.0: a forest is fast to read however long it runs. Canopy records a tick only when it
+  changed and keeps each instance's current state in one row, so /v2/now answers in milliseconds instead of minutes,
+  and one slow read no longer holds the others. The tree shows the board and path from the snapshots and statuses at or
+  before a tick, and says when a run's tick records are past their retention.
+
   Forester 3.13.1, on Canopy 3.13.1: the same bounded reads at start and per tick as 3.12.0, released again so they
   can be checked on the live system. Nothing changes in behaviour.
 
