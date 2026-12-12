@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.14"
+version: "0.3.15"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -26,6 +26,10 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
+  Weaver 0.3.15, on Canopy 3.14.0: Canopy records a tick only when it changed, and its read API answers every read the
+  web polls in milliseconds, also on a long run. The web reads where each running job stands from what Canopy keeps per
+  instance. Nothing to do on the update.
+
   Weaver 0.3.14: the pages of the web front end show what they hold at once and refresh it in the background, so a
   switch between pages no longer waits for GitHub, Lunation or Canopy. A page no longer asks Canopy for /v2/now or for a
   job's correlation: what an agent did last and what woke a running job come from the stream the server follows.
