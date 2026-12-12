@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.20"
+version: "0.3.21"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -26,6 +26,12 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
+  Weaver 0.3.21: Weaver no longer reads its own sentences. A park for a major version bump of Dependabot is told by a field
+  (why major) instead of by the words of its reason, a Work whose check failed is read up to the link field of its line
+  instead of up to Lunation's instruction to the agent, and the two Lunation decisions Weaver's questions follow from are
+  the App Settings WEAVER_PR_DECISION and WEAVER_STALL_DECISION instead of ids in the code. The update needs nothing from
+  you: the defaults are the ids that stood in the code.
+
   Weaver 0.3.20: asking the checker, the minute-by-minute wait and a pull request with or without its Work each stand once
   as a subtree of the forest (trees/ask.xml, poll.xml, pr.xml), where the fixer and the merger had built them each by hand.
   Weaver's behaviour is unchanged. Nothing to do on the update.
@@ -162,6 +168,14 @@ environment:
     services: [runner, web]
     default: Bitsperitybtc/bitsperity
     note: "The repository Weaver keeps, as owner/repository. The runner clones it from github.com and the GitHub App must be installed on it; the app's page reads its pull requests. A change takes effect when the runner restarts."
+  - name: WEAVER_PR_DECISION
+    services: [runner]
+    default: 7c4bbf485b2e
+    note: "The id of the Lunation decision that every pull request is examined and repaired under. The question about a pull request without a Work of its own follows from it, and cleanup Work left over from before the fixer is told by it. A change takes effect when the runner restarts."
+  - name: WEAVER_STALL_DECISION
+    services: [runner]
+    default: 86874cf381da
+    note: "The id of the Lunation decision the question \"Weaver has made no progress for three hours\" follows from. A change takes effect when the runner restarts."
   - name: LUNATION_TOKEN_PLANNER
     services: [runner, web]
     note: "The planner's own Lunation MCP token (Lunation, Agents, Add agent). What the planner writes is written under its key."

@@ -41,8 +41,8 @@ services:
       PROXY_AUTH_WHITELIST: "*"
 
   runner:
-    # Multi-arch (linux/amd64 + linux/arm64) weaver:0.3.20, which runs on canopy:3.14.0. Tag only here; the community-store copy adds the digest.
-    image: ghcr.io/bitsperitybtc/weaver:0.3.20@sha256:b1c0c13028e49573372c833a1cd9bd74a44013a31d9b5ecf329c464b058599e1
+    # Multi-arch (linux/amd64 + linux/arm64) weaver:0.3.21, which runs on canopy:3.14.0. Tag only here; the community-store copy adds the digest.
+    image: ghcr.io/bitsperitybtc/weaver:0.3.21@sha256:9fdd4b694c5fa0b6e5d87779e0a3ec736ab7a93dd8b81f297c843f44eff61181
     restart: unless-stopped
     stop_grace_period: 1m
     init: true
@@ -58,6 +58,9 @@ services:
       CANOPY_OBSERVE_URL: http://bitsperity-weaver_observe_1:8787
       # The repository Weaver keeps (an App Setting); scripts/serve.sh writes it into canopy.yaml at start.
       WEAVER_REPO: Bitsperitybtc/bitsperity
+      # The Lunation decisions Weaver's questions follow from (App Settings).
+      WEAVER_PR_DECISION: 7c4bbf485b2e
+      WEAVER_STALL_DECISION: 86874cf381da
     volumes:
       - ${APP_DATA_DIR}/data/workspaces:/work
       - ${APP_DATA_DIR}/data/logs:/state
@@ -69,7 +72,7 @@ services:
     mem_limit: 6g
 
   observe:
-    image: ghcr.io/bitsperitybtc/weaver:0.3.20@sha256:b1c0c13028e49573372c833a1cd9bd74a44013a31d9b5ecf329c464b058599e1
+    image: ghcr.io/bitsperitybtc/weaver:0.3.21@sha256:9fdd4b694c5fa0b6e5d87779e0a3ec736ab7a93dd8b81f297c843f44eff61181
     restart: unless-stopped
     init: true
     # observe-http on 0.0.0.0, for the web service and Forester in their own containers, after the settings file
@@ -90,7 +93,7 @@ services:
   web:
     # Weaver's web front end (apps/weaver-web), multi-arch like the runner's image and released with it:
     # the same tag as weaver above, always. Tag only here; the community-store copy adds the digest.
-    image: ghcr.io/bitsperitybtc/weaver-web:0.3.20@sha256:c0b8c3838c11eaf0f3328b31c69a2d30031a92c8a2be39b3d041b4eea1428313
+    image: ghcr.io/bitsperitybtc/weaver-web:0.3.21@sha256:60eaa5166f96edb28b2cedc071c51bca603167974b534febe8e4c3342ff2173c
     restart: unless-stopped
     init: true
     environment:
