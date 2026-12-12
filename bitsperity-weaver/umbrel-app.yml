@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.15"
+version: "0.3.16"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -26,6 +26,10 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
+  Weaver 0.3.16: the builder puts a rule or convention a Work needs into the repository as a test, lint rule or type, not as a
+  paragraph of text about the code, and the checker answers a new paragraph of that kind with changes wanted, naming the
+  check that should carry it. Nothing to do on the update.
+
   Weaver 0.3.15, on Canopy 3.14.0: Canopy records a tick only when it changed, and its read API answers every read the
   web polls in milliseconds, also on a long run. The web reads where each running job stands from what Canopy keeps per
   instance. Nothing to do on the update.
