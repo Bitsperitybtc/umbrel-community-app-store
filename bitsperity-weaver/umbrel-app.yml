@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.16"
+version: "0.3.17"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -26,6 +26,10 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
+  Weaver 0.3.17: what Weaver cost stays readable after Canopy drops its events. Every day at 00:20 UTC the planner files, for the
+  day before, one line per agent (cost, calls, calls without a price) in the new ledger costs, which adds up to Canopy's
+  /v2/cost?by=day for that day. Nothing to do on the update.
+
   Weaver 0.3.16: the builder puts a rule or convention a Work needs into the repository as a test, lint rule or type, not as a
   paragraph of text about the code, and the checker answers a new paragraph of that kind with changes wanted, naming the
   check that should carry it. Nothing to do on the update.
