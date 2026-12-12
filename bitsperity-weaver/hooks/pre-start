@@ -4,7 +4,6 @@
 set -euo pipefail
 
 d="${APP_DATA_DIR:?APP_DATA_DIR is not set}"
-# The image runs as `node` (node:22-bookworm-slim, uid 1000).
 uid=1000
 gid=1000
 

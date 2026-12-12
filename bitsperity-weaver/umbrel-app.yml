@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.13"
+version: "0.3.14"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -26,9 +26,9 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
-  Weaver 0.3.13: the per-Work live checks after a release are proven by a check that finishes. canopy test now prints each
-  test's result as soon as it ends, and the README's Try it starts with npm ci and shows how to run one file's scenarios
-  (--filter release.yaml); the whole suite takes longer than ten minutes and stays CI's job.
+  Weaver 0.3.14: the pages of the web front end show what they hold at once and refresh it in the background, so a
+  switch between pages no longer waits for GitHub, Lunation or Canopy. A page no longer asks Canopy for /v2/now or for a
+  job's correlation: what an agent did last and what woke a running job come from the stream the server follows.
 
   Weaver 0.3.12: the planner places a reproduced observation like any other input, by any row of `lunation-change`: a fix
   design or fix question, but also a new requirement, a changed decision or technical debt (a flaky test is a Work, not
