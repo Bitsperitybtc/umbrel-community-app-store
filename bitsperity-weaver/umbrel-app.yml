@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.18"
+version: "0.3.19"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -26,6 +26,9 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
+  Weaver 0.3.19: the merger waits for the run that replaces a CI run cancelled a moment ago, as the fixer does, instead of
+  counting the cancel as red. Nothing to do on the update.
+
   Weaver 0.3.18: one function (scripts/red-check.mjs) says for every red check whether it is the pull request's own, main's,
   the environment's or a flaky test, and a table says what follows. Nothing changes in behaviour. Nothing to do on the update.
 
