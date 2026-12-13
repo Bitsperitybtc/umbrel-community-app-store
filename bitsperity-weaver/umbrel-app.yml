@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.31"
+version: "0.3.32"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -26,6 +26,11 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
+  Weaver 0.3.32: Weaver now says why a pull request waits, as facts of its own. The fixer says where a pull request stands
+  in the row and which check runs are not through yet; the merger says that it is about to merge it and which release it
+  waits for after the merge, since when. Each is said once, when it changes. Nothing in Weaver reads them back yet. The
+  update needs nothing from you.
+
   Weaver 0.3.31: Weaver reaches GitHub with the client code of Canopy's coding pack, the same code its web front end now
   reads GitHub with: the App's key, the installation token, the git credential helper and the rules for sending a
   request again (a read after no answer, a write only when it never connected, an answer never). Nothing changes for
