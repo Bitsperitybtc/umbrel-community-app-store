@@ -5,10 +5,10 @@
 # The package brings everything: the image holds the Canopy runtime, this forest as /policy, the
 # Lunation skills and a headless browser; the keys are App Settings (umbrel-app.yml `environment`),
 # and hooks/pre-start makes the data folders. A value that is no App Setting the runner and the observe
-# service take from the settings file data/settings/weaver.env (scripts/serve.sh); an App Setting wins.
-# Until every one of them is set the runner stops with `env.missing` and Docker starts it again, and
-# so does the observe service until it has its token. The GitHub App's private key is an App Setting
-# too (WEAVER_APP_KEY, the key's base64): scripts/serve.sh writes it to a file only the runner's user
+# service take from the settings file data/settings/weaver.env (canopy serve --env-file, from scripts/serve.sh); an App Setting wins.
+# Until every one of them is set the runner logs `env.missing` and waits for a change of the settings file, and
+# the observe service stops until it has its token and Docker starts it again. The GitHub App's private key is an App Setting
+# too (WEAVER_APP_KEY, the key's base64): canopy (`key_files` of canopy.yaml) writes it to a file only the runner's user
 # reads. Without it the runner cannot clone the private repository, so no Work is planned, built or checked.
 #
 # Bridge, not host: umbreld puts every service on umbrel_main_network. Containers are
@@ -41,8 +41,8 @@ services:
       PROXY_AUTH_WHITELIST: "*"
 
   runner:
-    # Multi-arch (linux/amd64 + linux/arm64) weaver:0.3.26, which runs on canopy:3.15.0. Tag only here; the community-store copy adds the digest.
-    image: ghcr.io/bitsperitybtc/weaver:0.3.26@sha256:c739da686bd269f2eb42c34dd14ef0761295564210f2a1b68410f4f4be468aaa
+    # Multi-arch (linux/amd64 + linux/arm64) weaver:0.3.27, which runs on canopy:3.16.0. Tag only here; the community-store copy adds the digest.
+    image: ghcr.io/bitsperitybtc/weaver:0.3.27@sha256:67155fef786bdc841ed696928f0c04f813d42312b67928a7cd734cb0774c6a8b
     restart: unless-stopped
     stop_grace_period: 1m
     init: true
@@ -72,7 +72,7 @@ services:
     mem_limit: 6g
 
   observe:
-    image: ghcr.io/bitsperitybtc/weaver:0.3.26@sha256:c739da686bd269f2eb42c34dd14ef0761295564210f2a1b68410f4f4be468aaa
+    image: ghcr.io/bitsperitybtc/weaver:0.3.27@sha256:67155fef786bdc841ed696928f0c04f813d42312b67928a7cd734cb0774c6a8b
     restart: unless-stopped
     init: true
     # observe-http on 0.0.0.0, for the web service and Forester in their own containers, after the settings file
@@ -93,7 +93,7 @@ services:
   web:
     # Weaver's web front end (apps/weaver-web), multi-arch like the runner's image and released with it:
     # the same tag as weaver above, always. Tag only here; the community-store copy adds the digest.
-    image: ghcr.io/bitsperitybtc/weaver-web:0.3.26@sha256:cb0eb036a7da91d9ba5c9246a22c0a88e7d7175f4c8771addaeeb39085d0ed73
+    image: ghcr.io/bitsperitybtc/weaver-web:0.3.27@sha256:7ed20165cc5b5a87fe973596e8af894699109795a904665729382f5aad9ee0c7
     restart: unless-stopped
     init: true
     environment:

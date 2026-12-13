@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.26"
+version: "0.3.27"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -26,6 +26,11 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
+  Weaver 0.3.27, on Canopy 3.16.0: Canopy itself reads the settings file (only the names the forest lists, again when the
+  file changes) and writes the GitHub App's key to a file only its user reads, which Weaver's start script did by hand.
+  The update needs nothing from you. Names the forest never read (WEAVER_OWNERS, WEAVER_BIND) are no longer passed to the
+  runner from the settings file.
+
   Weaver 0.3.26, on Canopy 3.15.0: the schemas of the forest keep each part they share once (`schemas/shared.json`), and
   the scripts keep `short()`, the report of an observation and `run` once. Nothing changes in what Weaver does. Nothing
   to do on the update.
