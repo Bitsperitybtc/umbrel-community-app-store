@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.32"
+version: "0.3.33"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -26,6 +26,11 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
+  Weaver 0.3.33: the builder and the checker say why a job waits, as a fact of their own, `weaver.lock_waiting`. A look that
+  starts nothing because a Work holds the `building` lock says which Work holds it, and a check that waits for its turn
+  at `checking` says which check holds it. Only a change is said, and `none` when the lock is gone. Nothing to do on the
+  update.
+
   Weaver 0.3.32: Weaver now says why a pull request waits, as facts of its own. The fixer says where a pull request stands
   in the row and which check runs are not through yet; the merger says that it is about to merge it and which release it
   waits for after the merge, since when. Each is said once, when it changes. Nothing in Weaver reads them back yet. The
