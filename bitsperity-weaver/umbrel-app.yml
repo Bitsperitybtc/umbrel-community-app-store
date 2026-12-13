@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.24"
+version: "0.3.25"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -26,6 +26,11 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
+  Weaver 0.3.25: a check that did not finish is a wait, not a verdict. When the checker could not finish a check in its
+  time and found nothing else, the pull request is no longer parked: the check is asked again. A repair that has nothing
+  to commit, after a check whose every change was kept, sends the pull request back to the checker once at the same head
+  instead of parking it. The update needs nothing from you.
+
   Weaver 0.3.24: the checker is told which jobs GitHub Actions ran at the commit it checks, and with what result, by a
   script and not by the model. A green job counts as that app's check having run, a red one is a finding ranked by its
   class, and the checker itself runs only what CI does not show: the commands of the plan and of the "Done when", the
