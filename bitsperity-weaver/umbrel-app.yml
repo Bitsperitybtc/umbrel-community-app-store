@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.22"
+version: "0.3.23"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -26,6 +26,10 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
+  Weaver 0.3.23: a pull request of Dependabot that is behind main is brought up to date by GitHub's update of the branch,
+  like every other. Weaver no longer asks Dependabot to rebase it, which Dependabot refuses from the App, so the row no
+  longer stands still on it. Nothing to do on the update.
+
   Weaver 0.3.22: Weaver's three outside clients (GitHub, Lunation, the Umbrel) share one set of rules: every try has a
   time limit of 60 s, a read that got no answer is sent once more, and a write only when its connection was never made,
   so a comment or a merge is never done twice. Canopy's HTTP capability follows the same rules and can take a token
