@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-studio
 category: developer
 name: Forester
-version: "3.15.0"
+version: "3.16.0"
 tagline: See what a Canopy forest is doing
 description: >-
   Forester is the window onto a Canopy forest. It shows what each agent is doing,
@@ -31,6 +31,10 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
+  Forester 3.16.0, on Canopy 3.16.0: `canopy serve` and `canopy observe-http` take `--env-file`, a settings file read into
+  the forest's environment: only the names the forest lists, again when the file changes, with a key written to a file
+  only its user reads (`key_files` in canopy.yaml). Forester itself is unchanged.
+
   Forester 3.15.0, on Canopy 3.15.0: a schema file of a forest may take a part from another file in its folder
   (`{"$ref": "shared.json#/$defs/sha"}`), so a forest keeps what its schemas share once; `canopy validate` names the
   file and line of a broken one. Nothing to do on the update.
