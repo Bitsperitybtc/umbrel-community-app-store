@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.30"
+version: "0.3.31"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -26,6 +26,11 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
+  Weaver 0.3.31: Weaver reaches GitHub with the client code of Canopy's coding pack, the same code its web front end now
+  reads GitHub with: the App's key, the installation token, the git credential helper and the rules for sending a
+  request again (a read after no answer, a write only when it never connected, an answer never). Nothing changes for
+  you; the App Settings are the same.
+
   Weaver 0.3.30: the update of a Dependabot pull request that is behind main with GitHub's update of the branch (0.3.23), released
   again so it can be checked on the live system. Nothing changes in behaviour. Nothing to do on the update.
 
