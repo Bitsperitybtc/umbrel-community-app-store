@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.23"
+version: "0.3.24"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -26,6 +26,12 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
+  Weaver 0.3.24: the checker is told which jobs GitHub Actions ran at the commit it checks, and with what result, by a
+  script and not by the model. A green job counts as that app's check having run, a red one is a finding ranked by its
+  class, and the checker itself runs only what CI does not show: the commands of the plan and of the "Done when", the
+  changed and new tests, the new test on the commit the pull request starts from, and the page. The update needs nothing
+  from you.
+
   Weaver 0.3.23: a pull request of Dependabot that is behind main is brought up to date by GitHub's update of the branch,
   like every other. Weaver no longer asks Dependabot to rebase it, which Dependabot refuses from the App, so the row no
   longer stands still on it. Nothing to do on the update.
