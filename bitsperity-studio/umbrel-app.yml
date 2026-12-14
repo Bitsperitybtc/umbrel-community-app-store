@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-studio
 category: developer
 name: Forester
-version: "3.18.0"
+version: "3.19.0"
 tagline: See what a Canopy forest is doing
 description: >-
   Forester is the window onto a Canopy forest. It shows what each agent is doing,
@@ -31,6 +31,11 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
+  Forester 3.19.0, on Canopy 3.19.0: a script capability with `workspace: true` gets the job's workspace: its
+  repositories are cloned before the script runs (also when no model call came first), it finds the path in
+  CANOPY_WORKSPACE, and it runs as `workspace.run_as` when the forest sets one. Scripts without `workspace` run as
+  before. Nothing to do on the update.
+
   Forester 3.18.0, on Canopy 3.18.0: a task can name the agent it is handed to (`target`), so that a hand-over starts
   and tells that agent alone. The update needs nothing from you.
 
