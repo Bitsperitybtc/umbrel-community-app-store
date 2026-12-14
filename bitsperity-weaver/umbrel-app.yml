@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.36"
+version: "0.3.37"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -26,6 +26,10 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
+  Weaver 0.3.37: with Lunation 2.51.0, an observation says where its steps run (`on`: live or repository). Weaver's flaky-test
+  and baseline reports now send `on: repository`, and its reproductions send `on: live` for a report that does not say it.
+  Nothing to do on the update.
+
   Weaver 0.3.36: where a pull request stands, why its CI job failed and whether to run it again once per commit are now
   read by Canopy's coding pack (`coding.pr_state`, `coding.failed_jobs`, `coding.rerun_jobs`), no longer by Weaver's
   own scripts. Nothing changes for you; the App Settings are the same.
