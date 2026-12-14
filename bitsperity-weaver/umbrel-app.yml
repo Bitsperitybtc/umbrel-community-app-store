@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.35"
+version: "0.3.36"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -26,6 +26,10 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
+  Weaver 0.3.36: where a pull request stands, why its CI job failed and whether to run it again once per commit are now
+  read by Canopy's coding pack (`coding.pr_state`, `coding.failed_jobs`, `coding.rerun_jobs`), no longer by Weaver's
+  own scripts. Nothing changes for you; the App Settings are the same.
+
   Weaver 0.3.35: the question to the owner about a parked pull request is archived, with a sentence why, once the pull
   request is back in the row without an answer (pushed to, label taken off), merged or closed. A pull request that is
   parked again has one open question: the new one replaces the old. Nothing to do on the update.
