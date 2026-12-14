@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.34"
+version: "0.3.35"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -26,6 +26,10 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
+  Weaver 0.3.35: the question to the owner about a parked pull request is archived, with a sentence why, once the pull
+  request is back in the row without an answer (pushed to, label taken off), merged or closed. A pull request that is
+  parked again has one open question: the new one replaces the old. Nothing to do on the update.
+
   Weaver 0.3.34, on Canopy 3.18.0: Weaver takes two tasks from outside, handed to the fixer alone. "unpark" takes the
   label weaver:parked off a pull request and "rerun-ci" starts the red jobs of the pull request at turn again; each
   is refused with its reason when the pull request is not parked or not at turn, and the facts pr.unparked and
