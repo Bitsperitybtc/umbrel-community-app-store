@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.39"
+version: "0.3.40"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -26,6 +26,10 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
+  Weaver 0.3.40: the page Jetzt shows which Weaver runs, as "<version> · <commit>", and how many commits main is ahead
+  under apps/weaver/, with "ausrollen" when there are any. The image now writes its version and commit into the forest
+  (version.json); an image built without them shows "Version unbekannt". Nothing to do on the update.
+
   Weaver 0.3.39: the checker that counts the green CI jobs at the head commit as the apps' checks (a red job is a finding,
   ranked by red-check.mjs; it runs itself only the plan's commands, the new tests and the page), released again so it can
   be checked. Nothing changes in behaviour. The update needs nothing from you.
