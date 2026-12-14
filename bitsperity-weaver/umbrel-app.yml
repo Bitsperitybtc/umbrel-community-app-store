@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.37"
+version: "0.3.38"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -26,6 +26,10 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
+  Weaver 0.3.38: a build or a check that was cancelled no longer holds Weaver up. At its next look Weaver finds the lock
+  of a job Canopy shows as cancelled, lets it go, gives the Work back in Lunation without counting a failed attempt (a
+  build), asks the check again (a check) and records the fact weaver.cancelled. The update needs nothing from you.
+
   Weaver 0.3.37: with Lunation 2.51.0, an observation says where its steps run (`on`: live or repository). Weaver's flaky-test
   and baseline reports now send `on: repository`, and its reproductions send `on: live` for a report that does not say it.
   Nothing to do on the update.
