@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-studio
 category: developer
 name: Forester
-version: "3.17.0"
+version: "3.18.0"
 tagline: See what a Canopy forest is doing
 description: >-
   Forester is the window onto a Canopy forest. It shows what each agent is doing,
@@ -31,6 +31,9 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
+  Forester 3.18.0, on Canopy 3.18.0: a task can name the agent it is handed to (`target`), so that a hand-over starts
+  and tells that agent alone. The update needs nothing from you.
+
   Forester 3.17.0, on Canopy 3.17.0: a forest names the one user its model runs as, `workspace.run_as`, and every model
   driver (Claude Code, Claude plan, OpenCode, Cursor) and every workspace step (clone, copy from a path, skills, removal)
   runs as that user, with a home that user owns. `options.command_prefix` and `workspace.command_prefix` are gone:
