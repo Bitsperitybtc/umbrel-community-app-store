@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.40"
+version: "0.3.41"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -26,6 +26,12 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
+  Weaver 0.3.41, on Canopy 3.18.0: the page Jetzt shows for each agent its last tick and its next scheduled run, worked
+  out from the schedules in canopy.yaml, and marks an agent that is more than two beats late. Each waiting job and pull
+  request says why in one sentence, on Jetzt and on its way: its place in the row, that it waits for CI, that it is
+  being merged, which release it waits for, or which lock holds it back. A call that went on with the subscription says
+  so. The update needs nothing from you.
+
   Weaver 0.3.40: the page Jetzt shows which Weaver runs, as "<version> · <commit>", and how many commits main is ahead
   under apps/weaver/, with "ausrollen" when there are any. The image now writes its version and commit into the forest
   (version.json); an image built without them shows "Version unbekannt". Nothing to do on the update.
