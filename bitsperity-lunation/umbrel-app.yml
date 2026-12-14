@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-lunation
 category: developer
 name: Lunation
-version: "2.51.0"
+version: "2.52.0"
 tagline: The plan as a document you and your agents share
 description: >-
   Lunation is where you and your agents plan, and where you decide. The start
@@ -57,7 +57,8 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Lunation 2.51.0. A report of what someone saw now says with `on` whether its steps run on the live system or in the repository (then its version is the commit), and `observe` refuses a report without it. Older reports show `on: live` when where is a web address; for the others the first person who reproduces them says it. Reproducing asks "Where did you follow the steps?" when the report does not say. Your plan data stays.
+  Lunation 2.52.0. A requirement, a design, an objection or Work can now follow from an observation that is reproduced or being fixed, as long as it also stands where the plan's layers put it; `object` and `plan` list them. Your plan data stays.
+  Earlier, in 2.51.0: A report of what someone saw now says with `on` whether its steps run on the live system or in the repository (then its version is the commit), and `observe` refuses a report without it. Older reports show `on: live` when where is a web address; for the others the first person who reproduces them says it. Reproducing asks "Where did you follow the steps?" when the report does not say. Your plan data stays.
   Earlier, in 2.50.0: New: the tool `view` with `paths` and no name answers which views each repository path lies under, and so does `GET /v1/views`; it writes nothing, and a read-only key may use it. Your plan data stays.
   Earlier, in 2.49.0: With a view picked in the top bar, "Read the branch" reads only that view's objects below the one you opened, each under the objects above it; with All it reads everything as before. Your plan data stays.
   Earlier, in 2.48.2: No change to what you see or how it works; the connection to Moonstone uses the WebSocket built into Node, so the app needs one package less.
