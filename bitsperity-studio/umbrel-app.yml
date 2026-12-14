@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-studio
 category: developer
 name: Forester
-version: "3.19.1"
+version: "3.19.3"
 tagline: See what a Canopy forest is doing
 description: >-
   Forester is the window onto a Canopy forest. It shows what each agent is doing,
@@ -31,6 +31,14 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
+  Forester 3.19.3, on Canopy 3.19.3: brings what 3.19.2 promised, whose release did not finish. A forest with
+  `workspace.run_as` clones on every git version, and the `coding` pack says why a pull request's CI failed and runs
+  a failed job again once per head. The update needs nothing from you.
+
+  Forester 3.19.2, on Canopy 3.19.2: a forest with `workspace.run_as` clones on every git version. The sandbox user
+  clones from a bundle file the runner made, so a git before 2.45, as in the images, no longer refuses the runner's
+  copy. The update needs nothing from you.
+
   Forester 3.19.1, on Canopy 3.19.1: a forest with `workspace.run_as` clones a private repository again. The runner
   fetches it with its own login and the sandbox user clones from that copy, so the user still never gets the login.
   The update needs nothing from you.
