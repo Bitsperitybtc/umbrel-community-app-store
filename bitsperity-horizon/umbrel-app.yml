@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-horizon
 category: finance
 name: Horizon
-version: "0.16.2"
+version: "0.16.3"
 tagline: Ideas and paid work on Nostr
 description: >-
   bitsperity Horizon is a client-side market for ideas and paid work on
@@ -23,8 +23,10 @@ description: >-
   after the Umbrel login, and where you can also regenerate it. The MCP signs
   through Moonstone.
 releaseNotes: >-
-  Horizon 0.16.2. No change in behaviour: the scale note in the docs keeps
-  its decisions, and the performance budgets are pinned by a test.
+  Horizon 0.16.3. The MCP README now keeps how to run and connect the server.
+  Nothing changes in use. Horizon 0.16.2: no change in behaviour, the scale
+  note in the docs keeps its decisions, and the performance budgets are pinned
+  by a test.
 developer: Bitsperity
 website: https://github.com/Bitsperitybtc/horizon
 dependencies:
