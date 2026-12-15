@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.47"
+version: "0.3.48"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -26,6 +26,10 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
+  Weaver 0.3.48: a test that fails at times without a change is reported in Lunation as a finding of the repository
+  (on: repository) at its commit, and its first step is the command that runs it, so the checker can reproduce it in a
+  fresh clone. The update needs nothing from you.
+
   Weaver 0.3.47: released so that what the park of a pull request writes can be checked on the live system. The question about a parked pull request is archived with one sentence: "Pull request #N is back in the row: someone else pushed <sha12> to it.", "Pull request #N is back in the row: the label weaver:parked was taken off.", "Pull request #N was merged." or "Pull request #N was closed without a merge."; a pull request that is parked again has one open question, archived with "Replaced by the question <id> of the new park of pull request #N." No sentence says "without your answer", since the owner may have answered "Leave it". Nothing to do on the update.
 
   Earlier, in 0.3.46, on Canopy 3.19.3: the proof that repairs no longer get anywhere, the comparison of a red check with main and the set-up of
