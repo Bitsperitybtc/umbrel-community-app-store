@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.41"
+version: "0.3.42"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -26,6 +26,11 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
+  Weaver 0.3.42: what the model's processes see is one allowlist (`MODEL_ENV`), no longer a list of forbidden names in one
+  script and a list of allowed ones in another. A setting, `WEAVER_MODEL_USER`, which the image sets to `model`, says
+  that the model has a user of its own; no script looks for `/home/model`, `/state` or an owner any more. Nothing to do
+  on the update.
+
   Weaver 0.3.41, on Canopy 3.18.0: the page Jetzt shows for each agent its last tick and its next scheduled run, worked
   out from the schedules in canopy.yaml, and marks an agent that is more than two beats late. Each waiting job and pull
   request says why in one sentence, on Jetzt and on its way: its place in the row, that it waits for CI, that it is
