@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-lunation
 category: developer
 name: Lunation
-version: "2.56.3"
+version: "2.56.4"
 tagline: The plan as a document you and your agents share
 description: >-
   Lunation is where you and your agents plan, and where you decide. The start
@@ -57,7 +57,8 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Lunation 2.56.3. No change to what you see or how it works; the old 2.0 upgrade plan is removed from the repository. Your plan data stays.
+  Lunation 2.56.4. The architecture, vision, agent and brand notes keep only their reasons; new checks keep the domain free of network code and the brand copies equal to the shared brand. Your plan data stays.
+  Earlier, in 2.56.3: No change to what you see or how it works; the old 2.0 upgrade plan is removed from the repository. Your plan data stays.
   Earlier, in 2.56.2: No change to what you see or how it works; only the README's Model section was shortened.
   Earlier, in 2.56.1: the skills now say that a reproduced observation can lead to a new requirement, a changed decision, technical debt or a close as "cause outside", not only to a fix. Nothing changes in the app itself. Your plan data stays.
   Earlier, in 2.56.0: An observation now reads "being fixed" while anything that follows from it is open (a requirement, a design, an objection or Work), and "fixed" once a second key proved every Work below it with every step of the observation; an objection settled with "The plan is right" closes it as intended. `object` and `plan` list that Work, `status` shows its steps to the checker, and the road in the Observations block shows each follower with its Work and checks and names every result (Reproduced, Not reproduced, Duplicate, Closed: cause outside). Your plan data stays.
