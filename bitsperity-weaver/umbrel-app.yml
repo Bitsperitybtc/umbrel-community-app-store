@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.49"
+version: "0.3.50"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -26,7 +26,8 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
-  Weaver 0.3.49: the checker reproduces an observation where its steps run. One that says `on: repository` is followed in a
+  Weaver 0.3.50: the planner's skills now place a reproduced observation by any row of lunation-change (a fix, a new requirement, a changed decision, technical debt, or a cause outside) and write the new requirement a chosen fix needs before its Work. The update needs nothing from you.
+  Earlier, in 0.3.49: the checker reproduces an observation where its steps run. One that says `on: repository` is followed in a
   fresh clone at the reported commit, set up like the builder's; one that says `on: live` stays on the live system; one
   that says nothing is placed once (a URL is live, a commit is the repository). A test that fails only at times is
   confirmed by two independent sightings or by ten runs, and ten green runs wait for the next sighting. The update needs
