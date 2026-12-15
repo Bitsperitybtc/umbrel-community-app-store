@@ -40,7 +40,6 @@ if [[ ! -e "${data_dir}/db.env" ]]; then
     > "${data_dir}/db.env"
 fi
 
-# The relation models left this app for Ollama on the laptop (1.6 GB GGUFs no longer needed here).
 rm -f "${data_dir}/relation.env"
 rm -rf "${data_dir}/data/models"
 

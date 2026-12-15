@@ -24,8 +24,6 @@ log() { echo "[restore] $*"; }
 mkdir -p "${STATE_DIR}"
 rm -f "${gate}"
 
-# Machine-readable: lines "notus-restore-count<TAB>schema.table<TAB>rows" between BEGIN/END.
-# A copy goes to $STATE_DIR/counts-<status>.txt in the format of compare-counts.mjs.
 counts() {
   psql -XAt -v ON_ERROR_STOP=1 -F "$(printf '\t')" -f "${COUNTS_SQL}" > "${STATE_DIR}/counts-$1.txt"
   echo "notus-restore-count BEGIN $1"
