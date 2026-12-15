@@ -1,6 +1,6 @@
 # Umbrel package. Canonical copy: Bitsperitybtc/bitsperity apps/moonstone/umbrel/bitsperity-moonstone/;
 # Bitsperitybtc/umbrel-community-app-store carries an identical copy.
-# Tag only here; the community-store copy adds the digest. release-moonstone.yml builds the image from a `moonstone/v*` tag.
+# Tag only here; the community-store copy adds the digest. release.yml in the monorepo builds the image when `version` in umbrel-app.yml is raised.
 #
 # UI 8740 = app_proxy (Umbrel login). Mailbox 8741 = published WebSocket, no
 # cookie (NIP-46 is the access control). The same relay is wss://<host>:8740/mailbox
@@ -17,10 +17,10 @@ services:
       PROXY_AUTH_WHITELIST: "/mcp,/mcp/health,/nostr-mcp,/nostr-mcp/health,/mailbox,/pairing-offers"
 
   # One-shot step before the signer: earlier images ran as root and left root-owned
-  # 0600 files in /data. The signer now runs as uid 1000 (USER node), so the data must be
+  # 0600 files in /data. The signer runs as uid 1000 (USER node), so the data must be
   # its own. A no-op once it is. Uses the signer image, so nothing extra is pulled.
   data_owner:
-    image: ghcr.io/bitsperitybtc/moonstone:0.9.4@sha256:163771c6e2a7b48770e1b1dd87488a7dd5f81e3ffbb8ec662dd649494f306c49
+    image: ghcr.io/bitsperitybtc/moonstone:0.9.5@sha256:5d03b646a0d587ade7429a361af60ffecfd127dffa817ab0dcedcce20f616a7a
     user: "0:0"
     restart: "no"
     volumes:
@@ -28,7 +28,7 @@ services:
     entrypoint: ["chown", "-R", "1000:1000", "/data"]
 
   signer:
-    image: ghcr.io/bitsperitybtc/moonstone:0.9.4@sha256:163771c6e2a7b48770e1b1dd87488a7dd5f81e3ffbb8ec662dd649494f306c49
+    image: ghcr.io/bitsperitybtc/moonstone:0.9.5@sha256:5d03b646a0d587ade7429a361af60ffecfd127dffa817ab0dcedcce20f616a7a
     restart: on-failure
     stop_grace_period: 1m
     volumes:
@@ -41,7 +41,6 @@ services:
       LISTEN: 0.0.0.0:8740
       # Container name: all Umbrel apps share umbrel_main_network, where `relay` can be another app.
       DEFAULT_SIGNER_DIAL: ws://bitsperity-moonstone_relay_1:8080
-      # Local relays /nostr-mcp may open: the bitsperity Beacon app's relay container.
       NOSTR_LOCAL_RELAYS: ws://bitsperity-beacon_relay_1:7777
       MOONSTONE_PAIRING_TOKEN: "${MOONSTONE_PAIRING_TOKEN:-}"
       LOG_LEVEL: info
@@ -64,18 +63,6 @@ services:
       start_period: 20s
 
   relay:
-    # NIP-46 mailbox: bitsperity Beacon (strfry), multi-arch, kind 24133 only.
-    # Port 8080 inside, so DEFAULT_SIGNER_DIAL and stored dials stay valid.
-    # The database is a tmpfs, so nothing survives a restart (24133 is ephemeral).
-    # strfry runs as uid 1000; a tmpfs without uid/gid is root-owned and strfry
-    # exits with "mdb_env_open: Permission denied" (as in Moonstone 0.3.10).
-    # ghcr.io/bitsperitybtc/beacon:0.4.4, the image the Beacon app ships (multi-arch, amd64 + arm64).
-    # 0.1.1 was deleted with the old GHCR package. From 0.2.0 the image entrypoint is
-    # the NIP-50 search front (node /app/search/server.mjs), which listens on
-    # BEACON_PORT and starts strfry on 127.0.0.1:7778 from the args after `--`.
-    # So the front gets port 8080, strfry stays on 7778, and the entrypoint is
-    # restated without its trailing `relay` so the --set overrides reach strfry
-    # before the subcommand.
     image: ghcr.io/bitsperitybtc/beacon:0.4.4@sha256:f86feeb46d95192dafbefce6f2fc3c25ce485a9977bb11b1a12ba5c5eb622a4a
     restart: on-failure
     # Same as the bitsperity Beacon app: an init reaps strfry's children and forwards
@@ -85,11 +72,17 @@ services:
     ports:
       - "8741:8080"
     user: "1000:1000"
+    # strfry runs as uid 1000; a tmpfs without uid/gid is root-owned and strfry
+    # exits with "mdb_env_open: Permission denied".
     tmpfs:
       - /app/strfry-db:uid=1000,gid=1000,mode=0700
     environment:
       RELAY_WRITE_KINDS: "24133"
       BEACON_PORT: "8080"
+    # The image entrypoint is the NIP-50 search front (node /app/search/server.mjs), which
+    # listens on BEACON_PORT and starts strfry on 127.0.0.1:7778 from the args after `--`.
+    # So the front gets port 8080, strfry stays on 7778, and the entrypoint is restated
+    # without its trailing `relay` so the --set overrides reach strfry before the subcommand.
     entrypoint:
       - node
       - /app/search/server.mjs
