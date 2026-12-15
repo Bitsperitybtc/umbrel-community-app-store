@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.42"
+version: "0.3.43"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -26,7 +26,9 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
-  Weaver 0.3.42: what the model's processes see is one allowlist (`MODEL_ENV`), no longer a list of forbidden names in one
+  Weaver 0.3.43: no change to what Weaver does; the build and repair prompts name only the field the model sets for each rule the code enforces, and each app's README says what its E2E suite needs. The update needs nothing from you.
+
+  Earlier, in 0.3.42: what the model's processes see is one allowlist (`MODEL_ENV`), no longer a list of forbidden names in one
   script and a list of allowed ones in another. A setting, `WEAVER_MODEL_USER`, which the image sets to `model`, says
   that the model has a user of its own; no script looks for `/home/model`, `/state` or an owner any more. Nothing to do
   on the update.
