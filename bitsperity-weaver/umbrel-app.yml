@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.45"
+version: "0.3.46"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -26,7 +26,11 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
-  Weaver 0.3.45, on Canopy 3.18.0: Weaver builds a Work only within one part of the repository, as you divided it into
+  Weaver 0.3.46, on Canopy 3.19.3: the proof that repairs no longer get anywhere, the comparison of a red check with main and the set-up of
+  a clone once per lockfile are now Canopy's coding pack's (`coding.stuck`, the skill `coding.red-check`), no longer
+  Weaver's own scripts. Nothing changes for you; the App Settings are the same.
+
+  Earlier, in 0.3.45, on Canopy 3.18.0: Weaver builds a Work only within one part of the repository, as you divided it into
   views in Lunation. When the plan of a Work reaches into more than one view, the builder opens no branch and no pull
   request, counts no attempt and asks nobody: it gives the Work back and wakes the planner, which writes one Work per
   view under the same design, the one that uses the other after it. A Work an agent wrote is archived; one you wrote
