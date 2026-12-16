@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-studio
 category: developer
 name: Forester
-version: "3.19.3"
+version: "3.20.0"
 tagline: See what a Canopy forest is doing
 description: >-
   Forester is the window onto a Canopy forest. It shows what each agent is doing,
@@ -31,6 +31,10 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
+  Forester 3.20.0, on Canopy 3.20.0: a job whose tree was changed by an update keeps its start values and goes on from
+  the events it already took, instead of starting over and waiting for an event that came before. A forest can hand a
+  job its work as start values and read it back in its tree. The update needs nothing from you.
+
   Forester 3.19.3, on Canopy 3.19.3: brings what 3.19.2 promised, whose release did not finish. A forest with
   `workspace.run_as` clones on every git version, and the `coding` pack says why a pull request's CI failed and runs
   a failed job again once per head. The update needs nothing from you.
