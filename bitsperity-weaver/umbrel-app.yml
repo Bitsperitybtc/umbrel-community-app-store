@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.51"
+version: "0.3.52"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -26,7 +26,11 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
-  Weaver 0.3.51, on Canopy 3.20.0: Weaver no longer keeps its own copies of what Canopy now does for every forest that writes code. Canopy makes the clone in each job's workspace and runs the clone's set-up, the weekly look at main and the monthly count as the model user, so Weaver's own code for cloning and for running things as that user is gone. Which build, which check and which merge is under way is a lock of Canopy's (`building`, `checking`, `landing`), freed by Canopy when its job ends or is cancelled. And a job that an update of Weaver finds in the middle of its work keeps what it was started with and the events it took, instead of starting over or waiting for an event that came before, so an update at any time goes on where the job was. The page Jetzt shows what waits for a lock from Canopy's facts. The update needs nothing from you.
+  Weaver 0.3.52, on Canopy 3.20.0: on a Dependabot branch the fixer brings the standalone lockfiles in line with `npm run deps:sync`
+  before it repairs anything, by script and without a model call, and pushes the result as a commit of its own, so a group
+  update no longer waits for a person to fix a stale lockfile. Nothing changes for you; the App Settings are the same.
+
+  Earlier, in 0.3.51, on Canopy 3.20.0: Weaver no longer keeps its own copies of what Canopy now does for every forest that writes code. Canopy makes the clone in each job's workspace and runs the clone's set-up, the weekly look at main and the monthly count as the model user, so Weaver's own code for cloning and for running things as that user is gone. Which build, which check and which merge is under way is a lock of Canopy's (`building`, `checking`, `landing`), freed by Canopy when its job ends or is cancelled. And a job that an update of Weaver finds in the middle of its work keeps what it was started with and the events it took, instead of starting over or waiting for an event that came before, so an update at any time goes on where the job was. The page Jetzt shows what waits for a lock from Canopy's facts. The update needs nothing from you.
 
   Earlier, in 0.3.50: the planner's skills now place a reproduced observation by any row of lunation-change (a fix, a new requirement, a changed decision, technical debt, or a cause outside) and write the new requirement a chosen fix needs before its Work. The update needs nothing from you.
 
