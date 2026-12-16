@@ -41,8 +41,8 @@ services:
       PROXY_AUTH_WHITELIST: "*"
 
   runner:
-    # Multi-arch (linux/amd64 + linux/arm64) weaver:0.3.50, which runs on canopy:3.19.3. Tag only here; the community-store copy adds the digest.
-    image: ghcr.io/bitsperitybtc/weaver:0.3.50@sha256:c9a20bede6786ff2869ddd09b37f76d75e2f6f1d9ddf51e499bfa4042c5516cc
+    # Multi-arch (linux/amd64 + linux/arm64) weaver:0.3.51, which runs on canopy:3.20.0. Tag only here; the community-store copy adds the digest.
+    image: ghcr.io/bitsperitybtc/weaver:0.3.51@sha256:842bbfbfdfc3a1fe86c6f7c7e95d7d22f44b87e084686abf9923caa1c6fae708
     restart: unless-stopped
     stop_grace_period: 1m
     init: true
@@ -56,7 +56,7 @@ services:
       MOONSTONE_RELAYS: ws://bitsperity-moonstone_relay_1:8080
       # What a Work cost is read from the observe service below, with its token (an App Setting).
       CANOPY_OBSERVE_URL: http://bitsperity-weaver_observe_1:8787
-      # The repository Weaver keeps (an App Setting); scripts/serve.sh writes it into canopy.yaml at start.
+      # The repository Weaver keeps (an App Setting). serve.sh derives the address Canopy clones it from (https://github.com/<WEAVER_REPO>.git), so the clone follows the setting.
       WEAVER_REPO: Bitsperitybtc/bitsperity
       # The Lunation decisions Weaver's questions follow from (App Settings).
       WEAVER_PR_DECISION: 7c4bbf485b2e
@@ -72,7 +72,7 @@ services:
     mem_limit: 6g
 
   observe:
-    image: ghcr.io/bitsperitybtc/weaver:0.3.50@sha256:c9a20bede6786ff2869ddd09b37f76d75e2f6f1d9ddf51e499bfa4042c5516cc
+    image: ghcr.io/bitsperitybtc/weaver:0.3.51@sha256:842bbfbfdfc3a1fe86c6f7c7e95d7d22f44b87e084686abf9923caa1c6fae708
     restart: unless-stopped
     init: true
     # observe-http on 0.0.0.0, for the web service and Forester in their own containers, after the settings file
@@ -93,7 +93,7 @@ services:
   web:
     # Weaver's web front end (apps/weaver-web), multi-arch like the runner's image and released with it:
     # the same tag as weaver above, always. Tag only here; the community-store copy adds the digest.
-    image: ghcr.io/bitsperitybtc/weaver-web:0.3.50@sha256:eee400f33bf8128b8401569bfd83ef5ed1a0fa27ebcf4049e0bd10391f6b36a0
+    image: ghcr.io/bitsperitybtc/weaver-web:0.3.51@sha256:cdf24090444c5788de8aa6b98edeab468a65f958a50d39a0608489ce2091d418
     restart: unless-stopped
     init: true
     environment:
