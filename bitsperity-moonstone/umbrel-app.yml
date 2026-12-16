@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-moonstone
 category: social
 name: Moonstone
-version: "0.9.6"
+version: "0.9.7"
 tagline: Hold Nostr keys on your node and sign for any NIP-46 client
 description: >-
   bitsperity Moonstone holds your Nostr identities on this node and signs for
@@ -24,7 +24,8 @@ description: >-
   the bitsperity Beacon app. Install Beacon for that, or set another relay in
   Settings. Moonstone does not require Beacon.
 releaseNotes: >-
-  Moonstone 0.9.6. No change to what you see or how it works; the licence notices list the packages the image carries. Your keys stay on this node.
+  Moonstone 0.9.7. No change to what you see or how it works; the architecture notes are shorter and their rules are tests. Your keys stay on this node.
+  Earlier, in 0.9.6: No change to what you see; the licence notices list the packages the image carries.
   Earlier, in 0.9.5: No change in behaviour; the README names the build step before the e2e.
   Earlier, in 0.9.4: Built from the shared image file and runs in production mode. Your keys stay on this node.
 developer: Bitsperity
