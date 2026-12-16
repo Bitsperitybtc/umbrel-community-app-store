@@ -8,49 +8,17 @@ This folder is the installable Umbrel app. It ships through the bitsperity Commu
    `https://github.com/Bitsperitybtc/umbrel-community-app-store`
 2. Install **Moonstone** (app id `bitsperity-moonstone`, directory `bitsperity-moonstone/`).
 
-The compose file pulls `ghcr.io/bitsperitybtc/moonstone:<version>` (published, amd64 + arm64). Here it is pinned by tag only; the copy in the store adds the digest.
+The compose file pulls `ghcr.io/bitsperitybtc/moonstone:<version>`. Here it is pinned by tag only; the copy in the store adds the digest.
 
 This folder (`apps/moonstone/umbrel/bitsperity-moonstone/`) is the canonical package. `Bitsperitybtc/umbrel-community-app-store` holds a copy of `umbrel-app.yml`, `docker-compose.yml`, `icon.png` and `gallery/`; change it here first, then copy it there.
 
 ## Requirements
 
-- `manifestVersion: 1`, which umbrelOS reads as 1.0.0.
-- umbrelOS 2.0.0 or newer. The manifest uses `environment:` (app settings), which umbrelOS 1.x does not have, and compose relies on the 2.0 app gateway at `10.21.0.1`.
-- Image `linux/amd64` and `linux/arm64` (built by `.github/workflows/release.yml` in the monorepo). The mailbox image, bitsperity Beacon, is published for both too.
+umbrelOS 2.0.0 or newer. The manifest uses `environment:` (app settings), which umbrelOS 1.x does not have, and compose relies on the 2.0 app gateway at `10.21.0.1`.
 
-## Release
+## Paths that skip the Umbrel login
 
-`version` in `umbrel-app.yml` always names the image tag that `docker-compose.yml` pins: `scripts/ci/umbrel-packages.test.mjs` at the monorepo root fails when they differ or when an image carries a digest here. A release is one pull request that raises `version` and `releaseNotes` in `umbrel-app.yml`, the `signer` and `data_owner` image tag in `docker-compose.yml`, `CHANGELOG.md`, and the `version` in `package.json` and `web/package.json`. After the merge, `.github/workflows/release.yml` builds `linux/amd64` and `linux/arm64`, smokes the image (healthy, uid 1000, no tsx), tags `moonstone/v<version>`, and pushes the package into `Bitsperitybtc/umbrel-community-app-store` with the index digest of each image. See `.github/RELEASES.md`.
-
-| Ref | Tags on GHCR |
-| --- | --- |
-| merge that raises `version` (release.yml) | `<version>` |
-| push to `main`, pull request | no image is pushed (CI builds and smokes it in the e2e job) |
-
-The GHCR package is public; Umbrel cannot pull a private image.
-
-## Ports
-
-| Port | Role |
-| --- | --- |
-| 8740 | UI, Umbrel-authed via the umbrelOS app gateway |
-| 8741 | NIP-46 mailbox WebSocket, no Umbrel cookie |
-| 8740 `/mailbox` | Same mailbox for https pages (`wss://<host>:8740/mailbox`), whitelisted, no Umbrel cookie |
-
-Umbrel injects `APP_SEED`. Compose passes it into the signer, which derives the API token (HKDF-SHA256, label `moonstone-api`) from the raw seed bytes and does not log the seed or the token. An empty (`APP_SEED=""`), shorter than 32 characters, or whitespace-padded seed aborts startup. The admin MCP token is a different derivation (`deriveMcpToken`, app id `bitsperity-moonstone`, HKDF info `bitsperity-mcp:bitsperity-moonstone`). Both MCP tokens are kept in the data volume (`/data/mcp-token`, `/data/nostr-mcp-token`, mode 0600), start as these derived values, and can be regenerated in Settings (the old token stops working at once); they are never logged. Settings shows the admin token behind the session cookie. The Nostr MCP token is `deriveMcpToken(APP_SEED, "bitsperity-moonstone-nostr")` (HKDF info `bitsperity-mcp:bitsperity-moonstone-nostr`). It is not an environment variable. Settings shows it behind the session cookie. `PROXY_AUTH_WHITELIST` is exactly `/mcp,/mcp/health,/nostr-mcp,/nostr-mcp/health,/mailbox,/pairing-offers`: those six paths skip the Umbrel login, each with its own guard. `/api` and the UI pages are not whitelisted.
-
-| Path | What guards it |
-| --- | --- |
-| `/mcp` | the admin MCP bearer; no tool approves a connection, returns a secret or changes the signer address |
-| `/mcp/health` | nothing; `GET` answers `{"ok":true}` only |
-| `/nostr-mcp` | the Nostr MCP bearer; publishing still needs approval on the Approve screen |
-| `/nostr-mcp/health` | nothing; `GET` answers `{"ok":true}` only |
-| `/mailbox` | only WebSocket upgrades to the mailbox relay, where NIP-46 is the access control; any other request is `426`, with no page and no cookie |
-| `/pairing-offers` | the `MOONSTONE_PAIRING_TOKEN` bearer, `POST` only; `404` when the setting is empty; it only lists a pairing as waiting and never approves or signs |
-
-Compose does not set `MOONSTONE_TEST_RESET`, so the test-reset tool and `POST /api/test/reset` stay off. `MOONSTONE_ALLOWED_HOSTS` is an Umbrel app setting (default empty). Set it to a MagicDNS name such as `umbrel.tailXXXX.ts.net` when the UI is opened on that host. The bare name `umbrel` is allowed without the variable. `MOONSTONE_PROXY_HOST` is `10.21.0.1`, the umbrelOS app-network gateway that the 2.0 app gateway proxies from, so the session cookie is issued to that source.
-
-The mailbox is the bitsperity Beacon image (strfry) with `RELAY_WRITE_KINDS=24133`, so it accepts kind `24133` only. Its settings are `--set` flags in the compose `command`, so there is no config file to mount. It listens on 8080 inside the container, runs as uid 1000, and keeps its database on a tmpfs owned by uid 1000 (`uid=1000,gid=1000,mode=0700`; a root-owned tmpfs stops strfry with `mdb_env_open: Permission denied`).
+Clients on other devices and agents cannot present the Umbrel session cookie, so the paths in `PROXY_AUTH_WHITELIST` in `docker-compose.yml` skip the Umbrel login. Each has its own guard (a bearer token, or NIP-46 on the mailbox); `/api` and the UI pages are never whitelisted. The GHCR package must stay public: Umbrel cannot pull a private image.
 
 ## Same-node clients (optional)
 
