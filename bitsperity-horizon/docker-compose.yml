@@ -18,7 +18,7 @@ services:
   # The MCP container of earlier versions ran as root, so its files in
   # ${APP_DATA_DIR}/mcp are root-owned. This hands them to uid 1000 (node) before web starts.
   data_owner:
-    image: ghcr.io/bitsperitybtc/horizon:0.16.5@sha256:67e5eeffac24a4ea6372ca36524b7f96a545185b3d91a2f75f5a903f3d3b201e
+    image: ghcr.io/bitsperitybtc/horizon:0.16.6@sha256:14d91b05ea637e5c506451e59b2b0d76bff07d829c19ce3850be780c60ada446
     user: "0:0"
     restart: "no"
     volumes:
@@ -26,7 +26,7 @@ services:
     entrypoint: ["chown", "-R", "1000:1000", "/data"]
 
   web:
-    image: ghcr.io/bitsperitybtc/horizon:0.16.5@sha256:67e5eeffac24a4ea6372ca36524b7f96a545185b3d91a2f75f5a903f3d3b201e
+    image: ghcr.io/bitsperitybtc/horizon:0.16.6@sha256:14d91b05ea637e5c506451e59b2b0d76bff07d829c19ce3850be780c60ada446
     restart: on-failure
     stop_grace_period: 1m
     init: true
