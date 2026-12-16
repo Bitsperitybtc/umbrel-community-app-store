@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.52"
+version: "0.3.53"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -26,7 +26,11 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
-  Weaver 0.3.52, on Canopy 3.20.0: on a Dependabot branch the fixer brings the standalone lockfiles in line with `npm run deps:sync`
+  Weaver 0.3.53, on Canopy 3.20.0: an observation whose steps the checker cannot run is answered in Lunation with `cannot` and the checker's
+  note, and is not tried again every day: it gets a new job only when Lunation offers it again after a change. The update
+  needs nothing from you.
+
+  Earlier, in 0.3.52, on Canopy 3.20.0: on a Dependabot branch the fixer brings the standalone lockfiles in line with `npm run deps:sync`
   before it repairs anything, by script and without a model call, and pushes the result as a commit of its own, so a group
   update no longer waits for a person to fix a stale lockfile. Nothing changes for you; the App Settings are the same.
 
