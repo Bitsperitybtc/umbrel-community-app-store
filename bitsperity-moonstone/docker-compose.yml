@@ -20,7 +20,7 @@ services:
   # 0600 files in /data. The signer runs as uid 1000 (USER node), so the data must be
   # its own. A no-op once it is. Uses the signer image, so nothing extra is pulled.
   data_owner:
-    image: ghcr.io/bitsperitybtc/moonstone:0.9.8@sha256:05baf28842b492f9e3abb5af3fc81b5045a3b3627b6455b48b4565ae67e78128
+    image: ghcr.io/bitsperitybtc/moonstone:0.9.9@sha256:d0bcaf8e57f28ebcffee2a4e9285e6627352d56fb1e8fe921c23f1c5cd0aa752
     user: "0:0"
     restart: "no"
     volumes:
@@ -28,7 +28,7 @@ services:
     entrypoint: ["chown", "-R", "1000:1000", "/data"]
 
   signer:
-    image: ghcr.io/bitsperitybtc/moonstone:0.9.8@sha256:05baf28842b492f9e3abb5af3fc81b5045a3b3627b6455b48b4565ae67e78128
+    image: ghcr.io/bitsperitybtc/moonstone:0.9.9@sha256:d0bcaf8e57f28ebcffee2a4e9285e6627352d56fb1e8fe921c23f1c5cd0aa752
     restart: on-failure
     stop_grace_period: 1m
     volumes:
