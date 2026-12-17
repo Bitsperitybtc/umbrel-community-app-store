@@ -8,9 +8,7 @@ This folder is the installable Umbrel app. It ships through the bitsperity Commu
    `https://github.com/Bitsperitybtc/umbrel-community-app-store`
 2. Install **Moonstone** (app id `bitsperity-moonstone`, directory `bitsperity-moonstone/`).
 
-The compose file pulls `ghcr.io/bitsperitybtc/moonstone:<version>`. Here it is pinned by tag only; the copy in the store adds the digest.
-
-This folder (`apps/moonstone/umbrel/bitsperity-moonstone/`) is the canonical package. `Bitsperitybtc/umbrel-community-app-store` holds a copy of `umbrel-app.yml`, `docker-compose.yml`, `icon.png` and `gallery/`; change it here first, then copy it there.
+Change the package here first; the release copies it to the store.
 
 ## Requirements
 
