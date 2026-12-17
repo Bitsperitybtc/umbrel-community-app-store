@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-lunation
 category: developer
 name: Lunation
-version: "2.57.4"
+version: "2.57.5"
 tagline: The plan as a document you and your agents share
 description: >-
   Lunation is where you and your agents plan, and where you decide. The start
@@ -57,7 +57,8 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Lunation 2.57.4. No change to what you see or how it works: this release carries the view-narrowed "Read the branch" (2.49.0) to the live check, which reads lunation-e2e. Your plan data stays.
+  Lunation 2.57.5. `plan` with the id of an observation now answers that observation with its fix design or fix question and every follower (requirement, design, objection, Work) with its kind and link, so a large Area that is cut before its observations can still be read. Your plan data stays.
+  Earlier, in 2.57.4: No change to what you see or how it works: this release carries the view-narrowed "Read the branch" (2.49.0) to the live check, which reads lunation-e2e. Your plan data stays.
   Earlier, in 2.57.3: Lunation's MCP signs through Moonstone with Kit's relay client on the WebSocket built into Node 22, and no longer needs the ws package. Your plan data stays.
   Earlier, in 2.57.2: No change to what you see or how it works; the README is short. Your plan data stays.
   Earlier, in 2.57.1: No change to what you see or how it works: the skills tell a reproducer where to follow the steps, when to answer cannot, and how to judge something that fails only at times. Your plan data stays.
