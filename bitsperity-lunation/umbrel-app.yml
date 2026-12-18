@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-lunation
 category: developer
 name: Lunation
-version: "2.59.3"
+version: "2.59.4"
 tagline: The plan as a document you and your agents share
 description: >-
   Lunation is where you and your agents plan, and where you decide. The start
@@ -57,7 +57,8 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Lunation 2.59.3. No change to what you see: a read-only key's check tool now says what result=cannot does. Your plan data stays.
+  Lunation 2.59.4. No change to what you see or how it works: this release carries the "closed: cause outside" close of 2.53.0 to the live check, which reads lunation-e2e. Your plan data stays.
+  Earlier, in 2.59.3: No change to what you see: a read-only key's check tool now says what result=cannot does. Your plan data stays.
   Earlier, in 2.59.2: No change to what you see or how it works: this release carries the view-narrowed "Read the branch" (2.49.0) to the live check, which reads lunation-e2e. Your plan data stays.
   Earlier, in 2.59.1: No change to what you see or how it works; the README cut is proven by Lunation's lower text baseline (23492). Your plan data stays.
   Earlier, in 2.59.0: On Flow, "Reproduce observations" now has a fourth answer, "Cannot…", for when you cannot follow the steps: it asks what stopped you and saves that as the answer, with the same five-second Undo. The queue no longer fails when you answer the last observation. Your plan data stays.
