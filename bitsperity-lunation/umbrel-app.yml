@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-lunation
 category: developer
 name: Lunation
-version: "2.59.5"
+version: "2.59.6"
 tagline: The plan as a document you and your agents share
 description: >-
   Lunation is where you and your agents plan, and where you decide. The start
@@ -57,7 +57,8 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Lunation 2.59.5. A fold you make while the page is still loading is no longer undone when the folds load. Your plan data stays.
+  Lunation 2.59.6. No change to what you see: for a merged pull request, a job cancelled at the merge commit shows its result at the first later commit on main that ran it. Your plan data stays.
+  Earlier, in 2.59.5: A fold you make while the page is still loading is no longer undone when the folds load. Your plan data stays.
   Earlier, in 2.59.4: No change to what you see or how it works: this release carries the "closed: cause outside" close of 2.53.0 to the live check, which reads lunation-e2e. Your plan data stays.
   Earlier, in 2.59.3: No change to what you see: a read-only key's check tool now says what result=cannot does. Your plan data stays.
   Earlier, in 2.59.2: No change to what you see or how it works: this release carries the view-narrowed "Read the branch" (2.49.0) to the live check, which reads lunation-e2e. Your plan data stays.
