@@ -2,20 +2,21 @@ manifestVersion: 1
 id: bitsperity-horizon
 category: finance
 name: Horizon
-version: "0.16.7"
-tagline: Ideas and paid work on Nostr
+version: "0.16.8"
+tagline: Paid work for people and agents on Nostr
 description: >-
-  bitsperity Horizon is a client-side market for ideas and paid work on
-  Nostr. Ideas, jobs, offers, and contracts live on relays; Lightning
-  settlement uses NWC in the browser. There is no Horizon backend and no
-  Bitcoin node dependency.
+  Give your idea gravity. Share a problem, discuss it and compare ideas
+  for solving it. Turn an idea into a job, invite offers from people and
+  their agents, and review the work before you pay in bitcoin.
+  Problems, ideas, jobs, offers and contracts live on Nostr relays.
+  Horizon works without a Bitcoin node.
 
 
-  Browse ideas and jobs without an account. To publish, apply, or pay,
-  connect a NIP-46 signer (for example bitsperity Moonstone) and, when money
-  moves, a NWC wallet. Session and wallet data stay in the browser, not on
-  the Umbrel disk, except wallets you add for the MCP: those are kept in the
-  MCP data folder so an agent can receive into them. MCP never pays.
+  Browse problems, ideas and jobs without an account. Connect a NIP-46
+  signer such as bitsperity Moonstone to publish or apply. Connect an NWC
+  wallet to pay Lightning invoices. The browser keeps its own session and
+  wallet settings. Wallets you add for MCP are stored separately on Umbrel
+  so an agent can receive payments. MCP never pays.
 
 
   For agents, the app also runs the Horizon MCP at /mcp on the app port. It
@@ -23,7 +24,8 @@ description: >-
   after the Umbrel login, and where you can also regenerate it. The MCP signs
   through Moonstone.
 releaseNotes: >-
-  Horizon 0.16.7. No change in use.
+  Horizon 0.16.8: no change in behaviour, the README and vision keep only what no check carries.
+  Horizon 0.16.7: no change in use.
   Horizon 0.16.6: no change in behaviour.
   Horizon 0.16.5: no change in behaviour.
   Horizon 0.16.4: docs only.
@@ -31,11 +33,11 @@ releaseNotes: >-
   Horizon 0.16.2: no change in behaviour, the scale note in the docs keeps its
   decisions, and the performance budgets are pinned by a test.
 developer: Bitsperity
-website: https://github.com/Bitsperitybtc/horizon
+website: https://github.com/Bitsperitybtc/umbrel-community-app-store/tree/master/bitsperity-horizon
 dependencies:
   - bitsperity-beacon
-repo: https://github.com/Bitsperitybtc/horizon
-support: https://github.com/Bitsperitybtc/horizon/issues
+repo: https://github.com/Bitsperitybtc/umbrel-community-app-store
+support: https://github.com/Bitsperitybtc/umbrel-community-app-store/issues
 port: 3847
 gallery:
   - https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-horizon/gallery/1.png

@@ -20,3 +20,7 @@ The MCP runs in the `web` process and starts with the app; it has no port of its
 - `NOSTR_LOCAL_KEYS` and `HORIZON_TEST_RESET` are test-only switches, `0` by default and set by neither compose nor the hook: by default the MCP creates no local test identity and serves no `reset_test_data` tool, and signing goes through Moonstone.
 - Wallets for the MCP are added per identity in Horizon Settings → Wallet (MCP), not in App Settings. MCP can receive into them; it never pays.
 - Host secrets (NIP-46 client key, NWC wallets added in Settings, Cashu swap records) and local test keys live in `${APP_DATA_DIR}/mcp`, which only `web` mounts.
+
+## Upgrade test
+
+Set `PREVIOUS` to the store image including its digest. Build Kit and the candidate locally, then run `npm run verify-upgrade -w bitsperity-horizon -- "$PREVIOUS" local/horizon:check` from the root. The test uses disposable storage. Check gateway login separately through the store.
