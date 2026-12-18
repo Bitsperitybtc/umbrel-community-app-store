@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.54"
+version: "0.3.55"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -26,7 +26,9 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
-  Weaver 0.3.54: Weaver's own notes now say where it is checked live: on the build laptop, not on the Umbrel, so a check of a Weaver change is followed in the repository and in Lunation. The update needs nothing from you.
+  Weaver 0.3.55, on Canopy 3.20.0: Weaver now records in Lunation what it did on a pull request that has no Work: a push of `npm run deps:sync` by the fixer (which files, which commit, no model call) and the merge of such a pull request with the authors of its commits, both at the decision all pull requests are examined under. The update needs nothing from you.
+
+  Earlier, in 0.3.54: Weaver's own notes now say where it is checked live: on the build laptop, not on the Umbrel, so a check of a Weaver change is followed in the repository and in Lunation. The update needs nothing from you.
 
   Earlier, in 0.3.53, on Canopy 3.20.0: an observation whose steps the checker cannot run is answered in Lunation with `cannot` and the checker's
   note, and is not tried again every day: it gets a new job only when Lunation offers it again after a change. The update
