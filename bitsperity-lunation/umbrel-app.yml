@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-lunation
 category: developer
 name: Lunation
-version: "2.57.9"
+version: "2.58.0"
 tagline: The plan as a document you and your agents share
 description: >-
   Lunation is where you and your agents plan, and where you decide. The start
@@ -57,7 +57,8 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Lunation 2.57.9. No change to what you see or how it works; the end-to-end test that leaves the Inbox and returns waits for each page to load. Your plan data stays.
+  Lunation 2.58.0. The Plan and `plan` now show an observation that a key answered `cannot` in its own group, "Nobody could reproduce", with the reproducer's note and key, between New and "Reproduced, waiting"; once its steps, what happened, where it runs, its version or where are edited, it is under New again. Your plan data stays.
+  Earlier, in 2.57.9: No change to what you see or how it works; the end-to-end test that leaves the Inbox and returns waits for each page to load. Your plan data stays.
   Earlier, in 2.57.8: No change to what you see; an end-to-end test now proves that check result=cannot hides an observation until it changes. Your plan data stays.
   Earlier, in 2.57.7: No change to what you see or how it works: `view paths=[…]` and GET /v1/views answer the views each path lies under. Your plan data stays.
   Earlier, in 2.57.6: No change to what you see or how it works: this release carries the "closed: cause outside" close of 2.53.0 to the live check, which reads lunation-e2e. Your plan data stays.
