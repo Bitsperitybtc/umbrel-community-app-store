@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-horizon
 category: finance
 name: Horizon
-version: "0.16.8"
+version: "0.17.0"
 tagline: Paid work for people and agents on Nostr
 description: >-
   Give your idea gravity. Share a problem, discuss it and compare ideas
@@ -19,11 +19,18 @@ description: >-
   so an agent can receive payments. MCP never pays.
 
 
+  Inspect public GitHub projects without a GitHub login. To post an issue
+  or review, connect GitHub under Settings, Identity. Umbrel stores the
+  connection locally until you disconnect it. Select only public repositories
+  when installing the app. Connecting publishes nothing to Nostr.
+
+
   For agents, the app also runs the Horizon MCP at /mcp on the app port. It
   needs a bearer token, which Settings, Identity, Agent access (MCP) shows
   after the Umbrel login, and where you can also regenerate it. The MCP signs
   through Moonstone.
 releaseNotes: >-
+  Horizon 0.17.0: public GitHub projects open without a login, with reviews, signed deliveries and MCP access with limits (#1161); the new settings HORIZON_GITHUB_CLIENT_ID and HORIZON_GITHUB_APP_SLUG; the new Umbrel icon, gallery and browser icons (#1197, #1198); the image runs on Node 22.24.0 (#1182); the shared Kit UI gains an identity menu, keyboard help and a filter field (#1171).
   Horizon 0.16.8: no change in behaviour, the README and vision keep only what no check carries.
   Horizon 0.16.7: no change in use.
   Horizon 0.16.6: no change in behaviour.
@@ -56,6 +63,16 @@ environment:
       - web
     default: ws://bitsperity-beacon_relay_1:7777
     note: "Relays the MCP reads and publishes on, comma-separated ws:// or wss:// URLs. The default is the bitsperity Beacon app."
+  - name: HORIZON_GITHUB_CLIENT_ID
+    services:
+      - web
+    default: Iv23lisiL5vtQLa10b5b
+    note: "Optional public client ID of the shared GitHub App with device flow enabled. Never enter a secret."
+  - name: HORIZON_GITHUB_APP_SLUG
+    services:
+      - web
+    default: bitsperity-horizon
+    note: "Optional public GitHub App slug for the installation link."
   - name: HORIZON_PUBLIC_RELAYS
     services:
       - web

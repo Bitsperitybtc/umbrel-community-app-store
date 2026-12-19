@@ -18,7 +18,7 @@ services:
   # The MCP container of earlier versions ran as root, so its files in
   # ${APP_DATA_DIR}/mcp are root-owned. This hands them to uid 1000 (node) before web starts.
   data_owner:
-    image: ghcr.io/bitsperitybtc/horizon:0.16.8@sha256:c5b625bff8ae379c7053c1233a520829cc8a57c7addc261483ce4b739746a1f8
+    image: ghcr.io/bitsperitybtc/horizon:0.17.0@sha256:e65395cfd818c0534e446f4ab1c59894689cf70c7f0dd05fa3b50fcc3ea3e176
     user: "0:0"
     restart: "no"
     volumes:
@@ -26,7 +26,7 @@ services:
     entrypoint: ["chown", "-R", "1000:1000", "/data"]
 
   web:
-    image: ghcr.io/bitsperitybtc/horizon:0.16.8@sha256:c5b625bff8ae379c7053c1233a520829cc8a57c7addc261483ce4b739746a1f8
+    image: ghcr.io/bitsperitybtc/horizon:0.17.0@sha256:e65395cfd818c0534e446f4ab1c59894689cf70c7f0dd05fa3b50fcc3ea3e176
     restart: on-failure
     stop_grace_period: 1m
     init: true
@@ -44,6 +44,8 @@ services:
       # /data/mcp-token (0600) on first start; Regenerate replaces it there. Never logged.
       APP_SEED: ${APP_SEED}
       HORIZON_MCP_DATA_DIR: /data
+      HORIZON_GITHUB_CLIENT_ID: Iv23lisiL5vtQLa10b5b
+      HORIZON_GITHUB_APP_SLUG: bitsperity-horizon
       NOSTR_LOCAL_RELAYS: ws://bitsperity-beacon_relay_1:7777
       # Same-node Moonstone mailbox relay container. Approval links need
       # MOONSTONE_PUBLIC_URL (App Settings -> Environment), a browser-reachable
