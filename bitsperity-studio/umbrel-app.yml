@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-studio
 category: developer
 name: Forester
-version: "3.20.0"
+version: "3.20.1"
 tagline: See what a Canopy forest is doing
 description: >-
   Forester is the window onto a Canopy forest. It shows what each agent is doing,
@@ -31,6 +31,10 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
+  Forester 3.20.1: Forester has the new Bitsperity brand icon, on the Umbrel and in the browser tab, and its header shows
+  the mark beside the name (on a phone, the mark alone). The image now runs on Node 22.24.0. The update needs nothing
+  from you.
+
   Forester 3.20.0, on Canopy 3.20.0: a job whose tree was changed by an update keeps its start values and goes on from
   the events it already took, instead of starting over and waiting for an event that came before. A forest can hand a
   job its work as start values and read it back in its tree. The update needs nothing from you.
@@ -93,7 +97,7 @@ releaseNotes: >-
   still on the old version has a store this Forester shows as unavailable, with what to do. Your forests and
   their records stay. A second forest can be set in App Settings (WEAVER_OBSERVE_URL, WEAVER_CONTROL_URL and
   the two tokens) as before.
-icon: https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/23f309215c92891a1a6b9102109992e0f4bc1250/bitsperity-studio/icon.png
+icon: https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-studio/icon.png
 submitter: Bitsperity
 submission: https://github.com/Bitsperitybtc/umbrel-community-app-store
 environment:

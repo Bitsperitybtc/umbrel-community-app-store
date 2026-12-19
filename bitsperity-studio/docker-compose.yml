@@ -1,5 +1,5 @@
 # Umbrel package. Canonical copy: Bitsperitybtc/bitsperity apps/forester/umbrel/bitsperity-studio/;
-# Bitsperitybtc/umbrel-community-app-store carries an identical copy, plus icon.png.
+# Bitsperitybtc/umbrel-community-app-store carries a copy with pinned image digests.
 # Tag only here; the community-store copy adds the digest. The release workflow builds the image from a forester/v* tag.
 # The app id stays bitsperity-studio from before the rename to Forester, so an installed app updates in place.
 #
@@ -19,7 +19,7 @@ services:
 
   web:
     # Multi-arch (linux/amd64 + linux/arm64). Tag only here; the community-store copy adds the digest.
-    image: ghcr.io/bitsperitybtc/forester:3.20.0@sha256:adc59739197c9c54045160b786c64d0656c5a03915b98778d8f5d8bbb6e85324
+    image: ghcr.io/bitsperitybtc/forester:3.20.1@sha256:e7a24cfad1280a4646088388075d8549a2146a895e1a2486320215e830752a54
     restart: on-failure
     stop_grace_period: 1m
     init: true
