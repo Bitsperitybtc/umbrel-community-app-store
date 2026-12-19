@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-beacon
 category: social
 name: Beacon
-version: "0.4.10"
+version: "0.4.11"
 tagline: Your own Nostr relay, a steady light at home
 description: >-
   bitsperity Beacon is the Nostr relay on your own node, with an app to see
@@ -23,7 +23,8 @@ description: >-
   events (signed in with one of them, you can still store others' events).
   Anyone can read.
 releaseNotes: >-
-  Beacon 0.4.10. No change to what you see or how it works. Your relay data stays.
+  Beacon 0.4.11. The new Bitsperity brand icon appears on your Umbrel and in the browser tab, and the mark in the top bar is a little larger (#1198). The image now runs on Node 22.24.0 (#1182). The top bar and start box wrap and shrink to fit narrow screens; otherwise no change in behaviour. Your relay data stays.
+  Earlier, in 0.4.10: No change to what you see or how it works.
   Earlier, in 0.4.9: No change in behaviour; the README names the browser suite.
 developer: Bitsperity
 website: https://github.com/Bitsperitybtc/beacon
