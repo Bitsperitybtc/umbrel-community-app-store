@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.56"
+version: "0.3.57"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -26,7 +26,9 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
   needs both tokens: observeToken and controlToken.
 releaseNotes: >-
-  Weaver 0.3.56: the web page's accent is Weaver's colour from the brand catalogue, in light and dark. The update needs nothing from you.
+  Weaver 0.3.57: the top bar of the app's page now shows, as in every bitsperity app, a switch between light and dark (your choice is kept), the identity menu with Abmelden as its last entry, and "Weaver antwortet nicht" on every page when Weaver does not answer. The update needs nothing from you.
+
+  Earlier, in 0.3.56: the web page's accent is Weaver's colour from the brand catalogue, in light and dark. The update needs nothing from you.
 
   Earlier, in 0.3.55, on Canopy 3.20.0: Weaver now records in Lunation what it did on a pull request that has no Work: a push of `npm run deps:sync` by the fixer (which files, which commit, no model call) and the merge of such a pull request with the authors of its commits, both at the decision all pull requests are examined under. The update needs nothing from you.
 
