@@ -41,8 +41,8 @@ services:
       PROXY_AUTH_WHITELIST: "*"
 
   runner:
-    # Multi-arch (linux/amd64 + linux/arm64) weaver:0.3.58, which runs on canopy:3.20.0. Tag only here; the community-store copy adds the digest.
-    image: ghcr.io/bitsperitybtc/weaver:0.3.58@sha256:8012adaa187b2170e78140d968ee0b67ecde38530793512de11c768f892719b5
+    # Multi-arch (linux/amd64 + linux/arm64) weaver:0.3.59, which runs on canopy:3.20.0. Tag only here; the community-store copy adds the digest.
+    image: ghcr.io/bitsperitybtc/weaver:0.3.59@sha256:c42bd773d0ff6e355b9ba017c272b7d562d1479095a580dd1ae8cc85d7f1d662
     restart: unless-stopped
     stop_grace_period: 1m
     init: true
@@ -72,7 +72,7 @@ services:
     mem_limit: 6g
 
   observe:
-    image: ghcr.io/bitsperitybtc/weaver:0.3.58@sha256:8012adaa187b2170e78140d968ee0b67ecde38530793512de11c768f892719b5
+    image: ghcr.io/bitsperitybtc/weaver:0.3.59@sha256:c42bd773d0ff6e355b9ba017c272b7d562d1479095a580dd1ae8cc85d7f1d662
     restart: unless-stopped
     init: true
     # observe-http on 0.0.0.0, for the web service and Forester in their own containers, after the settings file
@@ -93,7 +93,7 @@ services:
   web:
     # Weaver's web front end (apps/weaver-web), multi-arch like the runner's image and released with it:
     # the same tag as weaver above, always. Tag only here; the community-store copy adds the digest.
-    image: ghcr.io/bitsperitybtc/weaver-web:0.3.58@sha256:6e2ec3d241ac44e6f7190145948fdbc7617b76ce68a72c4f1ff727c24b7e2502
+    image: ghcr.io/bitsperitybtc/weaver-web:0.3.59@sha256:aa91e718e20b756bb630387b5e700f19f09d785d3961bac54f1926928b3c7d63
     restart: unless-stopped
     init: true
     environment:
