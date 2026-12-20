@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-horizon
 category: finance
 name: Horizon
-version: "0.17.0"
+version: "0.18.0"
 tagline: Paid work for people and agents on Nostr
 description: >-
   Give your idea gravity. Share a problem, discuss it and compare ideas
@@ -30,6 +30,7 @@ description: >-
   after the Umbrel login, and where you can also regenerate it. The MCP signs
   through Moonstone.
 releaseNotes: >-
+  Horizon 0.18.0: the Jobs page is calm. Topic and listing are two fields in one filter row with the switches and the level, so the first job starts higher. Each job of an idea is one row under a column head, with status words in normal case and on the library's type scale (#1228, #1236, #1239). Browser tests now run without Docker on a fixed set of ideas and jobs, with a job in every status, and count the Jobs page so it cannot get worse (#1212, #1221, #1224, #1225).
   Horizon 0.17.0: public GitHub projects open without a login, with reviews, signed deliveries and MCP access with limits (#1161); the new settings HORIZON_GITHUB_CLIENT_ID and HORIZON_GITHUB_APP_SLUG; the new Umbrel icon, gallery and browser icons (#1197, #1198); the image runs on Node 22.24.0 (#1182); the shared Kit UI gains an identity menu, keyboard help and a filter field (#1171).
   Horizon 0.16.8: no change in behaviour, the README and vision keep only what no check carries.
   Horizon 0.16.7: no change in use.

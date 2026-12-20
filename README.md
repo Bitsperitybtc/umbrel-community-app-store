@@ -29,7 +29,7 @@ Architectures of the pinned images. Notus was read on 3 Nov 2026. Horizon `0.15.
 | App | Image | linux/amd64 | linux/arm64 |
 |---|---|---|---|
 | Beacon | `ghcr.io/bitsperitybtc/beacon:0.4.11` | yes | yes |
-| Horizon | `ghcr.io/bitsperitybtc/horizon:0.17.0` | yes | yes |
+| Horizon | `ghcr.io/bitsperitybtc/horizon:0.18.0` | yes | yes |
 | Lunation | `ghcr.io/bitsperitybtc/lunation:2.61.0` | yes | yes |
 | Studio | `ghcr.io/bitsperitybtc/canopy-studio:3.5.1` | yes | yes |
 | Moonstone | `ghcr.io/bitsperitybtc/moonstone:0.9.16`, mailbox `ghcr.io/bitsperitybtc/beacon:0.2.4` | yes | yes |
