@@ -2,29 +2,33 @@ manifestVersion: 1
 id: bitsperity-moonstone
 category: social
 name: Moonstone
-version: "0.9.16"
-tagline: Hold Nostr keys on your node and sign for any NIP-46 client
+version: "0.10.0"
+tagline: Manage your Nostr identities, private messages and app access
 description: >-
-  bitsperity Moonstone holds your Nostr identities on this node and signs for
-  any compliant NIP-46 client, including the other bitsperity apps. Keys are
-  encrypted at rest (NIP-49). You approve, deny, and revoke each app per
-  identity in this UI. Each identity signs all kinds, or only the kinds you
-  allow, and its page shows recent activity. Signing happens over a bundled mailbox relay — never
-  over HTTP. Moonstone is never hosted publicly.
+  Keep your Nostr keys on your own node. Create or import an identity, share
+  its public key and approve the apps that can sign with it. Moonstone encrypts
+  keys at rest with NIP-49. Choose a passphrase or let the node unlock an
+  identity after a restart.
 
 
-  Two ports: the UI on 8740 (behind Umbrel login) and the NIP-46 mailbox
-  WebSocket on 8741 (no Umbrel cookie; NIP-46 is the access control). Pages
-  opened over https reach the same mailbox at wss://<host>:8740/mailbox. Add a
-  public wss:// relay in Settings to pair clients that are not on this node.
+  Edit your profile, manage who you follow and see followers found on your
+  relays. Publish read and write relays, choose an inbox and exchange encrypted
+  one-to-one text messages with people who have a NIP-17 inbox. Your follow
+  list and advertised relay addresses are public.
 
 
-  Pairing, approving and signing need only the bundled mailbox relay. The
-  Nostr MCP and profile editing read and publish on a local relay, by default
-  the bitsperity Beacon app. Install Beacon for that, or set another relay in
-  Settings. Moonstone does not require Beacon.
+  The bundled Nostr Connect relay handles NIP-46 signing for paired apps.
+  The UI uses port 8740 behind Umbrel login. The mailbox is available at
+  wss://<host>:8740/mailbox or on port 8741 with NIP-46 access control.
+  Add a shared relay in Settings for clients outside your network.
+
+
+  Pairing and signing work with Moonstone alone. For profiles, contacts and
+  inbox discovery, use bitsperity Beacon or add identity relays under Relays.
+  Disable node defaults there if Beacon is unavailable.
 releaseNotes: >-
-  Moonstone 0.9.16. Every page shows the Moonstone version at the bottom. With it, everything from 0.9.15: #1197 new icon and gallery on the Umbrel, #1198 new browser-tab icons, #1182 image on Node 22.24.0; no change in how signing works. Your keys stay on this node.
+  Moonstone 0.10.0. A new keyring brings profiles, contacts, followers, private messages and relay settings together. Share a public key or pair an app by QR. New names stay local unless you choose to publish. Existing keys and approvals carry over. The bundled signing relay now runs directly from the Moonstone image. Set up a DM inbox under Relays to start messaging.
+  Earlier, in 0.9.16. Every page shows the running version.
   Earlier, in 0.9.15: New icon and gallery on the Umbrel, new icons in the browser tab, image on Node 22.24.0; no change in how signing works.
   Earlier, in 0.9.14: No change in behaviour; the README and the brand note are shorter.
   Earlier, in 0.9.13: No change in behaviour; the package README keeps only the direction the package checks do not carry.
@@ -45,6 +49,7 @@ port: 8740
 gallery:
   - https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-moonstone/gallery/1.png
   - https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-moonstone/gallery/2.png
+  - https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-moonstone/gallery/3.png
 path: ""
 defaultUsername: ""
 defaultPassword: ""
@@ -61,7 +66,7 @@ environment:
     services:
       - signer
     default: ws://bitsperity-beacon_relay_1:7777
-    note: "Local relays the Nostr MCP may read and publish to, comma-separated ws:// or wss:// URLs. The default is the bitsperity Beacon app (ws://nostr-relay_relay_1:8080 for the Umbrel Nostr Relay app). Every other private host stays blocked."
+    note: "Default identity relays and the local relays the Nostr MCP may use, as comma-separated ws:// or wss:// URLs. The default is the bitsperity Beacon app (ws://nostr-relay_relay_1:8080 for the Umbrel Nostr Relay app). Every other private host stays blocked."
   - name: MOONSTONE_PAIRING_TOKEN
     services:
       - signer

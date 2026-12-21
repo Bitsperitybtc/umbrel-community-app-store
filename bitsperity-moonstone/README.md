@@ -1,6 +1,6 @@
 # Moonstone — Umbrel package
 
-This folder is the installable Umbrel app. It ships through the bitsperity Community App Store, [`Bitsperitybtc/umbrel-community-app-store`](https://github.com/Bitsperitybtc/umbrel-community-app-store) (no PR on `getumbrel/umbrel-apps`). The code lives in the monorepo [`Bitsperitybtc/bitsperity`](https://github.com/Bitsperitybtc/bitsperity) under `apps/moonstone`.
+The [Moonstone source](https://github.com/Bitsperitybtc/bitsperity/tree/main/apps/moonstone) includes the package for the bitsperity Community App Store.
 
 ## Add the store on an Umbrel
 
@@ -8,7 +8,7 @@ This folder is the installable Umbrel app. It ships through the bitsperity Commu
    `https://github.com/Bitsperitybtc/umbrel-community-app-store`
 2. Install **Moonstone** (app id `bitsperity-moonstone`, directory `bitsperity-moonstone/`).
 
-Change the package here first; the release copies it to the store.
+The release copies this package to the store. The signer and its Nostr Connect mailbox run the same Moonstone image in separate containers. The mailbox has no access to the keyring. Beacon is optional for profile, contact and inbox discovery.
 
 ## Requirements
 

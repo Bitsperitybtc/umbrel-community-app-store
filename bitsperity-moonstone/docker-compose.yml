@@ -20,7 +20,7 @@ services:
   # 0600 files in /data. The signer runs as uid 1000 (USER node), so the data must be
   # its own. A no-op once it is. Uses the signer image, so nothing extra is pulled.
   data_owner:
-    image: ghcr.io/bitsperitybtc/moonstone:0.9.16@sha256:0890299f6b6073510e4efbb370b7c7cd5f41fa87a8cc50b55739abc6aa0080a2
+    image: ghcr.io/bitsperitybtc/moonstone:0.10.0@sha256:2a9d7b7faef20074f8dd84d87ef6f488acc0aa3ebf4d8ae620733048f4ab8ab0
     user: "0:0"
     restart: "no"
     volumes:
@@ -28,7 +28,7 @@ services:
     entrypoint: ["chown", "-R", "1000:1000", "/data"]
 
   signer:
-    image: ghcr.io/bitsperitybtc/moonstone:0.9.16@sha256:0890299f6b6073510e4efbb370b7c7cd5f41fa87a8cc50b55739abc6aa0080a2
+    image: ghcr.io/bitsperitybtc/moonstone:0.10.0@sha256:2a9d7b7faef20074f8dd84d87ef6f488acc0aa3ebf4d8ae620733048f4ab8ab0
     restart: on-failure
     stop_grace_period: 1m
     volumes:
@@ -62,34 +62,28 @@ services:
       retries: 3
       start_period: 20s
 
+  # The same image runs a separate, ephemeral strfry process without signer data.
   relay:
-    image: ghcr.io/bitsperitybtc/beacon:0.4.4@sha256:f86feeb46d95192dafbefce6f2fc3c25ce485a9977bb11b1a12ba5c5eb622a4a
+    image: ghcr.io/bitsperitybtc/moonstone:0.10.0@sha256:2a9d7b7faef20074f8dd84d87ef6f488acc0aa3ebf4d8ae620733048f4ab8ab0
     restart: on-failure
-    # Same as the bitsperity Beacon app: an init reaps strfry's children and forwards
-    # SIGTERM, and strfry gets a minute to close the database before SIGKILL.
-    stop_grace_period: 1m
     init: true
+    stop_grace_period: 1m
+    user: "1000:1000"
     ports:
       - "8741:8080"
-    user: "1000:1000"
-    # strfry runs as uid 1000; a tmpfs without uid/gid is root-owned and strfry
-    # exits with "mdb_env_open: Permission denied".
     tmpfs:
       - /app/strfry-db:uid=1000,gid=1000,mode=0700
+      - /data:uid=1000,gid=1000,mode=0700
     environment:
       RELAY_WRITE_KINDS: "24133"
-      BEACON_PORT: "8080"
-    # The image entrypoint is the NIP-50 search front (node /app/search/server.mjs), which
-    # listens on BEACON_PORT and starts strfry on 127.0.0.1:7778 from the args after `--`.
-    # So the front gets port 8080, strfry stays on 7778, and the entrypoint is restated
-    # without its trailing `relay` so the --set overrides reach strfry before the subcommand.
     entrypoint:
-      - node
-      - /app/search/server.mjs
-      - --
       - /app/strfry
       - --config=/etc/strfry.conf
     command:
+      - --set
+      - relay.bind=0.0.0.0
+      - --set
+      - relay.port=8080
       - --set
       - relay.info.name=bitsperity-moonstone-mailbox
       - --set
@@ -97,3 +91,8 @@ services:
       - --set
       - events.rejectEventsNewerThanSeconds=1800
       - relay
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/', {headers:{accept:'application/nostr+json'}}).then(r=>r.json()).then(info=>process.exit(info.name==='bitsperity-moonstone-mailbox'?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
