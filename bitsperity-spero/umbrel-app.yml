@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-spero
 category: finance
 name: Spero
-version: "2.1.5"
+version: "2.1.6"
 tagline: Research forest on Canopy
 description: >-
   Spero is a research forest on the Canopy runtime, built around one weekly
@@ -21,9 +21,8 @@ description: >-
   send the owners Nostr direct messages, signed by the Moonstone app; pair the
   identities once in Forester (Identities). Forester is its own app.
 releaseNotes: >-
-  Spero 2.1.5 brings the new Bitsperity icon to the Umbrel. Spero itself is unchanged: the same agents, prompts and
-  Canopy, and it works exactly as 2.1.4 did. Earlier, in 2.1.4: Spero starts again after 2.1.2 and 2.1.3, which were
-  written for a newer Canopy than the one they run on, and the repair of the weekly thesis graph from 2.1.3 stays.
+  Spero 2.1.6 runs the committee, the research seats, the judge and the watcher on a newer and stronger model. The
+  graph seat, the prompts and Canopy are unchanged. The update needs nothing from you.
 developer: Bitsperity
 website: https://github.com/Bitsperitybtc/bitsperity
 dependencies:

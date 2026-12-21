@@ -26,8 +26,8 @@ services:
       APP_PORT: "8787"
 
   runner:
-    # Multi-arch (linux/amd64 + linux/arm64) spero:2.1.5, which runs on canopy:3.9.0. Tag only here; the community-store copy adds the digest.
-    image: ghcr.io/bitsperitybtc/spero:2.1.5@sha256:c0729a3ddd35bca2371b0b495cf04c8ebfad922aa33e38a95de1a3e4ae5f6adb
+    # Multi-arch (linux/amd64 + linux/arm64) spero:2.1.6, which runs on canopy:3.9.0. Tag only here; the community-store copy adds the digest.
+    image: ghcr.io/bitsperitybtc/spero:2.1.6@sha256:f72b5a1b1121115962ae5720f32eb6705bd123841ecac43c08b27e9c47c53e58
     restart: unless-stopped
     stop_grace_period: 1m
     init: true
@@ -39,6 +39,8 @@ services:
       MOONSTONE_URL: http://bitsperity-moonstone_signer_1:8740
       MOONSTONE_RELAYS: ws://bitsperity-moonstone_relay_1:8080
       VAULT_DIR: /vault
+      # The CLI in Canopy 3.9.0 caps the replies of a model it does not know (claude-opus-5-6) at 32000 tokens.
+      CLAUDE_CODE_MAX_OUTPUT_TOKENS: "128000"
     volumes:
       - ${APP_DATA_DIR}/data/work:/work
       - ${APP_DATA_DIR}/data/state:/state
@@ -48,7 +50,7 @@ services:
     mem_limit: 4g
 
   observe:
-    image: ghcr.io/bitsperitybtc/spero:2.1.5@sha256:c0729a3ddd35bca2371b0b495cf04c8ebfad922aa33e38a95de1a3e4ae5f6adb
+    image: ghcr.io/bitsperitybtc/spero:2.1.6@sha256:f72b5a1b1121115962ae5720f32eb6705bd123841ecac43c08b27e9c47c53e58
     restart: unless-stopped
     init: true
     # observe-http binds loopback by default; app_proxy needs 0.0.0.0.
