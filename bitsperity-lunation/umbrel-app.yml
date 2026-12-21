@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-lunation
 category: developer
 name: Lunation
-version: "2.63.0"
+version: "2.63.1"
 tagline: The plan as a document you and your agents share
 description: >-
   Lunation is where you and your agents plan, and where you decide. The start
@@ -57,7 +57,8 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Lunation 2.63.0. On Sky the children of each card now stand packed in rows below it, so a plan of 150 cards drawn down to Work fills the window instead of a thin strip, and each Area is a named frame, the frames side by side at the same height. Your plan data stays.
+  Lunation 2.63.1. No change to the app: three end-to-end tests now wait until the page is ready. Your plan data stays.
+  Earlier, in 2.63.0: On Sky the children of each card now stand packed in rows below it, so a plan of 150 cards drawn down to Work fills the window instead of a thin strip, and each Area is a named frame, the frames side by side at the same height. Your plan data stays.
   Earlier, in 2.62.0: On Sky the row above the picture (Problem, Requirement, Design, Work) sets how deep the plan is drawn, and the picture no longer jumps when you change it: the selected card stays in place. Zooming changes only the size, never what is drawn. Fit puts every card of the chosen depth into the window, with one Area or all. A click on a card selects it and opens the side sheet without zooming. ↓ goes to a child, ↑ to the parent, ← and → to the card beside it; a key with nowhere to go along a line leaves the selection where it is. Search, n and links still open any object. Your plan data stays.
   Earlier, in 2.61.0: On Sky nothing is written smaller than 10 px: a card too small for its title is a tile in its kind colour, or its state colour when it waits for you, failed, is held or is proven, and hovering it shows its title. Areas, problems and requirements keep a 12 px name where there is room. Your plan data stays.
   Earlier, in 2.60.0: Sky arranges the plan in clear layers by meaning, from problem through requirement and design to Work, and a branch stays together (#1188, #1189, #1194). The browser tab and the Umbrel show the new unified Bitsperity Lunation icon (#1197, #1198). Your plan data stays.
