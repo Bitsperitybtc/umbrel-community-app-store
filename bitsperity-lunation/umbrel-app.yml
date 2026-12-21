@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-lunation
 category: developer
 name: Lunation
-version: "2.64.6"
+version: "2.64.7"
 tagline: The plan as a document you and your agents share
 description: >-
   Lunation is where you and your agents plan, and where you decide. The start
@@ -57,6 +57,7 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
+  Lunation 2.64.7. An agent's comment or reply can now be addressed to you and name the answer it recommends; the tool refuses a recommendation that does not fit. Your plan data stays, but rolling back to a Lunation older than 2.64.7 hides those addressed threads. Also on Sky, ↓ lands on a child, ↑ on the parent, and ← → walk every sibling in reading order, also across their rows; its unit test is checked live again, through the proof.
   Lunation 2.64.6. No change to the app since 2.64.5: on Sky the lines to second parents, blocks and closes, which appear only for the selected card and its way, are checked live again, by their end-to-end tests at this release. Your plan data stays.
   Earlier, in 2.64.5: No change to the app: the next-place, fold and Moonstone sign-in end-to-end tests wait until the page and the signer are ready, and are checked again by the full suite at this release. Your plan data stays.
   Earlier, in 2.64.4: No change to the app since 2.64.3: the depth on Sky is checked live again, by its end-to-end tests at this release. The row above Sky sets how deep the plan is drawn and no longer jumps; zooming changes only the size; Fit shows everything; a click selects a card without zooming; the arrow keys follow the lines. Your plan data stays.
