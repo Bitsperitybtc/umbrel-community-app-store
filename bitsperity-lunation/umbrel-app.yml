@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-lunation
 category: developer
 name: Lunation
-version: "2.64.3"
+version: "2.64.4"
 tagline: The plan as a document you and your agents share
 description: >-
   Lunation is where you and your agents plan, and where you decide. The start
@@ -57,7 +57,8 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Lunation 2.64.3. No change to the app: the arrow keys on Sky are checked live again, by their end-to-end tests at this release. Your plan data stays.
+  Lunation 2.64.4. No change to the app since 2.64.3: the depth on Sky is checked live again, by its end-to-end tests at this release. The row above Sky sets how deep the plan is drawn and no longer jumps; zooming changes only the size; Fit shows everything; a click selects a card without zooming; the arrow keys follow the lines. Your plan data stays.
+  Earlier, in 2.64.3: No change to the app: the arrow keys on Sky are checked live again, by their end-to-end tests at this release. Your plan data stays.
   Earlier, in 2.64.2: No change to the app: the depth row above Sky is checked live again, by its end-to-end tests at this release. Your plan data stays.
   Earlier, in 2.64.1: No change to the app: a unit test now proves that on Sky the arrow keys follow the lines. Your plan data stays.
   Earlier, in 2.64.0: On Sky only the line to the parent a card stands under is always drawn; second-parent lines along the selected card's way and its blocks and closes lines appear on select or hover. Your plan data stays.
