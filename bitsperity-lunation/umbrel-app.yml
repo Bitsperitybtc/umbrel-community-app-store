@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-lunation
 category: developer
 name: Lunation
-version: "2.67.0"
+version: "2.68.0"
 tagline: The plan as a document you and your agents share
 description: >-
   Lunation is where you and your agents plan, and where you decide. The start
@@ -57,7 +57,8 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Lunation 2.67.0. On Sky every depth of the tree (Requirement, Design, Work) now shades a box around each card of a view in that view's colour, and each view's name stands once at the top of its Area's frame. No card moves when you choose a view or zoom. Your plan data stays.
+  Lunation 2.68.0. Owners can close Work with a reason when it no longer needs to ship. It leaves the proof queue and the progress totals. The reason and earlier checks stay in the plan. Owners can reverse the decision. Older versions ignore these decisions, so rolling back can bring back the previous proof requests.
+  Earlier, in 2.67.0: On Sky every depth of the tree (Requirement, Design, Work) now shades a box around each card of a view in that view's colour, and each view's name stands once at the top of its Area's frame. No card moves when you choose a view or zoom. Your plan data stays.
   Earlier, in 2.66.3: No change to the app since 2.66.2: the two end-to-end tests of the key n on Sky now wait until the page listens for keys. Your plan data stays.
   Earlier, in 2.66.2: No change to the app since 2.66.1: the end-to-end test of the "Cannot" answer on Check is checked again by the full suite at this release. Your plan data stays.
   Earlier, in 2.66.1: Threads now also lists the conversations on set-aside objects, the ones under an option you did not choose, as "Set aside · <title>" and in the Area the Inbox shows for them; "Waits for you" holds them until you reply or resolve. Older conversations on set-aside objects appear too. Your plan data stays.
