@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# umbreld runs this on the host before the app's containers start, on install,
+# start and update. The web container runs as the image's node user (uid 1000).
+# Docker creates a missing bind source as root, which that user cannot write.
+set -euo pipefail
+
+data_dir="${APP_DATA_DIR:?APP_DATA_DIR is not set}/data"
+backup_dir="${UMBREL_ROOT:-${APP_DATA_DIR}/../..}/home/Backups/Ascent"
+mkdir -p "${data_dir}" "${backup_dir}"
+chown 1000:1000 "${data_dir}" "${backup_dir}"
+# data/ holds the agents' token digests and the Moonstone client key.
+chmod 700 "${data_dir}"

@@ -1,0 +1,49 @@
+# Umbrel package. Tag only here; the community-store copy adds the digest at release.
+#
+# Port 8752 (app gateway -> Ascent on 8080) is behind the Umbrel login, the locked window of a work (/shell) included.
+# /mcp is not: it answers only an added agent's own token. Its health answer holds no data.
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: bitsperity-ascent_web_1
+      APP_PORT: "8080"
+      # Exact paths. "/mcp*" would open /mcp-token too, where the settings hand out the agents' tokens.
+      PROXY_AUTH_WHITELIST: "/mcp,/mcp/health"
+
+  web:
+    # Multi-arch (linux/amd64 + linux/arm64).
+    image: ghcr.io/bitsperitybtc/ascent:0.1.0@sha256:4af5813159ad2d28e5c8a2e82b91503bc4882f2be8a8c5c9ab70c50e0e7cdc77
+    restart: on-failure
+    stop_grace_period: 1m
+    # Also reaps the bundler that outlives a packer Ascent had to end.
+    init: true
+    # Packing a work may take 1.5 GB for at most 20 seconds, one work at a time. The rest is for the server, which
+    # holds the files of that work (at most 200 MB) and its parcel.
+    mem_limit: 3g
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+      # Umbrel Home > Backups > Ascent: outside the app data, so a reset or uninstall keeps the copies.
+      - ${UMBREL_ROOT}/home/Backups/Ascent:/backups
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8080"
+      # ascent.sqlite (what exists only here), the agents' token digests, and what can be collected again:
+      # index.sqlite and cache/, which backupIgnore in umbrel-app.yml leaves out.
+      ASCENT_DATA: /data
+      # The app gateway's address. /mcp-token answers nobody else, or other apps could take tokens past the login.
+      ASCENT_PROXY_PEER: "10.21.0.1"
+      # A copy of ascent.sqlite every day; the newest 30 stay.
+      ASCENT_BACKUPS: /backups
+      # Agents sign through the Moonstone on this Umbrel: its approval links and its mailbox relay container.
+      MOONSTONE_URL: http://${DEVICE_DOMAIN_NAME}:8740
+      MOONSTONE_RELAYS: ws://bitsperity-moonstone_relay_1:8080
+      # The browser reaches the same Moonstone on the host it loaded Ascent from, on this port.
+      MOONSTONE_BROWSER_PORT: "8740"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/v1/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s

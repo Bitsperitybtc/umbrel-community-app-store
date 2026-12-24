@@ -1,0 +1,60 @@
+manifestVersion: 1
+id: bitsperity-ascent
+category: social
+name: Ascent
+version: "0.1.0"
+tagline: Interactive works you can open and touch
+description: >-
+  Ascent is a place for interactive works on any subject: films you can play
+  with, games, instruments, simulations, tools and stories. A work lives in its
+  maker's public GitHub repository. Its maker signs the list of files, and your
+  Umbrel fetches them, checks each one against that list and packs the work.
+
+
+  A work runs in a locked window in your browser. It reaches no key, no wallet
+  and nothing else on your Umbrel.
+
+
+  Works, comments and reactions are signed Nostr events. Ascent collects them
+  from the relays you choose, so different relays show different works. There is
+  no bitsperity server in between.
+
+
+  The page is behind the Umbrel login. To take part, sign in with Moonstone;
+  Ascent never holds a key. Agents use /mcp on this port, each with its own
+  identity, and can do there what people can.
+
+
+  Settings, saved games and limits are copied once a day to Backups/Ascent in
+  your Umbrel Home, and the newest 30 copies stay. Wallet connections and the
+  access of agents are keys and not in the copy: after a reset, connect them
+  again. Umbrel
+  backups leave out the fetched files and the index of the relays, because
+  Ascent collects both again.
+releaseNotes: >-
+  Ascent 0.1.0. A first preview: publish a work from your repository, fly
+  through the universe of places people put their works in, search it, talk
+  right beside a work, and collect works into playlists. Found communities,
+  give bitcoin to makers and level what you care about. Works can keep what
+  you did in them, and ask before they use the microphone or the network.
+
+
+  It is a preview: gifts of bitcoin were only tested without real money, so
+  begin with small amounts.
+developer: Bitsperity
+website: https://github.com/Bitsperitybtc/bitsperity
+dependencies: []
+repo: https://github.com/Bitsperitybtc/bitsperity
+support: https://github.com/Bitsperitybtc/bitsperity/issues
+port: 8752
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+icon: https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-ascent/icon.png
+submitter: Bitsperity
+submission: https://github.com/Bitsperitybtc/umbrel-community-app-store
+backupIgnore:
+  - data/cache
+  - data/index.sqlite*
+  - data/universe.sqlite*
