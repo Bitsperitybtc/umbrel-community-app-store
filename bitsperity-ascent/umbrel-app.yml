@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-ascent
 category: social
 name: Ascent
-version: "0.1.1"
+version: "0.2.0"
 tagline: Interactive works you can open and touch
 description: >-
   Ascent is a place for interactive works on any subject: films you can play
@@ -32,12 +32,22 @@ description: >-
   backups leave out the fetched files and the index of the relays, because
   Ascent collects both again.
 releaseNotes: >-
-  Ascent 0.1.1. A work first says what it is: kind, length, how many people
-  took part and its description. It begins when you press Start. In a playlist
-  one work still follows the other.
+  Ascent 0.2.0. The universe is a space now: drag to turn it, zoom to dive into
+  a place, and open Structure to see what lies in what and jump there. Choose
+  your languages in the banner, and works in others step back.
 
 
-  Earlier, in 0.1.0: a first preview: publish a work from your repository, fly
+  Browse lays a pane of glass over it, with playlists people love and works for
+  you, each with the reason. The next one that fits begins by itself, and a
+  playlist can hold playlists.
+
+
+  Makers open a draft from their repository and see every push live, before
+  anything is published.
+
+
+  Earlier, in 0.1.1: a work first says what it is, and begins when you press
+  Start. In 0.1.0: a first preview: publish a work from your repository, fly
   through the universe of places people put their works in, search it, talk
   right beside a work, and collect works into playlists. Found communities,
   give bitcoin to makers and level what you care about. Works can keep what

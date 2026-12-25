@@ -14,7 +14,7 @@ services:
 
   web:
     # Multi-arch (linux/amd64 + linux/arm64).
-    image: ghcr.io/bitsperitybtc/ascent:0.1.1@sha256:4462d0306c6f7f2b5eb63f652d9ac57fcd2ad8580a51f1f5a3d555a4418219b8
+    image: ghcr.io/bitsperitybtc/ascent:0.2.0@sha256:778991ffaac9cfa1950ffc8503d00b70d4224678eb51131665876b5c52c16ac8
     restart: on-failure
     stop_grace_period: 1m
     # Also reaps the bundler that outlives a packer Ascent had to end.
