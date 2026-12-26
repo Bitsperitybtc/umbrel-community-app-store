@@ -2,34 +2,37 @@ manifestVersion: 1
 id: bitsperity-spero
 category: finance
 name: Spero
-version: "2.1.6"
-tagline: Research forest on Canopy
+version: "3.0.0"
+tagline: Follow research from thesis to fill
 description: >-
-  Spero is a research forest on the Canopy runtime, built around one weekly
-  decision. Notus at http://bitsperity-notus_web_1:8096 is the engine: it
-  computes the book and places the orders. Spero's seats research, write the
-  thesis graph, judge every closed thesis and write the weekly decision to Notus.
+  Spero researches 22 areas, maintains a thesis graph and reviews one weekly
+  decision with Notus. Follow each report, inspect a change in the graph and see
+  how the paper account followed the decision. Explore a simulation and check
+  the original forecast against later evidence. The German dashboard is read-only.
 
 
-  The keys are App Settings: the Notus internal key, the token the model driver
-  asks for, and the control and observe tokens Forester uses. Until they are set
-  the runner stops and says which one is missing.
-
-
-  The vault is the folder of the Notus app: Spero writes its weekly research
-  records there, Notus shows them under Weekly. The committee and the watcher
-  send the owners Nostr direct messages, signed by the Moonstone app; pair the
-  identities once in Forester (Identities). Forester is its own app.
+  Set the Notus read credential, the model credential and the separate Canopy
+  control and observe tokens in App Settings. Pair the existing identities in
+  Forester. Spero writes weekly reports to the Notus vault and sends owner
+  notifications through Moonstone.
 releaseNotes: >-
-  Spero 2.1.6 runs the committee, the research seats, the judge and the watcher on a newer and stronger model. The
-  graph seat, the prompts and Canopy are unchanged. The update needs nothing from you.
+  Spero 3.0.0 adds the weekly dashboard, a signed research record, separate
+  graph and committee approvals, and a way to follow experiments from forecast
+  to outcome. A simulation cannot place orders.
+
+
+  Update Notus to 4.0.0 first. Back up the apps and keep enough free space for
+  a second copy of the event database. Canopy 3.20.1 migrates it on first start.
+  Keep the existing identities and use distinct signers for graph and committee.
+  Open Spero and check service status, paper settings and the latest approval.
+  The detailed archive starts with the first sealed round.
 developer: Bitsperity
 website: https://github.com/Bitsperitybtc/bitsperity
 dependencies:
   - bitsperity-notus
 repo: https://github.com/Bitsperitybtc/bitsperity
 support: https://github.com/Bitsperitybtc/bitsperity/issues
-# Observe UI. Check the host port is free on the Umbrel before install.
+# Spero dashboard. Forester retains internal access to Canopy.
 port: 8787
 gallery: []
 path: ""
@@ -40,8 +43,8 @@ submitter: Bitsperity
 submission: https://github.com/Bitsperitybtc/umbrel-community-app-store
 environment:
   - name: NOTUS_INTERNAL_API_KEY
-    services: [runner]
-    note: "The internal API key of Notus on this Umbrel. Spero sends it with every request."
+    services: [runner, web]
+    note: "Use a scoped Spero research key or the Notus internal key. Both launchers pass only the read credential to the application. Writes require a paired identity."
   - name: CLAUDE_CODE_OAUTH_TOKEN
     services: [runner]
     note: "The credential of the model driver that canopy.yaml names."
@@ -49,5 +52,5 @@ environment:
     services: [runner]
     note: "Token of the control API. Choose one and give Forester the same value; without it the runner does not start."
   - name: CANOPY_OBSERVE_TOKEN
-    services: [observe]
+    services: [observe, web]
     note: "Token of the observe API, different from the control token. Choose one and give Forester the same value (observeToken of its forest entry); without it the observe service does not start."

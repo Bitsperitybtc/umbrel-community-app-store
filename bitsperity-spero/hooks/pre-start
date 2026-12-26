@@ -8,12 +8,25 @@ d="${APP_DATA_DIR:?APP_DATA_DIR is not set}"
 uid=1000
 gid=1000
 
-# Spero 2's store (data/state) and workspaces (data/work). Docker would create a missing mount point as root, and
+# Existing store (data/state) and workspaces (data/work). Docker would create a missing mount point as root, and
 # then the runner could not write there. Spero 1's data/logs and data/workspaces are left as they are.
 mkdir -p "$d/data/work" "$d/data/state"
 chown "$uid:$gid" "$d/data/work" "$d/data/state"
-# The vault is the Notus app's folder; Notus creates it (uid 1000) and is installed first.
-if [[ ! -d "$d/../bitsperity-notus/data/vault" ]]; then
-  echo "spero: the Notus vault folder is missing; install and start Notus first" >&2
-fi
 chmod 700 "$d/data/state"
+
+# The runner must be able to write its existing research paths on first install.
+# Docker would otherwise create web's read-only bind source as root.
+vault="$d/../bitsperity-notus/data/vault"
+if [[ ! -d "$vault" || -L "$vault" ]]; then
+  echo "spero: the Notus vault folder is missing or linked. Install and start Notus first." >&2
+  exit 1
+fi
+for folder in "$vault/weekly" "$vault/weekly/research"; do
+  if [[ -L "$folder" || ( -e "$folder" && ! -d "$folder" ) ]]; then
+    echo "spero: unsafe research folder" >&2
+    exit 1
+  fi
+  if [[ ! -d "$folder" ]]; then
+    install -d -m 700 -o "$uid" -g "$gid" "$folder"
+  fi
+done

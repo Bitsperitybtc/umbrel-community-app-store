@@ -8,26 +8,24 @@
 # `env.missing` and Docker starts it again.
 #
 # Bridge, not host: umbreld puts every service on umbrel_main_network. Containers are
-# <app id>_<service>_1: bitsperity-spero_runner_1, bitsperity-spero_observe_1. Notus is
+# <app id>_<service>_1: bitsperity-spero_runner_1, bitsperity-spero_observe_1 and bitsperity-spero_web_1. Notus is
 # http://bitsperity-notus_web_1:8096.
 # Forester is its own app (bitsperity-studio): it reads http://bitsperity-spero_observe_1:8787 and controls
-# http://bitsperity-spero_runner_1:8788 with the same CANOPY_CONTROL_TOKEN.
+# http://bitsperity-spero_runner_1:8788 using the observe and control tokens respectively.
 # The vault is the folder of the Notus app (data/vault): the research records Spero writes under weekly/research/
 # show in Notus at once. Nostr signs through the Moonstone app; pair the identities in Forester (Identities).
 #
-# Spero 2's store is data/state and its workspaces data/work. Spero 1's (data/logs, data/workspaces) stay on disk
+# Spero keeps its store at data/state and its workspaces data/work. Spero 1's (data/logs, data/workspaces) stay on disk
 # untouched, as its archive; nothing mounts them any more.
-version: "3.7"
-
 services:
   app_proxy:
     environment:
-      APP_HOST: bitsperity-spero_observe_1
+      APP_HOST: bitsperity-spero_web_1
       APP_PORT: "8787"
 
   runner:
-    # Multi-arch (linux/amd64 + linux/arm64) spero:2.1.6, which runs on canopy:3.9.0. Tag only here; the community-store copy adds the digest.
-    image: ghcr.io/bitsperitybtc/spero:2.1.6@sha256:f72b5a1b1121115962ae5720f32eb6705bd123841ecac43c08b27e9c47c53e58
+    # Multi-arch (linux/amd64 + linux/arm64) spero:3.0.0, which runs on canopy:3.20.1. Tag only here; the community-store copy adds the digest.
+    image: ghcr.io/bitsperitybtc/spero:3.0.0@sha256:f78e40a35b6dcf278aec959d5561a0525ee92f45fb29db4911b3f5edd713805a
     restart: unless-stopped
     stop_grace_period: 1m
     init: true
@@ -39,7 +37,7 @@ services:
       MOONSTONE_URL: http://bitsperity-moonstone_signer_1:8740
       MOONSTONE_RELAYS: ws://bitsperity-moonstone_relay_1:8080
       VAULT_DIR: /vault
-      # The CLI in Canopy 3.9.0 caps the replies of a model it does not know (claude-opus-5-6) at 32000 tokens.
+      # Preserve the output limit used by Spero 2.1.6.
       CLAUDE_CODE_MAX_OUTPUT_TOKENS: "128000"
     volumes:
       - ${APP_DATA_DIR}/data/work:/work
@@ -50,10 +48,10 @@ services:
     mem_limit: 4g
 
   observe:
-    image: ghcr.io/bitsperitybtc/spero:2.1.6@sha256:f72b5a1b1121115962ae5720f32eb6705bd123841ecac43c08b27e9c47c53e58
+    image: ghcr.io/bitsperitybtc/spero:3.0.0@sha256:f78e40a35b6dcf278aec959d5561a0525ee92f45fb29db4911b3f5edd713805a
     restart: unless-stopped
     init: true
-    # observe-http binds loopback by default; app_proxy needs 0.0.0.0.
+    # Spero Web and Forester reach this token-protected service internally.
     command: ["canopy", "observe-http", "--policy", "/policy", "--state", "/state", "--host", "0.0.0.0", "--port", "8787"]
     environment:
       CANOPY_FOREST: /policy
@@ -67,3 +65,26 @@ services:
     healthcheck:
       disable: true
     mem_limit: 1536m
+
+  web:
+    image: ghcr.io/bitsperitybtc/spero:3.0.0@sha256:f78e40a35b6dcf278aec959d5561a0525ee92f45fb29db4911b3f5edd713805a
+    restart: unless-stopped
+    # The launcher replaces itself with Node after scoping the read key. No child processes.
+    command: ["sh", "/policy/web/serve.sh"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      SPERO_WEB_GATEWAY_ONLY: "true"
+      SPERO_OBSERVE_URL: http://bitsperity-spero_observe_1:8787
+      NOTUS_URL: http://bitsperity-notus_web_1:8096
+      VAULT_DIR: /vault
+    volumes:
+      - ${APP_DATA_DIR}/../bitsperity-notus/data/vault/weekly/research:/vault/weekly/research:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:8787/health').then(r=>process.exit(r.status===204?0:1),()=>process.exit(1))"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    mem_limit: 384m
