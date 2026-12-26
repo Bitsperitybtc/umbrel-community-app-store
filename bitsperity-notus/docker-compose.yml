@@ -60,7 +60,7 @@ services:
 
   web:
     # Tag from .github/workflows/release.yml. Tag only here; the community-store copy adds the digest.
-    image: ghcr.io/bitsperitybtc/notus:3.9.7@sha256:f9f50717e85258d7d991db18aac6acb01c07a560067365ab5bd6cffa32db472a
+    image: ghcr.io/bitsperitybtc/notus:4.0.0@sha256:42c37d3e95d7e604957e8bb781c5cf8874f116c7c91ccfdbd8c988365b1934fd
     restart: unless-stopped
     stop_grace_period: 30s
     init: true
@@ -73,7 +73,7 @@ services:
       PORT: "8096"
       HOST: 0.0.0.0
       TZ: UTC
-      # On since Sascha's go at the 2026-10-28 cutover; the laptop writer is stopped.
+      # On since the owner's go at the 2026-10-28 cutover; the laptop writer is stopped.
       # Paper only: paperHost.ts refuses any host but paper-api.alpaca.markets.
       # This line wins over notus.env. Rollback = "off" in a PR and update the app.
       NOTUS_PAPER_WRITER: "on"
@@ -99,7 +99,7 @@ services:
       NOTUS_UI_GATEWAY_ONLY: "true"
       # Reads keep the shared key (NOTUS_INTERNAL_API_KEY in notus.env); writes are signed by identities.
       NOTUS_ENFORCE_INTERNAL_API_KEY: "true"
-      # d1 and EmbeddingGemma-2 run in Ollama on Sascha's laptop (RTX 4070), the same Ollama Lunation
+      # d1 and EmbeddingGemma-2 run in Ollama on the owner's laptop (RTX 4070), the same Ollama Lunation
       # uses. While the laptop is off, the relation job stops with "d1 unreachable" and the pairs stay
       # open for the 14-day lookback; it carries on by itself once the laptop is back.
       RELATION_D1_URL: http://192.168.178.67:11434
