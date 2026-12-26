@@ -1,0 +1,42 @@
+manifestVersion: 1
+id: bitsperity-cairn
+category: social
+name: Cairn
+version: "0.1.0"
+tagline: Your graphics card lifts what you care about on Nostr
+description: >-
+  A level is work that people put behind a Nostr event: a note, an idea, a
+  profile. Every step rests on the one below it, like the stones of a cairn,
+  and everybody can check it.
+
+
+  Cairn will let the graphics card at home do that work while you order it from
+  your phone.
+
+
+  This first version cannot raise a level yet. It shows whether Cairn can use
+  the graphics unit of this Umbrel, and how fast it is.
+
+
+  Cairn needs the Beacon app. The miner reports there, and the page listens
+  there. If your Beacon accepts only the keys listed under RELAY_WRITE_PUBKEYS,
+  add the miner's key to them too: Cairn's log names it.
+releaseNotes: >-
+  Cairn 0.1.0. The first version shows the graphics unit of this Umbrel and its
+  speed. It cannot raise a level yet.
+developer: Bitsperity
+website: https://github.com/Bitsperitybtc/bitsperity
+dependencies:
+  - bitsperity-beacon
+repo: https://github.com/Bitsperitybtc/bitsperity
+support: https://github.com/Bitsperitybtc/bitsperity/issues
+port: 8753
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+icon: https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-cairn/icon.png
+submitter: Bitsperity
+submission: https://github.com/Bitsperitybtc/umbrel-community-app-store
+permissions:
+  - GPU

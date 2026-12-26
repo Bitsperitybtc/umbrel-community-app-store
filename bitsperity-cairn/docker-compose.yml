@@ -1,0 +1,40 @@
+# Umbrel package. Tag only here; the community-store copy adds the digest at release.
+#
+# Port 8753 (app gateway -> page on 8080) is behind the Umbrel login. The miner has no port: it reaches the
+# Beacon and nothing reaches it.
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: bitsperity-cairn_page_1
+      APP_PORT: "8080"
+
+  page:
+    # Multi-arch (linux/amd64 + linux/arm64).
+    image: ghcr.io/bitsperitybtc/cairn:0.1.0@sha256:b47fb624f792b74157f0384236345800b2d34b4383f3ceaf1eda7ed18abfb58b
+    restart: on-failure
+    init: true
+    environment:
+      CAIRN_BEACON: ws://bitsperity-beacon_relay_1:7777
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/healthz').then((r)=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  # The permission GPU in umbrel-app.yml gives it the graphics unit.
+  miner:
+    image: ghcr.io/bitsperitybtc/cairn:0.1.0@sha256:b47fb624f792b74157f0384236345800b2d34b4383f3ceaf1eda7ed18abfb58b
+    command: ["node", "miner/main.ts"]
+    # Root for its first moment only: it takes the groups of the graphics unit and goes on as uid 1000.
+    user: "0:0"
+    restart: on-failure
+    init: true
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+    environment:
+      CAIRN_BEACON: ws://bitsperity-beacon_relay_1:7777
+      # The name the page shows.
+      CAIRN_NAME: ${DEVICE_HOSTNAME}
