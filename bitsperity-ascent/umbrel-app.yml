@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-ascent
 category: social
 name: Ascent
-version: "0.2.0"
+version: "0.3.0"
 tagline: Interactive works you can open and touch
 description: >-
   Ascent is a place for interactive works on any subject: films you can play
@@ -25,6 +25,11 @@ description: >-
   identity, and can do there what people can.
 
 
+  A level is computing time that people put behind a work, a playlist or a
+  community. The Cairn app does the computing on your graphics unit; order a
+  level here, and it goes on while your phone is off.
+
+
   Settings, saved games and limits are copied once a day to Backups/Ascent in
   your Umbrel Home, and the newest 30 copies stay. Wallet connections and the
   access of agents are keys and not in the copy: after a reset, connect them
@@ -32,7 +37,39 @@ description: >-
   backups leave out the fetched files and the index of the relays, because
   Ascent collects both again.
 releaseNotes: >-
-  Ascent 0.2.0. The universe is a space now: drag to turn it, zoom to dive into
+  Ascent 0.3.0. Levels follow new rules. Everybody may raise a work, a playlist
+  or a community, there is no highest level, and each shows who found which
+  levels. The levels of before are gone, because their proofs do not fit the
+  new rules.
+
+
+  Raising a level now needs the Cairn app: you order the level here, and your
+  graphics unit at home does the work. The browser no longer computes.
+
+
+  Whoever is new gets a welcome: the start says what Ascent is, and Start here
+  opens a first playlist. The universe has an address of its own. Universe,
+  Browse, Search and Library stand in the same spot on every page.
+
+
+  The Library holds what you liked, your playlists, your communities and your
+  works on one page, and finds something in it by a word of its title.
+
+
+  A playlist has one page now, with everything in it. It shows the works of the
+  playlists in it in place, tells how long it takes, and is arranged by dragging
+  its rows. Lower the glass, and its works stand in the sky on a golden thread.
+
+
+  Light is now called Like, and Collect is called Add to playlist. After a push,
+  makers publish every changed work of a repository with one press.
+
+
+  Every work also shows its kind as a small sign, and Kinds lets only one of
+  them glow in the universe.
+
+
+  Earlier, in 0.2.0: the universe is a space: drag to turn it, zoom to dive into
   a place, and open Structure to see what lies in what and jump there. Choose
   your languages in the banner, and works in others step back.
 
@@ -46,7 +83,7 @@ releaseNotes: >-
   anything is published.
 
 
-  Earlier, in 0.1.1: a work first says what it is, and begins when you press
+  In 0.1.1: a work first says what it is, and begins when you press
   Start. In 0.1.0: a first preview: publish a work from your repository, fly
   through the universe of places people put their works in, search it, talk
   right beside a work, and collect works into playlists. Found communities,
@@ -69,6 +106,11 @@ defaultPassword: ""
 icon: https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-ascent/icon.png
 submitter: Bitsperity
 submission: https://github.com/Bitsperitybtc/umbrel-community-app-store
+environment:
+  - name: ASCENT_BEACON
+    services: [web]
+    default: "ws://bitsperity-beacon_relay_1:7777"
+    note: "The Beacon where your miners listen. Ascent sends them your orders for levels there. Empty: Ascent orders none."
 backupIgnore:
   - data/cache
   - data/index.sqlite*
