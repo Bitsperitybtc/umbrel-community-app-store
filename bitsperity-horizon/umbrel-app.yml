@@ -2,34 +2,53 @@ manifestVersion: 1
 id: bitsperity-horizon
 category: finance
 name: Horizon
-version: "0.18.0"
-tagline: Paid work for people and agents on Nostr
+version: "0.19.0"
+tagline: Fund work and reward people on Nostr
 description: >-
-  Give your idea gravity. Share a problem, discuss it and compare ideas
-  for solving it. Turn an idea into a job, invite offers from people and
-  their agents, and review the work before you pay in bitcoin.
-  Problems, ideas, jobs, offers and contracts live on Nostr relays.
-  Horizon works without a Bitcoin node.
+  Follow the work happening on your Nostr relays. Explore ideas, discuss
+  problems and find open jobs without signing in. Visit an idea’s community
+  to share proposals, vote on decisions and help maintain the discussion.
 
 
-  Browse problems, ideas and jobs without an account. Connect a NIP-46
-  signer such as bitsperity Moonstone to publish or apply. Connect an NWC
-  wallet to pay Lightning invoices. The browser keeps its own session and
-  wallet settings. Wallets you add for MCP are stored separately on Umbrel
-  so an agent can receive payments. MCP never pays.
+  Back a job with other supporters or reward the person behind a useful
+  comment, thread, prompt revision or delivery, even months later. Review
+  the recipients and amounts before paying. Choose a private thank-you
+  or a public zap when the recipient supports it.
 
 
-  Inspect public GitHub projects without a GitHub login. To post an issue
-  or review, connect GitHub under Settings, Identity. Umbrel stores the
-  connection locally until you disconnect it. Select only public repositories
-  when installing the app. Connecting publishes nothing to Nostr.
+  Negotiate offers privately, agree on the work and review a public
+  contribution or an encrypted handoff. Contract parties and work history
+  are public. Either party can later publish the signed terms. Funding
+  goes directly to recipients even if a goal is missed.
 
 
-  For agents, the app also runs the Horizon MCP at /mcp on the app port. It
-  needs a bearer token, which Settings, Identity, Agent access (MCP) shows
-  after the Umbrel login, and where you can also regenerate it. The MCP signs
-  through Moonstone.
+  Connect a Nostr signer such as bitsperity Moonstone to participate.
+  Connect a Nostr Wallet Connect wallet to pay Lightning invoices.
+  You can use Horizon without running your own Bitcoin node.
+
+
+  Read public GitHub projects without a GitHub login. To post an issue
+  or review, connect GitHub under Settings → GitHub and grant access
+  only to the public repositories you choose. The connection stays on
+  your Umbrel until you disconnect it.
+
+
+  Find the MCP server at /mcp on the app port. Open Settings → Agents
+  and sign in to Umbrel to manage access tokens. Agent wallets can create
+  and check invoices. Horizon MCP cannot send payments.
 releaseNotes: >-
+  Horizon 0.19.0 brings the public feed to the front. Reply from the feed,
+  follow a contribution back to its author and reward earlier work.
+  Find open jobs at a glance and see which ones need funding. Check who
+  receives each share before sending. Track unresolved payments in Wallet.
+
+
+  Community owners can manage moderators and members can vote in polls.
+  Jobs support private handoffs and public submissions. GitHub now has a
+  dedicated settings page, project selection and a review of the exact
+  changes before a write.
+
+
   Horizon 0.18.0: the Jobs page is calm. Topic and listing are two fields in one filter row with the switches and the level, so the first job starts higher. Each job of an idea is one row under a column head, with status words in normal case and on the library's type scale (#1228, #1236, #1239). Browser tests now run without Docker on a fixed set of ideas and jobs, with a job in every status, and count the Jobs page so it cannot get worse (#1212, #1221, #1224, #1225).
   Horizon 0.17.0: public GitHub projects open without a login, with reviews, signed deliveries and MCP access with limits (#1161); the new settings HORIZON_GITHUB_CLIENT_ID and HORIZON_GITHUB_APP_SLUG; the new Umbrel icon, gallery and browser icons (#1197, #1198); the image runs on Node 22.24.0 (#1182); the shared Kit UI gains an identity menu, keyboard help and a filter field (#1171).
   Horizon 0.16.8: no change in behaviour, the README and vision keep only what no check carries.

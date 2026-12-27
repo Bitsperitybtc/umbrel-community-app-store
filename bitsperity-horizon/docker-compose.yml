@@ -18,7 +18,7 @@ services:
   # The MCP container of earlier versions ran as root, so its files in
   # ${APP_DATA_DIR}/mcp are root-owned. This hands them to uid 1000 (node) before web starts.
   data_owner:
-    image: ghcr.io/bitsperitybtc/horizon:0.18.0@sha256:b76d542e20c5fb40ea20eb3c74f0372aeb68b6f747be708744b3e7b6e17cbcda
+    image: ghcr.io/bitsperitybtc/horizon:0.19.0@sha256:7061bd401ebb2bc9696499d3232fef66b492d4f79d7a86ad31fe5d49dc7c8fed
     user: "0:0"
     restart: "no"
     volumes:
@@ -26,7 +26,7 @@ services:
     entrypoint: ["chown", "-R", "1000:1000", "/data"]
 
   web:
-    image: ghcr.io/bitsperitybtc/horizon:0.18.0@sha256:b76d542e20c5fb40ea20eb3c74f0372aeb68b6f747be708744b3e7b6e17cbcda
+    image: ghcr.io/bitsperitybtc/horizon:0.19.0@sha256:7061bd401ebb2bc9696499d3232fef66b492d4f79d7a86ad31fe5d49dc7c8fed
     restart: on-failure
     stop_grace_period: 1m
     init: true
@@ -60,7 +60,7 @@ services:
       DEVICE_DOMAIN_NAME: ${DEVICE_DOMAIN_NAME}
       # No test defaults: NOSTR_LOCAL_KEYS and HORIZON_TEST_RESET stay unset (off).
       # They are opt-in through App Settings -> Environment, for testing only.
-      # Wallets for the MCP are added per identity in Horizon Settings -> Wallet (MCP).
+      # Wallets for the MCP are added per identity in Horizon Settings -> Agents.
     volumes:
       # umbreld's common fragment is the first compose file, so a relative
       # ./signer-config.json resolves outside this app and is never served.
