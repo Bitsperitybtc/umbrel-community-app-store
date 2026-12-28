@@ -12,7 +12,7 @@ services:
 
   page:
     # Multi-arch (linux/amd64 + linux/arm64).
-    image: ghcr.io/bitsperitybtc/cairn:0.2.0@sha256:fa7bcf4c690711411bc8a2a32c57071bdab162512fee0d7f4a6cd758cade675a
+    image: ghcr.io/bitsperitybtc/cairn:0.3.0@sha256:31776819d287b1af6992f0438e01586ddc9a42cd66a141cbfe30fe18dae6f555
     restart: on-failure
     init: true
     environment:
@@ -26,7 +26,7 @@ services:
 
   # The permission GPU in umbrel-app.yml gives it the graphics unit.
   miner:
-    image: ghcr.io/bitsperitybtc/cairn:0.2.0@sha256:fa7bcf4c690711411bc8a2a32c57071bdab162512fee0d7f4a6cd758cade675a
+    image: ghcr.io/bitsperitybtc/cairn:0.3.0@sha256:31776819d287b1af6992f0438e01586ddc9a42cd66a141cbfe30fe18dae6f555
     command: ["node", "miner/main.ts"]
     # Root for its first moment only: it takes the groups of the graphics unit and goes on as uid 1000.
     user: "0:0"

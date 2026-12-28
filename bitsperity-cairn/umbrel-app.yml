@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-cairn
 category: social
 name: Cairn
-version: "0.2.0"
+version: "0.3.0"
 tagline: Your graphics card lifts what you care about on Nostr
 description: >-
   A level is work that people put behind a Nostr event: a note, an idea, a
@@ -20,9 +20,9 @@ description: >-
   card can run the same miner: it shows up in Cairn beside this one.
 
 
-  Before the first order, add your npub to the people in the app settings.
-  There you also set the highest level, the hours and the share of the time it
-  works.
+  Before the first order, write your npub into the app settings. In Cairn you
+  then say who else may give orders, the hours, the share of the time it works
+  and the highest level.
 
 
   Cairn needs the Beacon app, and Moonstone to sign in. The miner reports to
@@ -30,9 +30,13 @@ description: >-
   listed under RELAY_WRITE_PUBKEYS, add the miner's key to them too: Cairn's log
   names it.
 releaseNotes: >-
-  Cairn 0.2.0 raises levels. Open an event by its link, order a level, and
-  follow your orders and miners on one page. After the update, add your npub to
-  CAIRN_PEOPLE in the app settings: until then the miner works for nobody.
+  Cairn 0.3.0 shows every level as a stone: what you raise stands as cairns on
+  still water, the work of your miners is light, and each stone says who found it.
+  You see your orders and miners beside it all the time, raise something of
+  your own without a link, check a proof yourself, and hold the scene still
+  when you like. After the update, write your npub into CAIRN_OWNER in the app
+  settings: until then the miner works for nobody. The hours, the share, the
+  limits and the other people you now set in Cairn, at the miner.
 developer: Bitsperity
 website: https://github.com/Bitsperitybtc/bitsperity
 dependencies:
@@ -50,27 +54,7 @@ submission: https://github.com/Bitsperitybtc/umbrel-community-app-store
 permissions:
   - GPU
 environment:
-  - name: CAIRN_PEOPLE
+  - name: CAIRN_OWNER
     services: [miner]
     default: ""
-    note: "The npubs whose orders this miner carries out, with spaces between them. Empty: nobody."
-  - name: CAIRN_MAX_LEVEL
-    services: [miner]
-    default: ""
-    note: "No order raises an event above this level. Each level takes twice as long as the one before. Empty: no limit."
-  - name: CAIRN_MAX_ORDERS
-    services: [miner]
-    default: ""
-    note: "How many orders one person may have at a time. More wait. Empty: 10."
-  - name: CAIRN_SHARE
-    services: [miner]
-    default: ""
-    note: "Percent of the time the graphics unit works, from 1 to 100. Empty: 100."
-  - name: CAIRN_HOURS
-    services: [miner]
-    default: ""
-    note: "The hours it works, such as 22-7 for the night. Empty: all day."
-  - name: TZ
-    services: [miner]
-    default: ""
-    note: "The time zone of these hours, such as Europe/Berlin. Empty: UTC."
+    note: "Your npub. The miner works for you, and only you say in Cairn how it works and for whom else. Empty: it works for nobody."
