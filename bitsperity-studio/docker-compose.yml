@@ -3,11 +3,10 @@
 # Tag only here; the community-store copy adds the digest. The release workflow builds the image from a forester/v* tag.
 # The app id stays bitsperity-studio from before the rename to Forester, so an installed app updates in place.
 #
-# Port 8750 (app gateway -> Forester on 3000) is the read-only window onto one Canopy forest.
-# The UI (with Agents, where the owner adds agents and grants them forests) is behind the
-# Umbrel login. /mcp is not: it answers only an added agent's own token.
-# ${APP_DATA_DIR}/data (mode 700, hooks/pre-start) holds Forester's agents, their token digests,
-# its Moonstone client key and the access log.
+# Port 8750 (app gateway -> Forester on 3000) is behind the Umbrel login, Settings included, where the
+# owner connects forests and adds AI agents. /mcp is not: it answers only an added agent's own token.
+# ${APP_DATA_DIR}/data (mode 700, hooks/pre-start) holds the forests with their keys, the agents, their
+# token digests, Forester's Moonstone client keys, who gets its messages and the access log.
 version: "3.7"
 
 services:
@@ -19,7 +18,7 @@ services:
 
   web:
     # Multi-arch (linux/amd64 + linux/arm64). Tag only here; the community-store copy adds the digest.
-    image: ghcr.io/bitsperitybtc/forester:3.20.1@sha256:e7a24cfad1280a4646088388075d8549a2146a895e1a2486320215e830752a54
+    image: ghcr.io/bitsperitybtc/forester:4.0.0@sha256:9c59397259530b5d3fb9b00a0dcdd1d6b2cfff22b41130fd8921fc3f345011b2
     restart: on-failure
     stop_grace_period: 1m
     init: true
@@ -30,49 +29,20 @@ services:
       # Behind the app gateway those come from the forwarded host and scheme.
       PROTOCOL_HEADER: x-forwarded-proto
       HOST_HEADER: x-forwarded-host
-      # 127.0.0.1 is this container, so the default forest stays unreachable until
-      # App Settings names the observe and control URLs Forester can dial.
-      STUDIO_OBSERVE_URL: http://127.0.0.1:8787
-      STUDIO_CONTROL_URL: http://127.0.0.1:8788
-      CANOPY_CONTROL_TOKEN: change-me
-      # Agents -> Add agent pairs an agent through the same-node Moonstone, as in Notus: its approval
+      # Settings -> Add AI agent pairs an agent through the same-node Moonstone, as in Notus: its approval
       # links (the page moves them to this page's host on port 8740) and its mailbox relay container.
       MOONSTONE_URL: http://${DEVICE_DOMAIN_NAME}:8740
       MOONSTONE_RELAYS: ws://bitsperity-moonstone_relay_1:8080
-      # Nostr names and pictures of agents and identities (read only): the owner's on the node's
-      # Beacon, the agents' on relay.annotome.com. Set but empty turns profile reads off.
+      # Nostr names and pictures of agents and identities: the owner's on the node's Beacon, the agents' on
+      # relay.annotome.com. Here Forester also looks up on which relays the owner takes messages, and publishes
+      # that list for the identity it writes as, which names only the wss:// ones that can be reached from
+      # outside. Set but empty turns all of it off.
       FORESTER_PROFILE_RELAYS: ws://bitsperity-beacon_relay_1:7777,wss://relay.annotome.com
+      # Forester's own address for the owner's browser: the link in a message leads there. Without it a message has none.
+      FORESTER_URL: http://${DEVICE_DOMAIN_NAME}:8750
       FORESTER_DATA_DIR: /data
     volumes:
       - ${APP_DATA_DIR}/data:/data
-    # Writes the forest list from the environment, then serves; the forest names itself (name: in its canopy.yaml).
-    # The list is not a mounted file: an update only copies this compose file, so the writer has to live here.
-    command:
-      - sh
-      - -c
-      - |
-        set -eu
-        observe="$$STUDIO_OBSERVE_URL"
-        control="$$STUDIO_CONTROL_URL"
-        token="$$CANOPY_CONTROL_TOKEN"
-        printf '%s\n' "$$observe" | grep -Eq '^https?://[^[:space:]'\''"]+$$'
-        printf '%s\n' "$$control" | grep -Eq '^https?://[^[:space:]'\''"]+$$'
-        test -n "$$token"
-        printf 'forests:\n  - observeUrl: %s\n    controlUrl: %s\n    controlToken: CANOPY_CONTROL_TOKEN\n' "$$observe" "$$control" > /tmp/forests.yaml
-        # A forest whose observe API answers only to a token (Weaver) needs it too; an open one (Spero) needs none.
-        if [ -n "$${CANOPY_OBSERVE_TOKEN:-}" ]; then printf '    observeToken: CANOPY_OBSERVE_TOKEN\n' >> /tmp/forests.yaml; fi
-        # A second forest (Weaver, on its own machine) is listed only when its observe URL is set; then all four of its settings are required.
-        if [ -n "$${WEAVER_OBSERVE_URL:-}" ]; then
-          wobserve="$$WEAVER_OBSERVE_URL"
-          wcontrol="$${WEAVER_CONTROL_URL:-}"
-          printf '%s\n' "$$wobserve" | grep -Eq '^https?://[^[:space:]'\''"]+$$'
-          printf '%s\n' "$$wcontrol" | grep -Eq '^https?://[^[:space:]'\''"]+$$'
-          test -n "$${WEAVER_OBSERVE_TOKEN:-}"
-          test -n "$${WEAVER_CONTROL_TOKEN:-}"
-          printf '  - observeUrl: %s\n    controlUrl: %s\n    controlToken: WEAVER_CONTROL_TOKEN\n    observeToken: WEAVER_OBSERVE_TOKEN\n' "$$wobserve" "$$wcontrol" >> /tmp/forests.yaml
-        fi
-        export CANOPY_STUDIO_FORESTS=/tmp/forests.yaml
-        exec node build
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
       interval: 30s

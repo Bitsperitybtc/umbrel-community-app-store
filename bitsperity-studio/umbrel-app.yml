@@ -2,35 +2,55 @@ manifestVersion: 1
 id: bitsperity-studio
 category: developer
 name: Forester
-version: "3.20.1"
-tagline: See what a Canopy forest is doing
+version: "4.0.0"
+tagline: See what your AI agents do, and why
 description: >-
-  Forester is the window onto a Canopy forest. It shows what each agent is doing,
-  what happened, what a call cost, and what is waiting for a person. It keeps no
-  copy of the forest: every value comes from that forest's observe API.
+  Forester watches over your AI agents. One sentence says whether something
+  needs you, and a tree shows every agent and its work of the last two weeks.
 
 
-  Point it at a forest in App Settings; a second forest (Weaver, on another machine) can be set beside it. Observe and control URLs are how this
-  container reaches the forest, not how a browser does; the forest names itself.
-  The control token is the forest's CANOPY_CONTROL_TOKEN. Until those match, Forester opens and the forest
-  shows as unreachable; control stays refused.
+  When a job fails, Forester puts it beside the last one that worked and names
+  the first step that went differently. Change a file, try the job again without
+  anything reaching the outside, and see whether the repair holds. A map shows
+  who works with whom and what each agent costs.
 
 
-  The page is behind the Umbrel login. Agents use /mcp on this port, each with its
-  own token: under Agents, add an agent (approve it in Moonstone), copy its MCP
-  configuration once, and tick per forest whether it may read and hand tasks.
-  Every call an agent makes is listed there. Removing an agent stops its token.
+  A new Forester opens with an invented bookshop to look around in. To see your
+  own agents, run them with Canopy, open Settings, choose Connect a forest and
+  enter its address. Forester can write to you when something new needs you.
 developer: Bitsperity
 website: https://github.com/Bitsperitybtc/bitsperity
 dependencies: []
 repo: https://github.com/Bitsperitybtc/bitsperity
 support: https://github.com/Bitsperitybtc/bitsperity/issues
 port: 8750
-gallery: []
+gallery:
+  - https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-studio/gallery/1.png
+  - https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-studio/gallery/2.png
+  - https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-studio/gallery/3.png
 path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
+  Forester 4.0.0, on Canopy 4.0.0: a new Forester. BEFORE THE UPDATE, open this app's settings on the Umbrel and write
+  down the addresses and keys of your forests. The update takes these settings away.
+
+
+  AFTER THE UPDATE, connect each forest once under Settings in Forester. Until then it shows an invented bookshop to
+  look around in, and AI agents get no answers about your forests. Then tick again under Settings what each AI
+  agent may do in each forest: the rights from before do not carry over.
+
+
+  A forest needs Canopy 4.0.0. One on an older version shows a single sentence that says so, until its own app is
+  updated. That goes for Spero and Weaver too.
+
+
+  What is new: one sentence says whether something needs you, beside a tree of all your agents. A failed job stands
+  beside the last one that worked. A repair can be tried without anything reaching the outside. A map shows who hands
+  what to whom, a time line who worked when and what was missed. One search finds everything, and Forester can write to
+  you when something new needs you. It has a light and a dark look and works on a phone.
+
+
   Forester 3.20.1: Forester has the new Bitsperity brand icon, on the Umbrel and in the browser tab, and its header shows
   the mark beside the name (on a phone, the mark alone). The image now runs on Node 22.24.0. The update needs nothing
   from you.
@@ -100,36 +120,3 @@ releaseNotes: >-
 icon: https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-studio/icon.png
 submitter: Bitsperity
 submission: https://github.com/Bitsperitybtc/umbrel-community-app-store
-environment:
-  - name: STUDIO_OBSERVE_URL
-    services: [web]
-    default: http://127.0.0.1:8787
-    note: "Observe API of the forest, as this container dials it, for example http://bitsperity-spero_observe_1:8787. The default is this container itself, so the forest shows as unreachable until you change it."
-  - name: STUDIO_CONTROL_URL
-    services: [web]
-    default: http://127.0.0.1:8788
-    note: "Control API of the forest, as this container dials it, for example http://bitsperity-spero_runner_1:8788."
-  - name: CANOPY_OBSERVE_TOKEN
-    services: [web]
-    default: ""
-    note: "The forest's observe token, when its observe API answers only to one (Weaver does). Leave it empty for a forest whose observe API is open (Spero)."
-  - name: CANOPY_CONTROL_TOKEN
-    services: [web]
-    default: change-me
-    note: "The forest's control token. Reads work without it. Control (pause, cancel, approve) is refused until this matches the forest."
-  - name: WEAVER_OBSERVE_URL
-    services: [web]
-    default: ""
-    note: "Second forest (Weaver): its observe API as this container dials it, for example http://<LAN address of the machine running Weaver>:8787. Empty shows no second forest; when set, the other three Weaver settings are required."
-  - name: WEAVER_CONTROL_URL
-    services: [web]
-    default: ""
-    note: "Second forest (Weaver): its control API, for example http://<LAN address of the machine running Weaver>:8788."
-  - name: WEAVER_OBSERVE_TOKEN
-    services: [web]
-    default: ""
-    note: "Second forest (Weaver): Weaver's CANOPY_OBSERVE_TOKEN from its env file. Its observe API refuses a request without it."
-  - name: WEAVER_CONTROL_TOKEN
-    services: [web]
-    default: ""
-    note: "Second forest (Weaver): Weaver's CANOPY_CONTROL_TOKEN from its env file."
