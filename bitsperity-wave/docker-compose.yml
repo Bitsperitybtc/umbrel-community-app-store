@@ -1,0 +1,55 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: bitsperity-wave_web_1
+      APP_PORT: "8080"
+
+  # Docker may create a missing bind directory as root. Change only the two
+  # mount points, without walking user files or starting the app as root.
+  data_owner:
+    image: ghcr.io/bitsperitybtc/wave:0.1.0@sha256:c178bd030680ad0dc3072ed97961677449fe65b7630b109d94b17d9749539a4d
+    user: "0:0"
+    restart: "no"
+    network_mode: none
+    read_only: true
+    cap_drop: ["ALL"]
+    cap_add: ["CHOWN"]
+    entrypoint: ["chown", "1000:1000", "/data", "/backups"]
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+      - ${UMBREL_ROOT}/home/Backups/Wave:/backups
+
+  web:
+    image: ghcr.io/bitsperitybtc/wave:0.1.0@sha256:c178bd030680ad0dc3072ed97961677449fe65b7630b109d94b17d9749539a4d
+    restart: on-failure
+    stop_grace_period: 1m
+    init: true
+    depends_on:
+      data_owner:
+        condition: service_completed_successfully
+    user: "1000:1000"
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    mem_limit: 2g
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+      - ${UMBREL_ROOT}/home/Backups/Wave:/backups
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8080"
+      WAVE_DATA: /data
+      WAVE_BACKUPS: /backups
+      WAVE_ORIGINS: http://${DEVICE_DOMAIN_NAME}:8754,https://${DEVICE_DOMAIN_NAME}:8754
+      WAVE_PROXY_PEER: "10.21.0.1"
+      MOONSTONE_BROWSER_PORT: "8740"
+      BODY_SIZE_LIMIT: 9M
+      SHUTDOWN_TIMEOUT: "20"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/v1/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
