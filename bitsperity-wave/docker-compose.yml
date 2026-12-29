@@ -7,7 +7,7 @@ services:
   # Docker may create a missing bind directory as root. Change only the two
   # mount points, without walking user files or starting the app as root.
   data_owner:
-    image: ghcr.io/bitsperitybtc/wave:0.2.0@sha256:4fdbaf404a39b90f28dbe28cd0463064bf5ce3844e698e4e7a1e020ddd583347
+    image: ghcr.io/bitsperitybtc/wave:0.2.1@sha256:e2d15de97b3d481ef9d79cf07e6cdfabe9e48281a0003b48a8d5febb2b75397a
     user: "0:0"
     restart: "no"
     network_mode: none
@@ -20,7 +20,7 @@ services:
       - ${UMBREL_ROOT}/home/Backups/Wave:/backups
 
   web:
-    image: ghcr.io/bitsperitybtc/wave:0.2.0@sha256:4fdbaf404a39b90f28dbe28cd0463064bf5ce3844e698e4e7a1e020ddd583347
+    image: ghcr.io/bitsperitybtc/wave:0.2.1@sha256:e2d15de97b3d481ef9d79cf07e6cdfabe9e48281a0003b48a8d5febb2b75397a
     restart: on-failure
     stop_grace_period: 1m
     init: true
@@ -45,6 +45,7 @@ services:
       WAVE_ORIGINS: http://${DEVICE_DOMAIN_NAME}:8754,https://${DEVICE_DOMAIN_NAME}:8754
       WAVE_PROXY_PEER: "10.21.0.1"
       MOONSTONE_BROWSER_PORT: "8740"
+      WAVE_MOONSTONE_HOST: "bitsperity-moonstone_signer_1"
       BODY_SIZE_LIMIT: 9M
       SHUTDOWN_TIMEOUT: "20"
     healthcheck:
