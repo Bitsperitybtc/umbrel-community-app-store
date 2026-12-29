@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-beacon
 category: social
 name: Beacon
-version: "0.4.11"
+version: "0.5.0"
 tagline: Your own Nostr relay, a steady light at home
 description: >-
   bitsperity Beacon is the Nostr relay on your own node, with an app to see
@@ -11,11 +11,12 @@ description: >-
   every addressable event (jobs, offers, profiles, lists), honours deletes,
   and runs on amd64 and arm64. Built on strfry.
 
-  Open Beacon to query any set of relays, see where each event lives, and
-  read an event in full. Walk what it points to and what points to it, save
-  a canvas and share it by link. Events you select appear on the canvas, and
-  you can send, download or import them. A card says a relay lacks an event
-  only when that relay answered. Signed in, you can delete your own events.
+  Explore opens with the newest events on your Beacon. Look up an event
+  or a profile, or query several relays at once. Open Relays to see what
+  each holds. Choose events to put on a canvas, follow their links and watch
+  new replies arrive. Zoom out to see groups, tidy up or undo a change,
+  then save your canvas or share it by link. Send, download or import
+  signed events. Sign in to delete your own.
 
   Other apps on this Umbrel reach it at ws://bitsperity-beacon_relay_1:7777.
   Clients on your network use ws://umbrel.local:8749. Anyone can write by
@@ -23,16 +24,25 @@ description: >-
   events (signed in with one of them, you can still store others' events).
   Anyone can read.
 releaseNotes: >-
-  Beacon 0.4.11. The new Bitsperity brand icon appears on your Umbrel and in the browser tab, and the mark in the top bar is a little larger (#1198). The image now runs on Node 22.24.0 (#1182). The top bar and start box wrap and shrink to fit narrow screens; otherwise no change in behaviour. Your relay data stays.
-  Earlier, in 0.4.10: No change to what you see or how it works.
-  Earlier, in 0.4.9: No change in behaviour; the README names the browser suite.
+  Beacon 0.5.0. Your stored events stay on your relay. If you set up a relay
+  list in Beacon 0.4, set it up again after updating. Old canvas and search
+  links no longer open their saved views.
+
+  Explore opens with your relay’s newest events. In Relays, pick an author
+  or a kind to see those events in Explore. Your selection follows you
+  between pages. On the canvas, follow links, watch new replies arrive
+  and zoom out to see groups. Tidy up the layout or undo up to 20 steps.
+  Use the keyboard to read an event or inspect its raw JSON.
 developer: Bitsperity
 website: https://github.com/Bitsperitybtc/beacon
 dependencies: []
 repo: https://github.com/Bitsperitybtc/beacon
 support: https://github.com/Bitsperitybtc/beacon/issues
 port: 8749
-gallery: []
+gallery:
+  - https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-beacon/gallery/1.png
+  - https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-beacon/gallery/2.png
+  - https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-beacon/gallery/3.png
 path: ""
 defaultUsername: ""
 defaultPassword: ""
