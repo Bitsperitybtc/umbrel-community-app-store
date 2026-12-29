@@ -2,9 +2,11 @@ manifestVersion: 1
 id: bitsperity-studio
 category: developer
 name: Forester
-version: "4.0.0"
+version: "4.0.0+registry.1"
 tagline: See what your AI agents do, and why
 description: >-
+  Private app. Installation and updates require access to the private Bitsperity registry.
+
   Forester watches over your AI agents. One sentence says whether something
   needs you, and a tree shows every agent and its work of the last two weeks.
 
@@ -32,6 +34,11 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
+  Forester 4.0.0+registry.1 now downloads from the private Bitsperity registry.
+  The app image is unchanged. Use Update to keep your data and settings.
+
+  Earlier release notes
+
   Forester 4.0.0, on Canopy 4.0.0: a new Forester. BEFORE THE UPDATE, open this app's settings on the Umbrel and write
   down the addresses and keys of your forests. The update takes these settings away.
 

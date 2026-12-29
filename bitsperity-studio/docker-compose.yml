@@ -18,7 +18,7 @@ services:
 
   web:
     # Multi-arch (linux/amd64 + linux/arm64). Tag only here; the community-store copy adds the digest.
-    image: ghcr.io/bitsperitybtc/forester:4.0.0@sha256:9c59397259530b5d3fb9b00a0dcdd1d6b2cfff22b41130fd8921fc3f345011b2
+    image: 192.168.178.67:5443/bitsperitybtc/forester:4.0.0@sha256:9c59397259530b5d3fb9b00a0dcdd1d6b2cfff22b41130fd8921fc3f345011b2
     restart: on-failure
     stop_grace_period: 1m
     init: true
