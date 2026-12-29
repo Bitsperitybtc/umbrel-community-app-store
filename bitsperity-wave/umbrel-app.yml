@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-wave
 category: social
 name: Wave
-version: "0.1.0"
+version: "0.2.0"
 tagline: Organise around shared changes, from your street to Earth
 description: >-
   This is an early version. Nobody outside its makers has tested it yet, so do not
@@ -23,8 +23,15 @@ description: >-
   save a case file or select a copy for this Umbrel. Your personal drafts stay in the
   browser. The interface is in English.
 releaseNotes: >-
-  Wave 0.1.0 is the first version, and an early one. Follow a proposal from a shared
-  place to an agreement and its next step. Tests with first-time users, on real phones
+  Wave 0.2.0 lets you explore Earth by day or night against Ascent's spiral
+  galaxies. Turn on Live for brief fireworks when fresh public issues and
+  replies arrive from your chosen relays. Blue diamonds mark unread activity
+  as you zoom from the globe to a town. Open an issue to catch up and
+  its light turns gold again. You can also support public authors with
+  Lightning or Cashu.
+
+
+  Wave is still an early version. Tests with first-time users, on real phones
   and with screen readers, and an independent privacy review are still to come.
 developer: Bitsperity
 website: https://github.com/Bitsperitybtc/bitsperity
