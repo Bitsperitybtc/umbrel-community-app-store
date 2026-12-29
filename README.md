@@ -6,12 +6,14 @@ Apps in this store use the `bitsperity-` ID prefix. That prefix is required by u
 
 ## Apps
 
+**Private listings.** Forester, Notus and Spero require an authorized Umbrel and access to the private registry. On an authorized device, choose **Update** to keep existing settings and data. A version ending in `+registry.1` changes the download location and keeps the existing image. Weaver also requires private registry access.
+
 | App | Community app ID | Host port | Source | Depends on |
 |---|---|---|---|---|
 | Beacon | `bitsperity-beacon` | `8749` (Nostr relay, `ws://umbrel.local:8749`) | [Bitsperitybtc/beacon](https://github.com/Bitsperitybtc/beacon) | none |
 | Horizon | `bitsperity-horizon` | `3847` (SPA, `/relay` and `/mcp`) | [Bitsperitybtc/horizon](https://github.com/Bitsperitybtc/horizon) | `bitsperity-beacon` |
 | Lunation | `bitsperity-lunation` | `8748` | [Bitsperitybtc/lunation](https://github.com/Bitsperitybtc/lunation) | none |
-| Studio | `bitsperity-studio` | `8750` | [Bitsperitybtc/bitsperity](https://github.com/Bitsperitybtc/bitsperity) `apps/canopy` | none |
+| Forester | `bitsperity-studio` | `8750` | [Bitsperitybtc/bitsperity](https://github.com/Bitsperitybtc/bitsperity) `apps/forester` | none |
 | Moonstone | `bitsperity-moonstone` | `8740` (UI, Umbrel login) and `8741` (mailbox relay, published) | [Bitsperitybtc/bitsperity](https://github.com/Bitsperitybtc/bitsperity/tree/main/apps/moonstone) | none |
 | Notus | `bitsperity-notus` | `8796` (the container listens on `8096`) | [Bitsperitybtc/notus](https://github.com/Bitsperitybtc/notus) | none |
 | Spero | `bitsperity-spero` | `8787` (observe API of the forest) | [Bitsperitybtc/bitsperity](https://github.com/Bitsperitybtc/bitsperity) `apps/spero` | `bitsperity-notus` |
@@ -31,11 +33,11 @@ Architectures of the pinned images. Notus was read on 3 Nov 2026. Horizon `0.15.
 | Beacon | `ghcr.io/bitsperitybtc/beacon:0.4.11` | yes | yes |
 | Horizon | `ghcr.io/bitsperitybtc/horizon:0.19.0` | yes | yes |
 | Lunation | `ghcr.io/bitsperitybtc/lunation:2.69.0` | yes | yes |
-| Studio | `ghcr.io/bitsperitybtc/canopy-studio:3.5.1` | yes | yes |
+| Forester | `192.168.178.67:5443/bitsperitybtc/forester:4.0.0` | yes | yes |
 | Moonstone | `ghcr.io/bitsperitybtc/moonstone:0.10.0` | yes | yes |
-| Notus | `ghcr.io/bitsperitybtc/notus:4.0.0` | yes | **no** (single-arch manifest; the listing says "Runs on amd64 only") |
+| Notus | `192.168.178.67:5443/bitsperitybtc/notus:4.0.0` | yes | **no** (single-arch manifest; the listing says "Runs on amd64 only") |
 | Notus | `postgres:16-alpine`, `ghcr.io/ggml-org/llama.cpp:server-b11946` | yes | yes |
-| Spero | `ghcr.io/bitsperitybtc/spero:3.0.1` | yes | yes |
+| Spero | `192.168.178.67:5443/bitsperitybtc/spero:3.0.1` | yes | yes |
 
 Icons and screenshots: every package has an `icon.png` (square, no rounded corners; Beacon 256×256, the others 512×512) drawn from the bitsperity brand artwork (CC BY-SA 4.0). Studio's icon is `brand/icons/canopy.png`. Horizon and Moonstone have 1440×900 gallery screenshots. Beacon's app is served on the relay port and Notus, Lunation, Studio and Spero list `gallery: []`; umbrelOS shows such a listing without screenshots.
 
@@ -189,32 +191,20 @@ ghcr.io/bitsperitybtc/lunation:<version>@sha256:<index digest>
 
 The package `ghcr.io/bitsperitybtc/lunation` must be public, or Umbrel cannot pull it. The current pin is in `bitsperity-lunation/docker-compose.yml`. To bump, follow the [release checklist](#release-checklist). Do not use `latest`. Do not use compose `build:`. `APP_PORT` stays `8080`.
 
-## Studio
+## Forester
 
 | | |
 |---|---|
 | Community app ID | `bitsperity-studio` |
 | UI | `http://umbrel.local:8750` (Umbrel login) |
 | MCP | `http://umbrel.local:8750/mcp` (no Umbrel login; off until a token is set) |
-| Source | [Bitsperitybtc/bitsperity](https://github.com/Bitsperitybtc/bitsperity) `apps/canopy` |
+| Source | [Bitsperitybtc/bitsperity](https://github.com/Bitsperitybtc/bitsperity) `apps/forester` |
 
-Studio is the window onto one Canopy forest. It stores nothing of its own. App Settings names the forest: `STUDIO_OBSERVE_URL` and `STUDIO_CONTROL_URL` are how the container reaches the forest, and `CANOPY_CONTROL_TOKEN` is that forest's control token. The defaults point at this container, so a new install opens and shows the forest as unreachable until those three are set. Reads work once the observe URL is reachable. Pause, cancel and approve stay refused until the token matches.
-
-The page is behind the Umbrel login. `PROXY_AUTH_WHITELIST` is `/mcp,/mcp/health` only. `/mcp` exists when `CANOPY_STUDIO_MCP_TOKEN` is set, and that bearer can start and cancel work.
-
-On each start the container writes `/tmp/forests.yaml` from those variables and serves it. There is no forest file in the package, because an Umbrel update copies `docker-compose.yml` and not other files.
-
-The canonical copy is `apps/canopy/umbrel/bitsperity-studio/` in `Bitsperitybtc/bitsperity`. This folder is an identical copy. `icon.png` is `brand/icons/canopy.png` (512×512, square, opaque corners).
+Forester retains the original `bitsperity-studio` ID. Connect forests in Settings. The app keeps forest connections, agent permissions and access logs in its data directory.
 
 ### Image pin
 
-Compose pins the multi-arch index digest (`linux/amd64` + `linux/arm64`) of the Canopy tag build. The image tag keeps the `v`:
-
-```text
-ghcr.io/bitsperitybtc/canopy-studio:v3.4.3@sha256:<index digest>
-```
-
-The package must be public, or Umbrel cannot pull it. The current pin is in `bitsperity-studio/docker-compose.yml`. To bump, tag `canopy/vX.Y.Z` (that workflow also publishes `canopy:vX.Y.Z`), then follow the [release checklist](#release-checklist). Do not use `latest`. Do not use compose `build:`. `APP_PORT` stays `3000`.
+The private Forester image is pinned by digest in `bitsperity-studio/docker-compose.yml`. The source package lives in `apps/forester/umbrel/bitsperity-studio/`.
 
 ## Notus
 
@@ -232,9 +222,8 @@ The canonical copy is `umbrel/bitsperity-notus/` in `Bitsperitybtc/notus`. This 
 
 ### Image pin
 
-All images are digest-pinned: `ghcr.io/bitsperitybtc/notus:v<version>@sha256:<digest>` (note the `v` in the tag), `postgres:16-alpine@sha256:…`, `ghcr.io/ggml-org/llama.cpp:server-b11946@sha256:…`. The notus package must be public. The current pins are in `bitsperity-notus/docker-compose.yml`.
+The private Notus image and its public dependencies are pinned by digest in `bitsperity-notus/docker-compose.yml`.
 
-To bump: tag on `notus` `main`, pin the new digest in notus `umbrel/bitsperity-notus/`, set `version`, then copy the folder here. Do not use `latest` or compose `build:`.
 ## Spero
 
 | | |
@@ -252,11 +241,7 @@ The canonical copy is `apps/spero/umbrel/bitsperity-spero/` in `Bitsperitybtc/bi
 
 ### Image pin
 
-```text
-ghcr.io/bitsperitybtc/spero:v1.0.23@sha256:<index digest>
-```
-
-The package must be public, or Umbrel cannot pull it. To bump, tag `spero/vX.Y.Z` (after `canopy/vX.Y.Z` when the runtime changes), then follow the [release checklist](#release-checklist). Do not use `latest`. Do not use compose `build:`.
+The private Spero image is pinned by digest in `bitsperity-spero/docker-compose.yml`. Install Notus first.
 
 ## Release checklist
 

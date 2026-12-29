@@ -2,9 +2,11 @@ manifestVersion: 1
 id: bitsperity-notus
 category: finance
 name: Notus
-version: "4.0.0"
+version: "4.0.0+registry.1"
 tagline: Market research and paper execution
 description: >-
+  Private app. Installation and updates require access to the private Bitsperity registry.
+
   Notus connects research, the approved thesis graph and the paper account. See
   the targets, orders, fills, stops and reasons a trade is waiting. Compare
   simulated alternatives against the same budget. Uses Alpaca paper trading only.
@@ -14,6 +16,11 @@ description: >-
   Other apps on this Umbrel reach the API at http://bitsperity-notus_web_1:8096.
   Access requires the configured credentials. Available on amd64.
 releaseNotes: >-
+  Notus 4.0.0+registry.1 now downloads from the private Bitsperity registry.
+  The app image is unchanged. Use Update to keep your data and settings.
+
+  Earlier release notes
+
   Notus 4.0.0 fixes the direction of exits and prevents duplicate entries while
   fills or broker replies are missing. Weekly publication now needs separate
   graph and committee signatures. Earlier decisions remain readable.
