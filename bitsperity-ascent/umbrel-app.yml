@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-ascent
 category: social
 name: Ascent
-version: "0.3.0"
+version: "0.4.0"
 tagline: Interactive works you can open and touch
 description: >-
   Ascent is a place for interactive works on any subject: films you can play
@@ -37,32 +37,34 @@ description: >-
   backups leave out the fetched files and the index of the relays, because
   Ascent collects both again.
 releaseNotes: >-
-  Ascent 0.3.0. Levels follow new rules. Everybody may raise a work, a playlist
-  or a community, there is no highest level, and each shows who found which
-  levels. The levels of before are gone, because their proofs do not fit the
-  new rules.
+  Ascent 0.4.0. Every place of the universe is a room now, and people talk there
+  in topics. Ask what you want to know in mathematics, or in linear algebra
+  inside it, and answer somebody with words or with a work. Open questions show
+  how many people want to know.
 
 
-  Raising a level now needs the Cairn app: you order the level here, and your
-  graphics unit at home does the work. The browser no longer computes.
+  You choose how far you hear: your people, your circle, or everybody. Strangers
+  are counted, not gone, and no number of new accounts moves a topic up. Done
+  puts a topic away until somebody says something new in it.
 
 
-  Whoever is new gets a welcome: the start says what Ascent is, and Start here
-  opens a first playlist. The universe has an address of its own. Universe,
-  Browse, Search and Library stand in the same spot on every page.
+  Bookmark a work or a playlist to come back to it, and repost it to those who
+  follow you. Others can see both.
 
 
-  The Library holds what you liked, your playlists, your communities and your
-  works on one page, and finds something in it by a word of its title.
+  Hide a topic, a room, a comment, a work, a playlist, a community or a person.
+  When three people you follow hide or report the same thing, Ascent covers it
+  and says who and why, and one tap shows it. You choose how many it takes.
+  Strangers never count.
 
 
-  A playlist has one page now, with everything in it. It shows the works of the
-  playlists in it in place, tells how long it takes, and is arranged by dragging
-  its rows. Lower the glass, and its works stand in the sky on a golden thread.
+  Playlists, people, communities and the news have tabs. Makers can delete a
+  work of their own.
 
 
-  Light is now called Like, and Collect is called Add to playlist. After a push,
-  makers publish every changed work of a repository with one press.
+  Earlier, in 0.3.0: levels are ordered here and computed by the Cairn app. The
+  start welcomes whoever is new, the Library holds what is yours on one page,
+  and a playlist has one page with everything in it.
 
 
   Every work also shows its kind as a small sign, and Kinds lets only one of
