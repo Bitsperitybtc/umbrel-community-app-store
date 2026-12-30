@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-beacon
 category: social
 name: Beacon
-version: "0.5.0"
+version: "0.5.1"
 tagline: Your own Nostr relay, a steady light at home
 description: >-
   bitsperity Beacon is the Nostr relay on your own node, with an app to see
@@ -24,7 +24,14 @@ description: >-
   events (signed in with one of them, you can still store others' events).
   Anyone can read.
 releaseNotes: >-
-  Beacon 0.5.0. Your stored events stay on your relay. If you set up a relay
+  Beacon 0.5.1 updates the relay to strfry 1.1.4. This fixes a crash when
+  reading deeply nested JSON. Your stored events stay on your relay.
+
+  When you send an article with its replies and quotes, notes that quote
+  its address go with it. New replies keep their “New” label when you
+  visit Relays and come back.
+
+  Changes since 0.4. If you set up a relay
   list in Beacon 0.4, set it up again after updating. Old canvas and search
   links no longer open their saved views.
 
