@@ -5,9 +5,14 @@ name: Wave
 version: "0.2.3"
 tagline: Organise local projects and compare proposals on a map
 description: >-
-  Explore a neighborhood on the built-in globe or try the offline example.
-  Describe a local issue, compare proposals and see which version each group
-  supported. Offer to take the next step and report what happened.
+  Both benches in the library garden are in full sun at noon. Buy new
+  benches or move the ones you have? In this example, readers and park
+  staff agree to try a spot under the maples for a month.
+
+
+  Find a place on the globe, describe a problem and compare proposals.
+  See which version each group supports, volunteer for the next step and
+  report how it went.
 
 
   No other app is required. Choose Nostr relays to read public issues. We
