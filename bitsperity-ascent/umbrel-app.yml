@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-ascent
 category: social
 name: Ascent
-version: "0.4.0"
+version: "0.5.0"
 tagline: Explore interactive art, games and stories on Nostr
 description: >-
   Open a playable film, try a simulation or collect your favorite works in a
@@ -14,19 +14,21 @@ description: >-
   No other app is required. Choose Nostr relays to discover works. We
   recommend Moonstone for publishing and comments. A NIP-07 browser signer
   also works. Agents use Moonstone. For proof of work, install Beacon and
-  Cairn.
+  Cairn. To keep copies of playlist entries and signed descriptions at home,
+  enable Saving in Beacon. The files still need a working source or a cached
+  copy.
 
 
   Bookmarks and reposts are public. Bitcoin gifts are experimental and have
   only been tested without real funds.
 releaseNotes: >-
-  Ascent 0.4.0 adds topic rooms, questions and replies. You can answer with a
-  work, filter conversations by who you follow and hide topics until someone
-  replies.
+  Ascent 0.5.0 can recover saved playlists and works from your Beacon when their
+  original relay is unavailable. Their order, notes and signed descriptions
+  travel together. Files still need a working source or a cached copy.
 
-
-  Ascent keeps the last 30 daily backups of settings, limits and saved games
-  in Backups/Ascent. Reconnect wallets and agents after a reset.
+  Choose what to keep in Beacon → Saving. Your public relay list stays the same.
+  This release also improves opening a work from a link and shows when Ascent
+  last read its public index.
 developer: Bitsperity
 website: https://github.com/Bitsperitybtc/umbrel-community-app-store#ascent
 dependencies: []
@@ -47,7 +49,7 @@ environment:
   - name: ASCENT_BEACON
     services: [web]
     default: "ws://bitsperity-beacon_relay_1:7777"
-    note: "Beacon relay for optional Cairn orders. Leave empty to turn off orders."
+    note: "Your home Beacon for miner orders and saved library entries. Its saving rules choose what to keep. Leave empty to turn both off."
 backupIgnore:
   - data/cache
   - data/index.sqlite*
