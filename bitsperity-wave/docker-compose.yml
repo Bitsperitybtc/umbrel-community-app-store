@@ -7,7 +7,7 @@ services:
   # Docker may create a missing bind directory as root. Change only the two
   # mount points, without walking user files or starting the app as root.
   data_owner:
-    image: ghcr.io/bitsperitybtc/wave:0.2.3@sha256:2a0aeef0a0771a3e0aa7a1f7e747dfc72d33965290ef99596213acd99c0905f3
+    image: ghcr.io/bitsperitybtc/wave:0.2.4@sha256:7fcad6f9521f85dcef26984bf266ae4e04a8212b04ea731d4b3b0a0e8b314a1d
     user: "0:0"
     restart: "no"
     network_mode: none
@@ -20,7 +20,7 @@ services:
       - ${UMBREL_ROOT}/home/Backups/Wave:/backups
 
   web:
-    image: ghcr.io/bitsperitybtc/wave:0.2.3@sha256:2a0aeef0a0771a3e0aa7a1f7e747dfc72d33965290ef99596213acd99c0905f3
+    image: ghcr.io/bitsperitybtc/wave:0.2.4@sha256:7fcad6f9521f85dcef26984bf266ae4e04a8212b04ea731d4b3b0a0e8b314a1d
     restart: on-failure
     stop_grace_period: 1m
     init: true
