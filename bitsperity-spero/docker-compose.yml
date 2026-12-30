@@ -24,8 +24,8 @@ services:
       APP_PORT: "8787"
 
   runner:
-    # Multi-arch (linux/amd64 + linux/arm64) spero:3.0.1, which runs on canopy:4.0.0. Tag only here; the community-store copy adds the digest.
-    image: 192.168.178.67:5443/bitsperitybtc/spero:3.0.1@sha256:4fc255f6b6a55006a73f2f85c95d70ee505363041e46e9687efc988e27bf0c1f
+    # Multi-arch (linux/amd64 + linux/arm64) spero:3.0.2, which runs on canopy:4.0.0. Tag only here; the community-store copy adds the digest.
+    image: 192.168.178.67:5443/bitsperitybtc/spero:3.0.2@sha256:f1b5680694a36c4870ae2656c997b5fb116161330e6a6fd1d4070fbebd613529
     restart: unless-stopped
     stop_grace_period: 1m
     init: true
@@ -48,7 +48,7 @@ services:
     mem_limit: 4g
 
   observe:
-    image: 192.168.178.67:5443/bitsperitybtc/spero:3.0.1@sha256:4fc255f6b6a55006a73f2f85c95d70ee505363041e46e9687efc988e27bf0c1f
+    image: 192.168.178.67:5443/bitsperitybtc/spero:3.0.2@sha256:f1b5680694a36c4870ae2656c997b5fb116161330e6a6fd1d4070fbebd613529
     restart: unless-stopped
     init: true
     # Spero Web and Forester reach this token-protected service internally.
@@ -67,7 +67,7 @@ services:
     mem_limit: 1536m
 
   web:
-    image: 192.168.178.67:5443/bitsperitybtc/spero:3.0.1@sha256:4fc255f6b6a55006a73f2f85c95d70ee505363041e46e9687efc988e27bf0c1f
+    image: 192.168.178.67:5443/bitsperitybtc/spero:3.0.2@sha256:f1b5680694a36c4870ae2656c997b5fb116161330e6a6fd1d4070fbebd613529
     restart: unless-stopped
     # The launcher replaces itself with Node after scoping the read key. No child processes.
     command: ["sh", "/policy/web/serve.sh"]

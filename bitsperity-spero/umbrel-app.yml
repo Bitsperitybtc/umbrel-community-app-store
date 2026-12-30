@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-spero
 category: finance
 name: Spero
-version: "3.0.1+registry.1"
+version: "3.0.2"
 tagline: Follow research from thesis to fill
 description: >-
   Private app. Installation and updates require access to the private Bitsperity registry.
@@ -18,10 +18,12 @@ description: >-
   Forester. Spero writes weekly reports to the Notus vault and sends owner
   notifications through Moonstone.
 releaseNotes: >-
-  Spero 3.0.1+registry.1 now downloads from the private Bitsperity registry.
-  The app image is unchanged. Use Update to keep your data and settings.
+  Spero 3.0.2 lets the committee sit on the same evening when a missed Saturday
+  needed new research first. Until now it waited for the next market close, and
+  any trade before then made the draft out of date. The dashboard now says that
+  such a draft is planned again, and why, where it said that the committee was
+  blocked. The update needs nothing else.
 
-  Earlier release notes
 
   Spero 3.0.1 runs on Canopy 4.0.0, so Forester 4 shows it again. Connect it
   once under Settings in Forester, with the two Canopy tokens of these App
