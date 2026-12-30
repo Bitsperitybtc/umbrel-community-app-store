@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.60"
+version: "0.3.61"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -26,7 +26,9 @@ description: >-
   Moonstone. Forester, its own app, shows the forest too: connect Weaver in its
   Settings, with the observe token for reading and the control token for steering.
 releaseNotes: >-
-  Weaver 0.3.60, on Canopy 4.0.0: a fix Weaver builds is checked with every step of the report it fixes. The builder gets the steps of each observation the Work fixes, a build whose "How to check" leaves one out does not become a pull request, and the Evidence at the merge holds them all, so the report counts as fixed once the check works. Each step of "How to check" now stands on one line. The version also brings what was merged since 0.3.59, such as stopping the rest of a red CI run when its repair begins, and room for 4096 processes in the runner. The update needs nothing from you.
+  Weaver 0.3.61: between the build and the merge, no step of the report a fix is checked with gets lost unseen. When a repair rewrites the description of a pull request and leaves out such a step, or Lunation cannot be read, the old description stays, and the rest of the repair goes on. When a step is missing in the Evidence that closes the Work all the same, a comment at the Work names the observation and each missing step. The update needs nothing from you.
+
+  Earlier, in 0.3.60, on Canopy 4.0.0: a fix Weaver builds is checked with every step of the report it fixes. The builder gets the steps of each observation the Work fixes, a build whose "How to check" leaves one out does not become a pull request, and the Evidence at the merge holds them all, so the report counts as fixed once the check works. Each step of "How to check" now stands on one line. The version also brings what was merged since 0.3.59, such as stopping the rest of a red CI run when its repair begins, and room for 4096 processes in the runner. The update needs nothing from you.
 
   Earlier, in 0.3.59: the page Jetzt is calm: what needs you (Braucht dich) stands first and is the only lit thing, each agent is one row under a column head, each station of a pull request shows its word, every state carries the library's state mark, and CI holds the page to the design check. Nothing changes in what Weaver does. The update needs nothing from you.
 
