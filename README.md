@@ -1,6 +1,6 @@
 ![Bitsperity for umbrelOS · Community App Store](store.png)
 
-Six apps you can run on your own Umbrel. Try **[Wave](#wave)** offline, explore interactive works in **[Ascent](#ascent)** or start with **[Moonstone](#moonstone)** to use one Nostr identity across apps.
+Six apps you can run on your own Umbrel. Plan a neighborhood project in **[Wave](#wave)**, explore interactive works in **[Ascent](#ascent)** or start with **[Moonstone](#moonstone)** to use one Nostr identity across apps.
 
 ## Add the store
 
@@ -75,11 +75,13 @@ Install Beacon first. Read the feed, open a job or review a delivery. Horizon al
 
 ### Wave
 
-Explore the globe and open the offline example. Choose Nostr relays for public issues. Compare the wording of two proposals and see which version each group supported. For proof of work, add Beacon and Cairn. Wave is an early preview. Public posts carry your key, and each key can cast a vote.
+Both benches in the library garden are in full sun at noon. A reader suggests buying two more. Could the parks team move the existing benches under the maples instead? Follow the proposal from the first objection to the results of a month in the shade.
 
-[![Wave’s globe and entry point for exploring local issues](bitsperity-wave/gallery/1.png)](bitsperity-wave/gallery/1.png)
+Choose a place on the globe and connect to Nostr relays to see public issues. Compare proposals, volunteer for a task and report the outcome. For proof of work, add Beacon and Cairn. Wave is an early preview. Public posts carry your key, and each key can cast a vote.
 
-[Local discussion](bitsperity-wave/gallery/2.png) · [Agreed proposal](bitsperity-wave/gallery/3.png)
+[![Library readers and the city parks team discuss shade for two benches](bitsperity-wave/gallery/2.png)](bitsperity-wave/gallery/2.png)
+
+[Explore the globe](bitsperity-wave/gallery/1.png) · [The one-month trial and its outcome](bitsperity-wave/gallery/3.png)
 
 ## Private apps
 
