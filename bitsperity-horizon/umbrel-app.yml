@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-horizon
 category: finance
 name: Horizon
-version: "0.19.0"
+version: "0.20.0"
 tagline: Find jobs, fund ideas and reward work on Nostr
 description: >-
   Browse ideas and open jobs without signing in. Propose a change, negotiate
@@ -19,13 +19,14 @@ description: >-
   signed terms. Payments go directly to recipients even if a funding goal is
   missed.
 releaseNotes: >-
-  Horizon 0.19.0 lets you reply from the feed, find jobs that need funding and
-  check each recipient’s share before paying. Wallet shows unresolved
-  payments.
+  Horizon 0.20.0 can offer a like or a named list and the signed idea you are
+  looking at to a local Beacon. Choose what to keep in Beacon → Saving. Normal
+  publishing works even if the saving service is unavailable.
 
-
-  Community members can vote in polls. Jobs support private handoffs and
-  public submissions. You can review GitHub changes before sending them.
+  In Messages, use Load saved messages from Beacon to retrieve encrypted copies
+  for your account. Your signer approves access. This update also keeps
+  community filters across refreshes and improves checks on replies and their
+  authors.
 developer: Bitsperity
 website: https://github.com/Bitsperitybtc/umbrel-community-app-store#horizon
 dependencies:
