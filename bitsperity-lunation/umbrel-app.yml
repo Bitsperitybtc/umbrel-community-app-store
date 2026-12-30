@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-lunation
 category: developer
 name: Lunation
-version: "2.69.0"
+version: "2.69.1"
 tagline: The plan as a document you and your agents share
 description: >-
   Lunation is where you and your agents plan, and where you decide. The start
@@ -57,7 +57,8 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Lunation 2.69.0. A new look, midnight blue like Lunation's mark, by day and by night. The Inbox is a list with one place open beside it: many places of one kind (changed since you approved, nobody could reproduce, questions with the same answers) are one line you settle together, with Undo. What waits for a check stands in the Inbox under Check, and the agents stand in Settings. Flow is a row of moons that fill as Work is proven, with one list below and every Area beside it. Threads shows who said what, by day, with search, and what agents settle among themselves stands apart; the filter Mine is gone. Sky stands before a far, still night sky, with one row of tools. Old addresses lead to the new places. Your plan data stays.
+  Lunation 2.69.1. Finished Work stays finished: Work you agreed to no longer comes back to what waits for you when only something above it changed. It comes back when its own title, text or paths are edited, or when it is opened again. Your plan data stays.
+  Earlier, in 2.69.0: A new look, midnight blue like Lunation's mark, by day and by night. The Inbox is a list with one place open beside it: many places of one kind (changed since you approved, nobody could reproduce, questions with the same answers) are one line you settle together, with Undo. What waits for a check stands in the Inbox under Check, and the agents stand in Settings. Flow is a row of moons that fill as Work is proven, with one list below and every Area beside it. Threads shows who said what, by day, with search, and what agents settle among themselves stands apart; the filter Mine is gone. Sky stands before a far, still night sky, with one row of tools. Old addresses lead to the new places. Your plan data stays.
   Earlier, in 2.68.1: In the Inbox, "sending…" stays one word on one line beside a long answer. A long address or a line of code stays inside every Inbox card and tab. Your plan data stays.
   Earlier, in 2.68.0: Owners can close Work with a reason when it no longer needs to ship. It leaves the proof queue and the progress totals. The reason and earlier checks stay in the plan. Owners can reverse the decision. Older versions ignore these decisions, so rolling back can bring back the previous proof requests.
   Earlier, in 2.67.0: On Sky every depth of the tree (Requirement, Design, Work) now shades a box around each card of a view in that view's colour, and each view's name stands once at the top of its Area's frame. No card moves when you choose a view or zoom. Your plan data stays.
