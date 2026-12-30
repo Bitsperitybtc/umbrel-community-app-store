@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-moonstone
 category: social
 name: Moonstone
-version: "0.10.0"
+version: "0.11.0"
 tagline: Manage Nostr identities, sign requests and send messages
 description: >-
   Create or import a Nostr identity on your Umbrel. Pair an app by QR code,
@@ -19,13 +19,13 @@ description: >-
   advertised relay addresses are public. Protect your keys with a passphrase
   or let the node unlock them after a restart.
 releaseNotes: >-
-  Moonstone 0.10.0 brings profiles, contacts, private messages and relays into
-  the keyring. Pair apps by QR code and share an identity’s public key.
-  Existing keys and approvals carry over.
+  Moonstone 0.11.0 offers published relay lists and inbox relay lists to the
+  Beacon on your node. Choose whether to follow changes in Beacon → Saving. Your
+  node’s address stays out of these public lists.
 
-
-  The signing relay is now part of Moonstone. Set up an inbox under Relays to
-  start messaging.
+  Check the destination before approving a relay sign-in or HTTP request. Signed
+  events in Activity open in Beacon’s Explore view. Your existing keys and
+  permissions stay in place.
 developer: Bitsperity
 website: https://github.com/bitsperity-oss/moonstone
 dependencies: []

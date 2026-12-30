@@ -20,7 +20,7 @@ services:
   # 0600 files in /data. The signer runs as uid 1000 (USER node), so the data must be
   # its own. A no-op once it is. Uses the signer image, so nothing extra is pulled.
   data_owner:
-    image: ghcr.io/bitsperitybtc/moonstone:0.10.0@sha256:2a9d7b7faef20074f8dd84d87ef6f488acc0aa3ebf4d8ae620733048f4ab8ab0
+    image: ghcr.io/bitsperitybtc/moonstone:0.11.0@sha256:de3f9af0d7a1d80b3084cc9b7edc86d5136268a8c275fefdcec380cae1c123e2
     user: "0:0"
     restart: "no"
     volumes:
@@ -28,7 +28,7 @@ services:
     entrypoint: ["chown", "-R", "1000:1000", "/data"]
 
   signer:
-    image: ghcr.io/bitsperitybtc/moonstone:0.10.0@sha256:2a9d7b7faef20074f8dd84d87ef6f488acc0aa3ebf4d8ae620733048f4ab8ab0
+    image: ghcr.io/bitsperitybtc/moonstone:0.11.0@sha256:de3f9af0d7a1d80b3084cc9b7edc86d5136268a8c275fefdcec380cae1c123e2
     restart: on-failure
     stop_grace_period: 1m
     volumes:
@@ -64,7 +64,7 @@ services:
 
   # The same image runs a separate, ephemeral strfry process without signer data.
   relay:
-    image: ghcr.io/bitsperitybtc/moonstone:0.10.0@sha256:2a9d7b7faef20074f8dd84d87ef6f488acc0aa3ebf4d8ae620733048f4ab8ab0
+    image: ghcr.io/bitsperitybtc/moonstone:0.11.0@sha256:de3f9af0d7a1d80b3084cc9b7edc86d5136268a8c275fefdcec380cae1c123e2
     restart: on-failure
     init: true
     stop_grace_period: 1m
