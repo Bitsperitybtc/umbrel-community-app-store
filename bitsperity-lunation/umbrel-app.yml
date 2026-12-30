@@ -2,9 +2,11 @@ manifestVersion: 1
 id: bitsperity-lunation
 category: developer
 name: Lunation
-version: "2.73.1"
+version: "2.73.1+registry.1"
 tagline: The plan as a document you and your agents share
 description: >-
+  Private app. Installation and updates require access to the private Bitsperity registry.
+
   Lunation is where you and your agents plan, and where you decide. The start
   page, Sky, is the plan as a map; "Read the branch" in its side sheet reads any
   branch as a document, in reading order, with its state in the margin. Inbox, Flow
@@ -57,6 +59,10 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
+  Lunation now downloads from the private Bitsperity registry. An authorized Umbrel can use Update to keep the current database, settings and backups. The app image is unchanged.
+
+  Earlier release notes
+
   Lunation 2.73.1. Work you closed without proof is done for you: "Hide done" on Sky now hides it, and it comes back when you reverse the closure. It is called "closed without proof" in the side sheet, in the list on Sky, in Read the branch and in the list of observations. Before you sign, the form says what the closing means for what stands above the Work. Your plan data stays.
   Earlier, in 2.73.0: An agent that opens a Work with the tool object sees which reported bugs it fixes, each with its steps as reported, so it knows what must work afterwards. Before, only the check of a closed Work showed them. Nothing changes in the browser. Your plan data stays.
   Earlier, in 2.72.3: The history of a Work you closed without proof now calls it what the button does: "closed without proof by the owner", and "closure reversed by the owner" after you reverse it, each with your reason. Past closings read the same. Your plan data stays.

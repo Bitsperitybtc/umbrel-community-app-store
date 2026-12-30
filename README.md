@@ -6,7 +6,7 @@ Apps in this store use the `bitsperity-` ID prefix. That prefix is required by u
 
 ## Apps
 
-**Private listings.** Forester, Notus and Spero require an authorized Umbrel and access to the private registry. On an authorized device, choose **Update** to keep existing settings and data. A version ending in `+registry.1` changes the download location and keeps the existing image. Weaver also requires private registry access.
+**Private listings.** Forester, Lunation, Notus and Spero require an authorized Umbrel and access to the private registry. On an authorized device, choose **Update** to keep existing settings and data. A version ending in `+registry.1` changes the download location and keeps the existing image. Weaver also requires private registry access.
 
 | App | Community app ID | Host port | Source | Depends on |
 |---|---|---|---|---|
@@ -32,7 +32,7 @@ Architectures of the pinned images. Notus was read on 3 Nov 2026. Horizon `0.15.
 |---|---|---|---|
 | Beacon | `ghcr.io/bitsperitybtc/beacon:0.5.1` | yes | yes |
 | Horizon | `ghcr.io/bitsperitybtc/horizon:0.19.0` | yes | yes |
-| Lunation | `ghcr.io/bitsperitybtc/lunation:2.73.1` | yes | yes |
+| Lunation | `192.168.178.67:5443/bitsperitybtc/lunation:2.73.1` | yes | yes |
 | Forester | `192.168.178.67:5443/bitsperitybtc/forester:4.0.0` | yes | yes |
 | Moonstone | `ghcr.io/bitsperitybtc/moonstone:0.10.0` | yes | yes |
 | Notus | `192.168.178.67:5443/bitsperitybtc/notus:4.0.0` | yes | **no** (single-arch manifest; the listing says "Runs on amd64 only") |
@@ -58,7 +58,7 @@ grep -rn -w -E '3847|8740|8741|8748|8749|8750|8796' --include='*.yml' --include=
 
 bitsperity Horizon is a Nostr client. The `web` container serves the production SPA and its `/relay`, which by default forwards to the Beacon app. Sign-in is NIP-46. Lightning is NWC in Settings. The `mcp` container, from the same image, serves the Horizon MCP at `/mcp` on the app port; it needs a bearer token. `PROXY_AUTH_WHITELIST` is `*` and only `/mcp-token` is blocked, so `/mcp-token` is the one path behind the Umbrel login and everything else is open.
 
-The container image is `ghcr.io/bitsperitybtc/horizon`. The images of all apps in this store that are built from the bitsperity repos (`beacon`, `horizon`, `lunation`, `moonstone`) pull anonymously: on 2 Nov 2026 each index digest pinned here was read from GHCR without a login and listed `linux/amd64` and `linux/arm64`. The community app id and display name do not alias the previous listing.
+The container image is `ghcr.io/bitsperitybtc/horizon`. The public Beacon, Horizon and Moonstone images were checked on 2 Nov 2026 without a login and listed `linux/amd64` and `linux/arm64`. The community app id and display name do not alias the previous listing.
 
 #### Check an image digest
 
@@ -179,17 +179,11 @@ Lunation is the Bitsperity planning server. It keeps one SQLite database under `
 
 Sign in via `http://umbrel.local:8748` or `http://<device hostname>:8748` (Tailscale MagicDNS). A raw IP is not an allowed origin.
 
-The canonical copy is `umbrel/bitsperity-lunation/` in `Bitsperitybtc/lunation`. This folder has an identical copy, plus `icon.png` rendered from that repo's `icon.svg`.
+The source package lives in `apps/lunation/umbrel/bitsperity-lunation/` in `Bitsperitybtc/bitsperity`.
 
 ### Image pin
 
-Compose pins the multi-arch index digest (`linux/amd64` + `linux/arm64`) of the Lunation tag build:
-
-```text
-ghcr.io/bitsperitybtc/lunation:<version>@sha256:<index digest>
-```
-
-The package `ghcr.io/bitsperitybtc/lunation` must be public, or Umbrel cannot pull it. The current pin is in `bitsperity-lunation/docker-compose.yml`. To bump, follow the [release checklist](#release-checklist). Do not use `latest`. Do not use compose `build:`. `APP_PORT` stays `8080`.
+The private Lunation image is pinned by digest in `bitsperity-lunation/docker-compose.yml` for amd64 and arm64. Use **Update** on an authorized Umbrel.
 
 ## Forester
 
