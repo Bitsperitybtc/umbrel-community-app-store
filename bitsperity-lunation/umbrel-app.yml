@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-lunation
 category: developer
 name: Lunation
-version: "2.71.1"
+version: "2.71.2"
 tagline: The plan as a document you and your agents share
 description: >-
   Lunation is where you and your agents plan, and where you decide. The start
@@ -57,7 +57,9 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Lunation 2.71.1. Nothing changes in the app since 2.71.0. A new end-to-end test proves that on a tablet, with an object open beside Sky, the select shows the chosen depth in words, and that the buttons beside it are whole. Your plan data stays.
+  Lunation 2.71.2. On a phone, Back closes the place you opened in the Inbox and shows the list; Back from the list leaves the Inbox. A note you typed and did not send is still there when you open the place again. Your plan data stays.
+  Earlier, in 2.71.1: Nothing changes in the app since 2.71.0. A new end-to-end test proves that on a tablet, with an object open beside Sky, the select shows the chosen depth in words, and that the buttons beside it are whole. Your plan data stays.
+  Earlier, in 2.71.0: A problem, a requirement or a design an agent wrote now waits for you from the moment it is written, also when no Work is below it yet or something above it waits too. So an empty list means nothing new still needs your first look. After this update your list can grow once, by older ones you never agreed to; three or more are one line in the Inbox, where you agree to the ones you tick. What agents may start does not change. Your plan data stays.
   Earlier, in 2.70.2: On Sky, a long address in an answer you can choose, or in the note of your answer, wraps inside the question instead of running off the screen, on the phone and on the laptop. Your plan data stays.
   Earlier, in 2.70.1: A note you typed for the agent in the Inbox is still there when you look into another Area and come back, on a question and on an objection. It goes when you answer, cancel, reload or leave the Inbox. Your plan data stays.
   Earlier, in 2.70.0: When three or more things an agent wrote wait for your first Agree, the Inbox shows them as one line under "Settle together". Tick the ones you agree to and click Agree once; Undo takes it back for a few seconds. Each still opens on its own to read, and there you can also answer Unclear. Your plan data stays.
