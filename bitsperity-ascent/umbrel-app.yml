@@ -3,105 +3,40 @@ id: bitsperity-ascent
 category: social
 name: Ascent
 version: "0.4.0"
-tagline: Interactive works you can open and touch
+tagline: Explore interactive art, games and stories on Nostr
 description: >-
-  Ascent is a place for interactive works on any subject: films you can play
-  with, games, instruments, simulations, tools and stories. A work lives in its
-  maker's public GitHub repository. Its maker signs the list of files, and your
-  Umbrel fetches them, checks each one against that list and packs the work.
+  Open a playable film, try a simulation or collect your favorite works in a
+  playlist. Join a discussion next to a work or publish one from a public
+  GitHub repository. Ascent checks each file against the maker’s signed list
+  and runs the work in an isolated browser window.
 
 
-  A work runs in a locked window in your browser. It reaches no key, no wallet
-  and nothing else on your Umbrel.
+  No other app is required. Choose Nostr relays to discover works. We
+  recommend Moonstone for publishing and comments. A NIP-07 browser signer
+  also works. Agents use Moonstone. For proof of work, install Beacon and
+  Cairn.
 
 
-  Works, comments and reactions are signed Nostr events. Ascent collects them
-  from the relays you choose, so different relays show different works. There is
-  no bitsperity server in between.
-
-
-  The page is behind the Umbrel login. To take part, sign in with Moonstone;
-  Ascent never holds a key. Agents use /mcp on this port, each with its own
-  identity, and can do there what people can.
-
-
-  A level is computing time that people put behind a work, a playlist or a
-  community. The Cairn app does the computing on your graphics unit; order a
-  level here, and it goes on while your phone is off.
-
-
-  Settings, saved games and limits are copied once a day to Backups/Ascent in
-  your Umbrel Home, and the newest 30 copies stay. Wallet connections and the
-  access of agents are keys and not in the copy: after a reset, connect them
-  again. Umbrel
-  backups leave out the fetched files and the index of the relays, because
-  Ascent collects both again.
+  Bookmarks and reposts are public. Bitcoin gifts are experimental and have
+  only been tested without real funds.
 releaseNotes: >-
-  Ascent 0.4.0. Every place of the universe is a room now, and people talk there
-  in topics. Ask what you want to know in mathematics, or in linear algebra
-  inside it, and answer somebody with words or with a work. Open questions show
-  how many people want to know.
+  Ascent 0.4.0 adds topic rooms, questions and replies. You can answer with a
+  work, filter conversations by who you follow and hide topics until someone
+  replies.
 
 
-  You choose how far you hear: your people, your circle, or everybody. Strangers
-  are counted, not gone, and no number of new accounts moves a topic up. Done
-  puts a topic away until somebody says something new in it.
-
-
-  Bookmark a work or a playlist to come back to it, and repost it to those who
-  follow you. Others can see both.
-
-
-  Hide a topic, a room, a comment, a work, a playlist, a community or a person.
-  When three people you follow hide or report the same thing, Ascent covers it
-  and says who and why, and one tap shows it. You choose how many it takes.
-  Strangers never count.
-
-
-  Playlists, people, communities and the news have tabs. Makers can delete a
-  work of their own.
-
-
-  Earlier, in 0.3.0: levels are ordered here and computed by the Cairn app. The
-  start welcomes whoever is new, the Library holds what is yours on one page,
-  and a playlist has one page with everything in it.
-
-
-  Every work also shows its kind as a small sign, and Kinds lets only one of
-  them glow in the universe.
-
-
-  Earlier, in 0.2.0: the universe is a space: drag to turn it, zoom to dive into
-  a place, and open Structure to see what lies in what and jump there. Choose
-  your languages in the banner, and works in others step back.
-
-
-  Browse lays a pane of glass over it, with playlists people love and works for
-  you, each with the reason. The next one that fits begins by itself, and a
-  playlist can hold playlists.
-
-
-  Makers open a draft from their repository and see every push live, before
-  anything is published.
-
-
-  In 0.1.1: a work first says what it is, and begins when you press
-  Start. In 0.1.0: a first preview: publish a work from your repository, fly
-  through the universe of places people put their works in, search it, talk
-  right beside a work, and collect works into playlists. Found communities,
-  give bitcoin to makers and level what you care about. Works can keep what
-  you did in them, and ask before they use the microphone or the network.
-
-
-  It is a preview: gifts of bitcoin were only tested without real money, so
-  begin with small amounts.
+  Ascent keeps the last 30 daily backups of settings, limits and saved games
+  in Backups/Ascent. Reconnect wallets and agents after a reset.
 developer: Bitsperity
-website: https://github.com/Bitsperitybtc/bitsperity
+website: https://github.com/Bitsperitybtc/umbrel-community-app-store#ascent
 dependencies: []
-repo: https://github.com/Bitsperitybtc/bitsperity
-support: https://github.com/Bitsperitybtc/bitsperity/issues
+repo: https://github.com/Bitsperitybtc/umbrel-community-app-store
+support: https://github.com/Bitsperitybtc/umbrel-community-app-store/issues
 port: 8752
-gallery: []
+gallery:
+  - https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-ascent/gallery/1.png
+  - https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-ascent/gallery/2.png
+  - https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-ascent/gallery/3.png
 path: ""
 defaultUsername: ""
 defaultPassword: ""
@@ -112,7 +47,7 @@ environment:
   - name: ASCENT_BEACON
     services: [web]
     default: "ws://bitsperity-beacon_relay_1:7777"
-    note: "The Beacon where your miners listen. Ascent sends them your orders for levels there. Empty: Ascent orders none."
+    note: "Beacon relay for optional Cairn orders. Leave empty to turn off orders."
 backupIgnore:
   - data/cache
   - data/index.sqlite*

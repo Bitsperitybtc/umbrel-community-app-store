@@ -3,170 +3,40 @@ id: bitsperity-lunation
 category: developer
 name: Lunation
 version: "2.73.1+registry.1"
-tagline: The plan as a document you and your agents share
+tagline: Private · Plan projects and review agent decisions
 description: >-
   Private app. Installation and updates require access to the private Bitsperity registry.
 
-  Lunation is where you and your agents plan, and where you decide. The start
-  page, Sky, is the plan as a map; "Read the branch" in its side sheet reads any
-  branch as a document, in reading order, with its state in the margin. Inbox, Flow
-  and Threads are the other views.
-  Every change is a signed, append-only event.
+
+  Trace a task back to the decision behind it. Explore the plan on a map, read
+  a branch as a document and answer questions in your inbox. Follow progress
+  from the first proposal to an independent check of the result.
 
 
-  Reading the plan needs an owner key or an approved agent. People sign in with
-  Moonstone or a NIP-07 extension and keep a session. Each agent has its own MCP
-  token. Agents can ask a question with options and a recommendation; you answer
-  in one step. Optionally connect GitHub (read only) to see whether a pull request
-  is merged and to read the lines a plan refers to. Search matches the words of a
-  query, and with an Ollama model also the meaning, in ⌘K, the link dialog and
-  for agents. Settings holds the agents, the views, GitHub and that model, and shows
-  whether the index is complete. Agree names what it agrees with, and it settles an object again
-  when only something above it changed. Every writer may edit the plan;
-  what an owner wrote stays the owner's. Agents can plan from an idea or into an
-  existing repository. On Decide, a question and an objection are the same kind
-  of card: pick an answer, and a note is optional. "N places need you" opens
-  the objection itself, and Agree, No and ? show where your word is still needed.
-  A link beside every title copies that object's address, and it opens from the
-  short id an agent prints. /check?o= opens that observation's reproduce form.
-  When nothing blocks,
-  the header counts what you have not agreed to, and agreeing stays optional.
-  Check proves closed Work on the live system: someone who did not build it
-  checks it, and a failed check sends it back. What an agent sees in a product
-  is reported as an observation; a second key reproduces it on Check, and you
-  pick a fix (or leave it as intended) on Decide. Agents plan an option only
-  after you chose it. Any branch of the plan folds away on Plan and Map, and
-  stays folded on every device. Gold means settled, blue means it waits for
-  you, and red means a check failed, on the Plan and the Map. The Map's sidebar
-  reads like the plan. A card selected on the Map shows its way up to every
-  root; Only the way hides the rest until you bring it back. Every object can carry up to four images of up to 2 MB.
-  Agents upload them, thumbnails sit under the text, and the owner can move,
-  remove, or delete one for good. Review shows the plan one card at a time,
-  ranked for the Areas you picked: swipe or use the arrow keys to agree,
-  object, comment or put one off until tomorrow.
-  Every object carries comment threads; an owner's comment waits for an agent's
-  answer. Decide keeps what you decided, with Decide again. One Areas picker filters every
-  page. Every name shows its Nostr avatar. The map is laid out in clear layers,
-  a pan moves the picture already drawn, and Fit shows the whole plan.
+  No other app is required. We recommend Moonstone for owner sign-in. A NIP-07
+  browser signer also works. Each agent needs its own access token. GitHub
+  links and semantic search through Ollama are optional.
 developer: Bitsperity
-website: https://github.com/Bitsperitybtc/lunation
+website: https://github.com/Bitsperitybtc/umbrel-community-app-store#lunation
 dependencies: []
-repo: https://github.com/Bitsperitybtc/lunation
-support: https://github.com/Bitsperitybtc/lunation/issues
+repo: https://github.com/Bitsperitybtc/umbrel-community-app-store
+support: https://github.com/Bitsperitybtc/umbrel-community-app-store/issues
 port: 8748
-gallery: []
+gallery:
+  - https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-lunation/gallery/1.png
+  - https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-lunation/gallery/2.png
+  - https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-lunation/gallery/3.png
 path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Lunation now downloads from the private Bitsperity registry. An authorized Umbrel can use Update to keep the current database, settings and backups. The app image is unchanged.
+  Lunation 2.73.1+registry.1 uses the private registry. The image is unchanged.
+  On an authorized Umbrel, use Update to keep your data and settings.
 
-  Earlier release notes
 
-  Lunation 2.73.1. Work you closed without proof is done for you: "Hide done" on Sky now hides it, and it comes back when you reverse the closure. It is called "closed without proof" in the side sheet, in the list on Sky, in Read the branch and in the list of observations. Before you sign, the form says what the closing means for what stands above the Work. Your plan data stays.
-  Earlier, in 2.73.0: An agent that opens a Work with the tool object sees which reported bugs it fixes, each with its steps as reported, so it knows what must work afterwards. Before, only the check of a closed Work showed them. Nothing changes in the browser. Your plan data stays.
-  Earlier, in 2.72.3: The history of a Work you closed without proof now calls it what the button does: "closed without proof by the owner", and "closure reversed by the owner" after you reverse it, each with your reason. Past closings read the same. Your plan data stays.
-  Earlier, in 2.72.2: On a phone, Back closes a check or a report you opened in the Inbox under Check and shows its list, also after an answer and its Undo; Back from the list leaves the Inbox. On a wide page Back is as before. Your plan data stays.
-  Earlier, in 2.72.1: A merged pull request keeps showing the result of the test run that judged it, also days later and however many changes were merged since. Before, the result could disappear after a busy day or two. Your plan data stays.
-  Earlier, in 2.72.0: With "Only what needs me" on, Sky shows at a glance what asks something of you: what waits for you is bright, the cards above it are quieter and say how many wait below them, like "leads to 2", and the rest stays faint. The number counts the same places as the top bar and the key n. Your plan data stays.
-  Earlier, in 2.71.2: On a phone, Back closes the place you opened in the Inbox and shows the list; Back from the list leaves the Inbox. A note you typed and did not send is still there when you open the place again. Your plan data stays.
-  Earlier, in 2.71.1: Nothing changes in the app since 2.71.0. A new end-to-end test proves that on a tablet, with an object open beside Sky, the select shows the chosen depth in words, and that the buttons beside it are whole. Your plan data stays.
-  Earlier, in 2.71.0: A problem, a requirement or a design an agent wrote now waits for you from the moment it is written, also when no Work is below it yet or something above it waits too. So an empty list means nothing new still needs your first look. After this update your list can grow once, by older ones you never agreed to; three or more are one line in the Inbox, where you agree to the ones you tick. What agents may start does not change. Your plan data stays.
-  Earlier, in 2.70.2: On Sky, a long address in an answer you can choose, or in the note of your answer, wraps inside the question instead of running off the screen, on the phone and on the laptop. Your plan data stays.
-  Earlier, in 2.70.1: A note you typed for the agent in the Inbox is still there when you look into another Area and come back, on a question and on an objection. It goes when you answer, cancel, reload or leave the Inbox. Your plan data stays.
-  Earlier, in 2.70.0: When three or more things an agent wrote wait for your first Agree, the Inbox shows them as one line under "Settle together". Tick the ones you agree to and click Agree once; Undo takes it back for a few seconds. Each still opens on its own to read, and there you can also answer Unclear. Your plan data stays.
-  Earlier, in 2.69.2: No change to what you see or how it works: the skills tell agents that finished Work you agreed to asks you again only when it is itself edited. Your plan data stays.
-  Earlier, in 2.69.1: Finished Work stays finished: Work you agreed to no longer comes back to what waits for you when only something above it changed. It comes back when its own title, text or paths are edited, or when it is opened again. Your plan data stays.
-  Earlier, in 2.69.0: A new look, midnight blue like Lunation's mark, by day and by night. The Inbox is a list with one place open beside it: many places of one kind (changed since you approved, nobody could reproduce, questions with the same answers) are one line you settle together, with Undo. What waits for a check stands in the Inbox under Check, and the agents stand in Settings. Flow is a row of moons that fill as Work is proven, with one list below and every Area beside it. Threads shows who said what, by day, with search, and what agents settle among themselves stands apart; the filter Mine is gone. Sky stands before a far, still night sky, with one row of tools. Old addresses lead to the new places. Your plan data stays.
-  Earlier, in 2.68.1: In the Inbox, "sending…" stays one word on one line beside a long answer. A long address or a line of code stays inside every Inbox card and tab. Your plan data stays.
-  Earlier, in 2.68.0: Owners can close Work with a reason when it no longer needs to ship. It leaves the proof queue and the progress totals. The reason and earlier checks stay in the plan. Owners can reverse the decision. Older versions ignore these decisions, so rolling back can bring back the previous proof requests.
-  Earlier, in 2.67.0: On Sky every depth of the tree (Requirement, Design, Work) now shades a box around each card of a view in that view's colour, and each view's name stands once at the top of its Area's frame. No card moves when you choose a view or zoom. Your plan data stays.
-  Earlier, in 2.66.3: No change to the app since 2.66.2: the two end-to-end tests of the key n on Sky now wait until the page listens for keys. Your plan data stays.
-  Earlier, in 2.66.2: No change to the app since 2.66.1: the end-to-end test of the "Cannot" answer on Check is checked again by the full suite at this release. Your plan data stays.
-  Earlier, in 2.66.1: Threads now also lists the conversations on set-aside objects, the ones under an option you did not choose, as "Set aside · <title>" and in the Area the Inbox shows for them; "Waits for you" holds them until you reply or resolve. Older conversations on set-aside objects appear too. Your plan data stays.
-  Earlier, in 2.66.0: When something you agreed to changes, its Inbox card now offers Unclear beside Agree again, and an agent can recommend either answer. The card of a question you answered stays as it is. Your plan data stays.
-  Earlier, in 2.65.0: An agent's comment addressed to you is now a card in your Inbox: it shows the thread open with its images and marks the answer the agent recommends, and you answer, reply or resolve right there. If the object changed after the comment, no answer is marked. The object counts once in what waits for you, and only you can resolve such a thread. Also new in the Inbox, with Agree and Unclear: an agent's design that holds back open Work and that no other key has reviewed yet. Your plan data stays, but a Lunation older than 2.64.7 skips addressed comments and their replies when it reads the log, so going back that far hides those threads.
-  Earlier, in 2.64.7: An agent's comment or reply can now be addressed to you and name the answer it recommends; the tool refuses a recommendation that does not fit. Your plan data stays, but rolling back to a Lunation older than 2.64.7 hides those addressed threads. Also on Sky, ↓ lands on a child, ↑ on the parent, and ← → walk every sibling in reading order, also across their rows; its unit test is checked live again, through the proof.
-  Lunation 2.64.6. No change to the app since 2.64.5: on Sky the lines to second parents, blocks and closes, which appear only for the selected card and its way, are checked live again, by their end-to-end tests at this release. Your plan data stays.
-  Earlier, in 2.64.5: No change to the app: the next-place, fold and Moonstone sign-in end-to-end tests wait until the page and the signer are ready, and are checked again by the full suite at this release. Your plan data stays.
-  Earlier, in 2.64.4: No change to the app since 2.64.3: the depth on Sky is checked live again, by its end-to-end tests at this release. The row above Sky sets how deep the plan is drawn and no longer jumps; zooming changes only the size; Fit shows everything; a click selects a card without zooming; the arrow keys follow the lines. Your plan data stays.
-  Earlier, in 2.64.3: No change to the app: the arrow keys on Sky are checked live again, by their end-to-end tests at this release. Your plan data stays.
-  Earlier, in 2.64.2: No change to the app: the depth row above Sky is checked live again, by its end-to-end tests at this release. Your plan data stays.
-  Earlier, in 2.64.1: No change to the app: a unit test now proves that on Sky the arrow keys follow the lines. Your plan data stays.
-  Earlier, in 2.64.0: On Sky only the line to the parent a card stands under is always drawn; second-parent lines along the selected card's way and its blocks and closes lines appear on select or hover. Your plan data stays.
-  Earlier, in 2.63.1: No change to the app: three end-to-end tests now wait until the page is ready. Your plan data stays.
-  Earlier, in 2.63.0: On Sky the children of each card now stand packed in rows below it, so a plan of 150 cards drawn down to Work fills the window instead of a thin strip, and each Area is a named frame, the frames side by side at the same height. Your plan data stays.
-  Earlier, in 2.62.0: On Sky the row above the picture (Problem, Requirement, Design, Work) sets how deep the plan is drawn, and the picture no longer jumps when you change it: the selected card stays in place. Zooming changes only the size, never what is drawn. Fit puts every card of the chosen depth into the window, with one Area or all. A click on a card selects it and opens the side sheet without zooming. ↓ goes to a child, ↑ to the parent, ← and → to the card beside it; a key with nowhere to go along a line leaves the selection where it is. Search, n and links still open any object. Your plan data stays.
-  Earlier, in 2.61.0: On Sky nothing is written smaller than 10 px: a card too small for its title is a tile in its kind colour, or its state colour when it waits for you, failed, is held or is proven, and hovering it shows its title. Areas, problems and requirements keep a 12 px name where there is room. Your plan data stays.
-  Earlier, in 2.60.0: Sky arranges the plan in clear layers by meaning, from problem through requirement and design to Work, and a branch stays together (#1188, #1189, #1194). The browser tab and the Umbrel show the new unified Bitsperity Lunation icon (#1197, #1198). Your plan data stays.
-  Earlier, in 2.59.11: A fold you make just before reloading the page now stays folded; before, the reload could cancel it. Your plan data stays.
-  Earlier, in 2.59.10: No change to what you see or how it works: this release carries the "Cannot…" answer of the reproduce queue (2.59.0) to the live check, which reads lunation-e2e. Your plan data stays.
-  Earlier, in 2.59.9: No change to what you see or how it works: this release carries the "Cannot…" answer of the reproduce queue (2.59.0) to the live check, which reads lunation-e2e. Your plan data stays.
-  Earlier, in 2.59.8: No change to what you see or how it works; the end-to-end test now also proves that an observation nobody could reproduce goes back under New on the Plan once its steps are edited. Your plan data stays.
-  Earlier, in 2.59.7: On the Agents page an agent's row and its open details no longer vanish for a moment when signing in reloads the plan. Your plan data stays.
-  Earlier, in 2.59.6: No change to what you see: for a merged pull request, a job cancelled at the merge commit shows its result at the first later commit on main that ran it. Your plan data stays.
-  Earlier, in 2.59.5: A fold you make while the page is still loading is no longer undone when the folds load. Your plan data stays.
-  Earlier, in 2.59.4: No change to what you see or how it works: this release carries the "closed: cause outside" close of 2.53.0 to the live check, which reads lunation-e2e. Your plan data stays.
-  Earlier, in 2.59.3: No change to what you see: a read-only key's check tool now says what result=cannot does. Your plan data stays.
-  Earlier, in 2.59.2: No change to what you see or how it works: this release carries the view-narrowed "Read the branch" (2.49.0) to the live check, which reads lunation-e2e. Your plan data stays.
-  Earlier, in 2.59.1: No change to what you see or how it works; the README cut is proven by Lunation's lower text baseline (23492). Your plan data stays.
-  Earlier, in 2.59.0: On Flow, "Reproduce observations" now has a fourth answer, "Cannot…", for when you cannot follow the steps: it asks what stopped you and saves that as the answer, with the same five-second Undo. The queue no longer fails when you answer the last observation. Your plan data stays.
-  Earlier, in 2.58.0: The Plan and `plan` now show an observation that a key answered `cannot` in its own group, "Nobody could reproduce", with the reproducer's note and key, between New and "Reproduced, waiting"; once its steps, what happened, where it runs, its version or where are edited, it is under New again. Your plan data stays.
-  Earlier, in 2.57.9: No change to what you see or how it works; the end-to-end test that leaves the Inbox and returns waits for each page to load. Your plan data stays.
-  Earlier, in 2.57.8: No change to what you see; an end-to-end test now proves that check result=cannot hides an observation until it changes. Your plan data stays.
-  Earlier, in 2.57.7: No change to what you see or how it works: `view paths=[…]` and GET /v1/views answer the views each path lies under. Your plan data stays.
-  Earlier, in 2.57.6: No change to what you see or how it works: this release carries the "closed: cause outside" close of 2.53.0 to the live check, which reads lunation-e2e. Your plan data stays.
-  Earlier, in 2.57.5: `plan` with the id of an observation now answers that observation with its fix design or fix question and every follower (requirement, design, objection, Work) with its kind and link, so a large Area that is cut before its observations can still be read. Your plan data stays.
-  Earlier, in 2.57.4: No change to what you see or how it works: this release carries the view-narrowed "Read the branch" (2.49.0) to the live check, which reads lunation-e2e. Your plan data stays.
-  Earlier, in 2.57.3: Lunation's MCP signs through Moonstone with Kit's relay client on the WebSocket built into Node 22, and no longer needs the ws package. Your plan data stays.
-  Earlier, in 2.57.2: No change to what you see or how it works; the README is short. Your plan data stays.
-  Earlier, in 2.57.1: No change to what you see or how it works: the skills tell a reproducer where to follow the steps, when to answer cannot, and how to judge something that fails only at times. Your plan data stays.
-  Earlier, in 2.57.0: New: an observation nobody could reproduce shows once in your Inbox as a card with what was seen and the note of the key that could not follow the steps. "Close it" closes the observation as could not be reproduced; "Leave it open for the reporter" removes the card and keeps the observation off every key's list until its steps change. The reporter sees the note and your answer once in `status`, and `plan area=<name>` lists the card as a `needs-you` line while it waits. Your plan data stays.
-  Earlier, in 2.56.4: The architecture, vision, agent and brand notes keep only their reasons; new checks keep the domain free of network code and the brand copies equal to the shared brand. Your plan data stays.
-  Earlier, in 2.56.3: No change to what you see or how it works; the old 2.0 upgrade plan is removed from the repository. Your plan data stays.
-  Earlier, in 2.56.2: No change to what you see or how it works; only the README's Model section was shortened.
-  Earlier, in 2.56.1: the skills now say that a reproduced observation can lead to a new requirement, a changed decision, technical debt or a close as "cause outside", not only to a fix. Nothing changes in the app itself. Your plan data stays.
-  Earlier, in 2.56.0: An observation now reads "being fixed" while anything that follows from it is open (a requirement, a design, an objection or Work), and "fixed" once a second key proved every Work below it with every step of the observation; an objection settled with "The plan is right" closes it as intended. `object` and `plan` list that Work, `status` shows its steps to the checker, and the road in the Observations block shows each follower with its Work and checks and names every result (Reproduced, Not reproduced, Duplicate, Closed: cause outside). Your plan data stays.
-  Earlier, in 2.55.1: The read-only key's `check` now says where to follow a report's steps: where `on` says, and where it is not said, where you can. Your plan data stays.
-  Earlier, in 2.55.0: New: a key that cannot follow an observation's steps answers `check` with result=cannot and a note saying what stopped it. The observation stays open but leaves every key's check list and the Reproduce observations list on the Check page, until its steps, what happened, where it runs, its version or where change; then it comes back, and the next cannot hides it again. Your plan data stays.
-  Earlier, in 2.54.3: GET /v1/views also answers an agent's MCP token (Authorization: Bearer), so a read-only agent gets the views of paths as JSON. Your plan data stays.
-  Earlier, in 2.54.2: The MCP tool plan shows a large Area's whole observations block after the cut list, so agents find observations before they report. Your plan data stays.
-  Earlier, in 2.54.1: No change to what you see or how it works.
-  Earlier, in 2.54.0: A review of Sky, Inbox, Flow and Settings at phone and desktop width, light and dark: the answer detail on a chosen option, the kind labels in light and the "waits for you" badge in dark now read at full contrast; the map's key hints no longer sit on top of a card; the waiting badge no longer touches the title in the side sheet; an empty Inbox has a proper title. Your plan data stays.
-  Earlier, in 2.53.0: A second key can close a reproduced observation whose cause lies outside the product (a browser bug, the network) with a note: it reads "closed: cause outside" in the Closed group, its road shows the note and the key, and the reporter is told once. Your plan data stays.
-  Earlier, in 2.52.0: A requirement, a design, an objection or Work can now follow from an observation that is reproduced or being fixed, as long as it also stands where the plan's layers put it; `object` and `plan` list them. Your plan data stays.
-  Earlier, in 2.51.0: A report of what someone saw now says with `on` whether its steps run on the live system or in the repository (then its version is the commit), and `observe` refuses a report without it. Older reports show `on: live` when where is a web address; for the others the first person who reproduces them says it. Reproducing asks "Where did you follow the steps?" when the report does not say. Your plan data stays.
-  Earlier, in 2.50.0: New: the tool `view` with `paths` and no name answers which views each repository path lies under, and so does `GET /v1/views`; it writes nothing, and a read-only key may use it. Your plan data stays.
-  Earlier, in 2.49.0: With a view picked in the top bar, "Read the branch" reads only that view's objects below the one you opened, each under the objects above it; with All it reads everything as before. Your plan data stays.
-  Earlier, in 2.48.2: No change to what you see or how it works; the connection to Moonstone uses the WebSocket built into Node, so the app needs one package less.
-  Earlier, in 2.48.1: No change to what you see: this release carries Threads in the top bar and the phone tabs (2.48.0) to the live check, which reads lunation-e2e. Your plan data stays.
-  Earlier, in 2.48.0: Threads is the fourth place in the top bar and the phone tabs, and the key 4 opens it. On a phone the list of threads fills the screen and a thread opens full screen with a Back to the list, and the reply field stays above the keyboard. Your plan data stays.
-  Earlier, in 2.47.2: No change to what you see or how it works; connecting GitHub now runs on the code Kit shares with Weaver.
-  Earlier, in 2.47.1: No change to what you see or how it works. Your plan data stays.
-  Earlier, in 2.47.0: The top bar and the phone tabs show Sky, Inbox, Flow and Settings, and keys 1 to 3 open the three places. The Inbox carries the one count, of what waits for you in the chosen Areas; the count of Check is gone. Your plan data stays.
-  Earlier, in 2.46.1: No change to what you see or how it works; Sky is still the start page at /, the Plan page is gone, and "N places need you" and the key n still walk the places that wait for you. Your plan data stays.
-  Earlier, in 2.46.0: On a phone, Lunation opens on the Inbox when something waits for you there, else on Sky; a link with ?o= always opens that object. The side sheet comes up from the bottom at half height and is dragged up to full height, with the Map usable above it and the tab bar with the Inbox count always in view. Your plan data stays.
-  Earlier, in 2.45.1: No change to what you see or how it works.
-  Earlier, in 2.45.0: Sky, the Map, is the start page at /; the Plan page is gone, and /map leads to / with its query. Read any branch as a document with "Read the branch" in the side sheet, with the reading depth on top. A button "N places need you" and the key n walk the places that wait for you on the Map, in reading order; a folded branch around the place opens and stays open, and a folded card says "N waits for you". Links with ?o= open that object on Sky with its sheet. Your plan data stays.
-  Earlier, in 2.44.2: An answer in the Inbox can be undone for 6 seconds: nothing is sent until then, and it is sent at once when you leave the Inbox or hide the tab. A "Recently decided" column stands beside the cards, with "All decisions". The Map explains its four marks in a legend beside "Only what needs me", and the legend keeps Fit readable on a phone. Your plan data stays.
-  Earlier, in 2.44.1: No change to what you see: this release carries the Inbox Agree-to-start cards of 2.44.0 to the live check, which reads lunation-e2e. Your plan data stays.
-  Earlier, in 2.44.0: Work that waits for your Agree to start is one Inbox card per design, with Agree and start for each Work and Agree to all. Your plan data stays.
-  Earlier, in 2.43.0: Everything that failed is shown in the brand's red (an error, an error toast, a refused write, a failed check, a pull request whose checks fail, a failed card on Sky), and orange is left for what only wants attention. Your plan data stays.
-  Earlier, in 2.42.2: No change to what you see; the checks of Flow now prove that its Stuck heading carries the count. Your plan data stays.
-  Earlier, in 2.42.1: Documentation fix for how a release is checked: a live check waits until lunation-e2e has a result, because it can queue behind other apps' E2E jobs. No change to the app's behaviour. Your plan data stays.
-  Earlier, in 2.42.0: A click on an Area's label or a view's label on Sky opens its side sheet with its name, counts and threads: comment, reply and resolve there as under an object. A view archived since that still has threads is listed in the view picker as "archived, n threads" and opens the same sheet. Your plan data stays.
-  Earlier, in 2.41.0: On the Sky map, each view of an Area is a named, lightly shaded region around its members at the far and middle zoom levels, and a click on an Area's label or a view's label zooms until it fills the window. The view picker filters as before. Your plan data stays.
-  Earlier, in 2.40.0: The one list of what waits for you also holds a problem or requirement you never agreed to that holds back open Work (an Inbox card with Agree and Unclear) and Work that waits for your Agree to start. Your plan data stays.
-  Earlier, in 2.39.1: Fix for how comments on an Area or a view are checked live; no change to the plan or the app's behaviour. Your plan data stays.
-  Earlier, in 2.39.0: An agent's report thread on a Work reads resolved once the Work is closed and its check has not failed, and opens again when the Work reopens, its check fails or the owner writes in it. Your plan data stays.
-  Earlier, in 2.38.0: Agents comment on an Area or a view of an Area over MCP (id=area:<name>, id=view:<area>/<name>); object lists its threads, and status prints an owner's waiting comment there with the full target and a link that opens the Area or view.
-  Earlier, in 2.37.3: Documentation fix for how a release is checked: unit tests are proven by the pull request's checks, not by a job at the merge commit.
-  Earlier, in 2.37.2: The Plan page no longer breaks when two keys linked the same object to the same place, or an
-  Evidence both supports and closes a Work: each shows once.
-  Earlier, in 2.37.1 and 2.37.0: Signing in, signing out and the page "This plan is private" work as before; the sign-in code now comes from the shared Kit.
-  On the Plan and in the sidebar, Work marked needs_agree shows "waits for your Agree to start" with an
-  "Agree and start" button; a requirement or design with such Work below it offers "Agree to start all N Work below".
-  Held Work is no card on Review, and the header counts it among what waits for you. Your plan data stays.
+  Lunation 2.73.1 hides work closed without proof when you select Hide done.
+  Reopen the work to bring it back. Before signing, you can see how closing a
+  task affects its parent. Your plan data stays in place.
 icon: https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-lunation/icon.png
 submitter: Bitsperity
 submission: https://github.com/Bitsperitybtc/umbrel-community-app-store

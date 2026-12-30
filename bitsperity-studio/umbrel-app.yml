@@ -3,28 +3,24 @@ id: bitsperity-studio
 category: developer
 name: Forester
 version: "4.0.0+registry.1"
-tagline: See what your AI agents do, and why
+tagline: Private · Monitor AI agents and investigate failed jobs
 description: >-
   Private app. Installation and updates require access to the private Bitsperity registry.
 
-  Forester watches over your AI agents. One sentence says whether something
-  needs you, and a tree shows every agent and its work of the last two weeks.
+
+  See which agents are working and where a job stopped. Compare a failed run
+  with the last successful one, find the first difference and try a fix in
+  isolation. Follow handoffs and costs on the agent map.
 
 
-  When a job fails, Forester puts it beside the last one that worked and names
-  the first step that went differently. Change a file, try the job again without
-  anything reaching the outside, and see whether the repair holds. A map shows
-  who works with whom and what each agent costs.
-
-
-  A new Forester opens with an invented bookshop to look around in. To see your
-  own agents, run them with Canopy, open Settings, choose Connect a forest and
-  enter its address. Forester can write to you when something new needs you.
+  No other app is required. Sign in through Umbrel to explore the sample
+  bookshop. To see your own agents, connect a Canopy 4 deployment under
+  Settings using its address and access tokens.
 developer: Bitsperity
-website: https://github.com/Bitsperitybtc/bitsperity
+website: https://github.com/Bitsperitybtc/umbrel-community-app-store#forester
 dependencies: []
-repo: https://github.com/Bitsperitybtc/bitsperity
-support: https://github.com/Bitsperitybtc/bitsperity/issues
+repo: https://github.com/Bitsperitybtc/umbrel-community-app-store
+support: https://github.com/Bitsperitybtc/umbrel-community-app-store/issues
 port: 8750
 gallery:
   - https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-studio/gallery/1.png
@@ -34,96 +30,18 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Forester 4.0.0+registry.1 now downloads from the private Bitsperity registry.
-  The app image is unchanged. Use Update to keep your data and settings.
-
-  Earlier release notes
-
-  Forester 4.0.0, on Canopy 4.0.0: a new Forester. BEFORE THE UPDATE, open this app's settings on the Umbrel and write
-  down the addresses and keys of your forests. The update takes these settings away.
+  Forester 4.0.0+registry.1 uses the private registry. The image is unchanged.
+  On an authorized Umbrel, use Update to keep your data and settings.
 
 
-  AFTER THE UPDATE, connect each forest once under Settings in Forester. Until then it shows an invented bookshop to
-  look around in, and AI agents get no answers about your forests. Then tick again under Settings what each AI
-  agent may do in each forest: the rights from before do not carry over.
+  Forester 4.0.0 adds a tree of agents, side-by-side job comparisons and a map
+  of handoffs.
 
 
-  A forest needs Canopy 4.0.0. One on an older version shows a single sentence that says so, until its own app is
-  updated. That goes for Spero and Weaver too.
-
-
-  What is new: one sentence says whether something needs you, beside a tree of all your agents. A failed job stands
-  beside the last one that worked. A repair can be tried without anything reaching the outside. A map shows who hands
-  what to whom, a time line who worked when and what was missed. One search finds everything, and Forester can write to
-  you when something new needs you. It has a light and a dark look and works on a phone.
-
-
-  Forester 3.20.1: Forester has the new Bitsperity brand icon, on the Umbrel and in the browser tab, and its header shows
-  the mark beside the name (on a phone, the mark alone). The image now runs on Node 22.24.0. The update needs nothing
-  from you.
-
-  Forester 3.20.0, on Canopy 3.20.0: a job whose tree was changed by an update keeps its start values and goes on from
-  the events it already took, instead of starting over and waiting for an event that came before. A forest can hand a
-  job its work as start values and read it back in its tree. The update needs nothing from you.
-
-  Forester 3.19.3, on Canopy 3.19.3: brings what 3.19.2 promised, whose release did not finish. A forest with
-  `workspace.run_as` clones on every git version, and the `coding` pack says why a pull request's CI failed and runs
-  a failed job again once per head. The update needs nothing from you.
-
-  Forester 3.19.2, on Canopy 3.19.2: a forest with `workspace.run_as` clones on every git version. The sandbox user
-  clones from a bundle file the runner made, so a git before 2.45, as in the images, no longer refuses the runner's
-  copy. The update needs nothing from you.
-
-  Forester 3.19.1, on Canopy 3.19.1: a forest with `workspace.run_as` clones a private repository again. The runner
-  fetches it with its own login and the sandbox user clones from that copy, so the user still never gets the login.
-  The update needs nothing from you.
-
-  Forester 3.19.0, on Canopy 3.19.0: a script capability with `workspace: true` gets the job's workspace: its
-  repositories are cloned before the script runs (also when no model call came first), it finds the path in
-  CANOPY_WORKSPACE, and it runs as `workspace.run_as` when the forest sets one. Scripts without `workspace` run as
-  before. Nothing to do on the update.
-
-  Forester 3.18.0, on Canopy 3.18.0: a task can name the agent it is handed to (`target`), so that a hand-over starts
-  and tells that agent alone. The update needs nothing from you.
-
-  Forester 3.17.0, on Canopy 3.17.0: a forest names the one user its model runs as, `workspace.run_as`, and every model
-  driver (Claude Code, Claude plan, OpenCode, Cursor) and every workspace step (clone, copy from a path, skills, removal)
-  runs as that user, with a home that user owns. `options.command_prefix` and `workspace.command_prefix` are gone:
-  `canopy validate` refuses them and points to `workspace.run_as`. Nothing to do on the update for a forest that uses
-  neither.
-
-  Forester 3.16.0, on Canopy 3.16.0: `canopy serve` and `canopy observe-http` take `--env-file`, a settings file read into
-  the forest's environment: only the names the forest lists, again when the file changes, with a key written to a file
-  only its user reads (`key_files` in canopy.yaml). Forester itself is unchanged.
-
-  Forester 3.15.0, on Canopy 3.15.0: a schema file of a forest may take a part from another file in its folder
-  (`{"$ref": "shared.json#/$defs/sha"}`), so a forest keeps what its schemas share once; `canopy validate` names the
-  file and line of a broken one. Nothing to do on the update.
-
-  Forester 3.14.0, on Canopy 3.14.0: a forest is fast to read however long it runs. Canopy records a tick only when it
-  changed and keeps each instance's current state in one row, so /v2/now answers in milliseconds instead of minutes,
-  and one slow read no longer holds the others. The tree shows the board and path from the snapshots and statuses at or
-  before a tick, and says when a run's tick records are past their retention.
-
-  Forester 3.13.1, on Canopy 3.13.1: the same bounded reads at start and per tick as 3.12.0, released again so they
-  can be checked on the live system. Nothing changes in behaviour.
-
-  Forester 3.13.0, on Canopy 3.13.0: workspace.command_prefix checks out a cloned repository behind a command (for
-  example as the user the model runs as), so that user owns the files it works on.
-
-  Forester 3.12.0, on Canopy 3.12.0: a runner is back at work faster after a restart. What it reads at its start
-  (the events a wait still has to take up, the spend of its budgets, the tasks still open) no longer grows with
-  the length of the history. Nothing changes in Forester itself.
-
-  Forester 3.11.0, on Canopy 3.11.0: a model row of the Claude Code driver can set options.command_prefix, which starts
-  its program behind a command (for example as another user). A list option of a driver must not be empty.
-
-  Forester 3.10.0, on Canopy 3.10.0: the event store keeps its facts in typed columns with an index for every
-  reader (store version 3). A forest's runner migrates its old store by itself at its first start on this
-  version, keeping every sequence number, and leaves the old file beside it as events.sqlite.v2; a runner
-  still on the old version has a store this Forester shows as unavailable, with what to do. Your forests and
-  their records stay. A second forest can be set in App Settings (WEAVER_OBSERVE_URL, WEAVER_CONTROL_URL and
-  the two tokens) as before.
+  Before upgrading from 3.x, save your forest addresses and keys. Version 4
+  removes the old connection settings. Reconnect each forest in Forester and
+  grant agent permissions again. Until you reconnect, Forester shows the
+  sample bookshop. Each forest needs Canopy 4.0.0 or later.
 icon: https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-studio/icon.png
 submitter: Bitsperity
 submission: https://github.com/Bitsperitybtc/umbrel-community-app-store

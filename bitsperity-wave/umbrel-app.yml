@@ -3,41 +3,39 @@ id: bitsperity-wave
 category: social
 name: Wave
 version: "0.2.3"
-tagline: Organise around shared changes, from your street to Earth
+tagline: Organise local projects and compare proposals on a map
 description: >-
-  This is an early version. Nobody outside its makers has tested it yet, so do not
-  rely on it for travel, votes or money. What you publish is public and carries your key.
+  Explore a neighborhood on the built-in globe or try the offline example.
+  Describe a local issue, compare proposals and see which version each group
+  supported. Offer to take the next step and report what happened.
 
 
-  Explore the world, find a local issue or describe a change and who it would affect.
-  Compare proposals, raise an objection to the exact words and see which groups backed
-  a particular version. Offer a next step, take responsibility and report the outcome.
+  No other app is required. Choose Nostr relays to read public issues. We
+  recommend Moonstone for publishing. You can also use a NIP-07 browser
+  signer. Proof of work uses Beacon and Cairn.
 
 
-  Wave carries its own map. Choose your Nostr relays to read public issues. To publish,
-  use Moonstone on this Umbrel or a browser signer. A restricted room needs a compatible
-  group relay. Its operator can read the room. Polls count keys and are not secret elections.
-
-
-  Guests can explore Earth and try an offline example. To keep public originals,
-  save a case file or select a copy for this Umbrel. Your personal drafts stay in the
-  browser. The interface is in English.
+  Wave is an early preview. Public posts carry your key. Restricted rooms
+  require a group relay whose operator can read them. Polls count keys and are
+  not secret ballots. Do not rely on Wave for travel, elections or payments.
 releaseNotes: >-
-  Wave 0.2.3 opens Moonstone directly when you choose Sign in with Moonstone.
-  Check your identity and permissions there and approve to finish signing in.
-  If the browser blocks the new tab, Wave offers a direct link. For another
-  device, choose Use a QR code.
+  Wave 0.2.3 opens Moonstone directly when you sign in. Review your identity
+  and permissions there. If your browser blocks the new tab, follow the link
+  or use a QR code on another device.
 
 
-  Wave is still an early version. Tests with first-time users, on real phones
-  and with screen readers, and an independent privacy review are still to come.
+  Testing with first-time users, real phones and screen readers is still
+  pending, as is an independent privacy review.
 developer: Bitsperity
-website: https://github.com/Bitsperitybtc/bitsperity
+website: https://github.com/Bitsperitybtc/umbrel-community-app-store#wave
 dependencies: []
-repo: https://github.com/Bitsperitybtc/bitsperity
-support: https://github.com/Bitsperitybtc/bitsperity/issues
+repo: https://github.com/Bitsperitybtc/umbrel-community-app-store
+support: https://github.com/Bitsperitybtc/umbrel-community-app-store/issues
 port: 8754
-gallery: []
+gallery:
+  - https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-wave/gallery/1.png
+  - https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-wave/gallery/2.png
+  - https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-wave/gallery/3.png
 path: ""
 icon: https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-wave/icon.png
 defaultUsername: ""

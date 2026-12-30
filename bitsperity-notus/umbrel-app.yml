@@ -3,47 +3,51 @@ id: bitsperity-notus
 category: finance
 name: Notus
 version: "4.0.0+registry.1"
-tagline: Market research and paper execution
+tagline: Private · Review research and track paper trades
 description: >-
   Private app. Installation and updates require access to the private Bitsperity registry.
 
-  Notus connects research, the approved thesis graph and the paper account. See
-  the targets, orders, fills, stops and reasons a trade is waiting. Compare
-  simulated alternatives against the same budget. Uses Alpaca paper trading only.
-  The Umbrel package enables the paper writer. Use a dedicated account.
+
+  Follow a research decision through to a simulated order. Inspect targets,
+  fills and stops, see why an order is waiting and compare alternatives using
+  the same budget. The gallery shows simulated data.
 
 
-  Other apps on this Umbrel reach the API at http://bitsperity-notus_web_1:8096.
-  Access requires the configured credentials. Available on amd64.
+  Install Moonstone first to sign in as the owner. This amd64 deployment needs
+  a prepared database and a dedicated Alpaca paper account. The paper order
+  writer is enabled. Spero supplies signed weekly decisions.
 releaseNotes: >-
-  Notus 4.0.0+registry.1 now downloads from the private Bitsperity registry.
-  The app image is unchanged. Use Update to keep your data and settings.
+  Notus 4.0.0+registry.1 uses the private registry. The image is unchanged.
+  On an authorized Umbrel, use Update to keep your data and settings.
 
-  Earlier release notes
 
-  Notus 4.0.0 fixes the direction of exits and prevents duplicate entries while
-  fills or broker replies are missing. Weekly publication now needs separate
+  Notus 4.0.0 corrects the direction of exits and prevents duplicate entries
+  while fills or broker replies are pending. Weekly decisions require separate
   graph and committee signatures. Earlier decisions remain readable.
 
 
-  Back up both apps. Allow space to rewrite the price table and its indexes.
-  Update Notus first, then Spero 3 before the next weekly run. Keep the same
-  paper account. Review positions, stops and pending orders in Portfolio.
-  The writer remains on. Leave NOTUS_WEEKLY_BOOK empty to retain the current
-  mode. Choose reviewed only after checking a dedicated account.
+  Back up both apps. Leave room to rewrite the price table and indexes. Update
+  Notus first, then Spero 3 before the next weekly run. Keep the same paper
+  account. Check positions, stops and pending orders in Portfolio.
 
 
-  Direct decision writes and automatic candidate promotion have been removed.
-  Use the signed rounds API. Job toggles now require an explicit boolean.
+  The paper order writer stays on. Leave NOTUS_WEEKLY_BOOK empty to keep the
+  current mode. Select reviewed only after checking a dedicated account. Use
+  the signed rounds API for decisions. Job toggles require an explicit
+  boolean.
 developer: Bitsperity
-website: https://github.com/Bitsperitybtc/bitsperity
-dependencies: []
-repo: https://github.com/Bitsperitybtc/bitsperity
-support: https://github.com/Bitsperitybtc/bitsperity/issues
+website: https://github.com/Bitsperitybtc/umbrel-community-app-store#notus
+dependencies:
+  - bitsperity-moonstone
+repo: https://github.com/Bitsperitybtc/umbrel-community-app-store
+support: https://github.com/Bitsperitybtc/umbrel-community-app-store/issues
 # Not 8096: that host port belongs to Jellyfin on Umbrel. Inside the Umbrel network
 # the web container still listens on 8096 (bitsperity-notus_web_1:8096).
 port: 8796
-gallery: []
+gallery:
+  - https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-notus/gallery/1.png
+  - https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-notus/gallery/2.png
+  - https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-notus/gallery/3.png
 path: ""
 defaultUsername: ""
 defaultPassword: ""

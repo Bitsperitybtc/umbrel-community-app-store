@@ -3,56 +3,41 @@ id: bitsperity-spero
 category: finance
 name: Spero
 version: "3.0.2"
-tagline: Follow research from thesis to fill
+tagline: Private · Follow weekly research from evidence to outcome
 description: >-
   Private app. Installation and updates require access to the private Bitsperity registry.
 
-  Spero researches 22 areas, maintains a thesis graph and reviews one weekly
-  decision with Notus. Follow each report, inspect a change in the graph and see
-  how the paper account followed the decision. Explore a simulation and check
-  the original forecast against later evidence. The German dashboard is read-only.
+
+  Read the research behind a weekly decision and see how it affected the paper
+  portfolio. Follow changes to a thesis and compare earlier forecasts with
+  later evidence. The read-only dashboard is in German.
 
 
-  Set the Notus read credential, the model credential and the separate Canopy
-  control and observe tokens in App Settings. Pair the existing identities in
-  Forester. Spero writes weekly reports to the Notus vault and sends owner
-  notifications through Moonstone.
+  Install Notus and Moonstone first. The agents use Moonstone to sign their
+  decisions. Configure the Notus read credential, model access and separate
+  Canopy control and observation tokens. Pair the identities through Forester
+  or Canopy.
 releaseNotes: >-
-  Spero 3.0.2 lets the committee sit on the same evening when a missed Saturday
-  needed new research first. Until now it waited for the next market close, and
-  any trade before then made the draft out of date. The dashboard now says that
-  such a draft is planned again, and why, where it said that the committee was
-  blocked. The update needs nothing else.
+  Spero 3.0.2 allows a delayed committee review to take place on the same
+  evening as the catch-up research. The dashboard shows when the review is
+  scheduled and why.
 
 
-  Spero 3.0.1 runs on Canopy 4.0.0, so Forester 4 shows it again. Connect it
-  once under Settings in Forester, with the two Canopy tokens of these App
-  Settings. The browser tab has its icon from the start. The update needs
-  nothing else, and nothing changes in how Spero researches or decides.
-
-
-  From Spero 2, read the notes of 3.0.0 first.
-
-
-  Spero 3.0.0 adds the weekly dashboard, a signed research record, separate
-  graph and committee approvals, and a way to follow experiments from forecast
-  to outcome. A simulation cannot place orders.
-
-
-  Update Notus to 4.0.0 first. Back up the apps and keep enough free space for
-  a second copy of the event database. Canopy migrates it on first start.
-  Keep the existing identities and use distinct signers for graph and committee.
-  Open Spero and check service status, paper settings and the latest approval.
-  The detailed archive starts with the first sealed round.
+  Upgrading from 2.x? Back up both apps and update Notus to 4.0.0 first. Leave
+  room for a second copy of the event database. Keep your identities and use
+  different signers for the graph and committee. Check service status, paper
+  settings and the latest approval after migration.
 developer: Bitsperity
-website: https://github.com/Bitsperitybtc/bitsperity
+website: https://github.com/Bitsperitybtc/umbrel-community-app-store#spero
 dependencies:
   - bitsperity-notus
-repo: https://github.com/Bitsperitybtc/bitsperity
-support: https://github.com/Bitsperitybtc/bitsperity/issues
+  - bitsperity-moonstone
+repo: https://github.com/Bitsperitybtc/umbrel-community-app-store
+support: https://github.com/Bitsperitybtc/umbrel-community-app-store/issues
 # Spero dashboard. Forester retains internal access to Canopy.
 port: 8787
-gallery: []
+gallery:
+  - https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-spero/gallery/1.png
 path: ""
 defaultUsername: ""
 defaultPassword: ""

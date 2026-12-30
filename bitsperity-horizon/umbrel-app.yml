@@ -3,64 +3,31 @@ id: bitsperity-horizon
 category: finance
 name: Horizon
 version: "0.19.0"
-tagline: Fund work and reward people on Nostr
+tagline: Find jobs, fund ideas and reward work on Nostr
 description: >-
-  Follow the work happening on your Nostr relays. Explore ideas, discuss
-  problems and find open jobs without signing in. Visit an idea’s community
-  to share proposals, vote on decisions and help maintain the discussion.
+  Browse ideas and open jobs without signing in. Propose a change, negotiate
+  an offer in private and review a delivery. Supporters can fund a job
+  together or thank someone for a useful contribution.
 
 
-  Back a job with other supporters or reward the person behind a useful
-  comment, thread, prompt revision or delivery, even months later. Review
-  the recipients and amounts before paying. Choose a private thank-you
-  or a public zap when the recipient supports it.
+  Install Beacon first. We recommend Moonstone for signing in. You can also
+  use a NIP-07 browser signer or another compatible remote signer. To pay over
+  Lightning, connect a wallet with Nostr Wallet Connect.
 
 
-  Negotiate offers privately, agree on the work and review a public
-  contribution or an encrypted handoff. Contract parties and work history
-  are public. Either party can later publish the signed terms. Funding
-  goes directly to recipients even if a goal is missed.
-
-
-  Connect a Nostr signer such as bitsperity Moonstone to participate.
-  Connect a Nostr Wallet Connect wallet to pay Lightning invoices.
-  You can use Horizon without running your own Bitcoin node.
-
-
-  Read public GitHub projects without a GitHub login. To post an issue
-  or review, connect GitHub under Settings → GitHub and grant access
-  only to the public repositories you choose. The connection stays on
-  your Umbrel until you disconnect it.
-
-
-  Find the MCP server at /mcp on the app port. Open Settings → Agents
-  and sign in to Umbrel to manage access tokens. Agent wallets can create
-  and check invoices. Horizon MCP cannot send payments.
+  Contract parties and work history are public. Either party can publish the
+  signed terms. Payments go directly to recipients even if a funding goal is
+  missed.
 releaseNotes: >-
-  Horizon 0.19.0 brings the public feed to the front. Reply from the feed,
-  follow a contribution back to its author and reward earlier work.
-  Find open jobs at a glance and see which ones need funding. Check who
-  receives each share before sending. Track unresolved payments in Wallet.
+  Horizon 0.19.0 lets you reply from the feed, find jobs that need funding and
+  check each recipient’s share before paying. Wallet shows unresolved
+  payments.
 
 
-  Community owners can manage moderators and members can vote in polls.
-  Jobs support private handoffs and public submissions. GitHub now has a
-  dedicated settings page, project selection and a review of the exact
-  changes before a write.
-
-
-  Horizon 0.18.0: the Jobs page is calm. Topic and listing are two fields in one filter row with the switches and the level, so the first job starts higher. Each job of an idea is one row under a column head, with status words in normal case and on the library's type scale (#1228, #1236, #1239). Browser tests now run without Docker on a fixed set of ideas and jobs, with a job in every status, and count the Jobs page so it cannot get worse (#1212, #1221, #1224, #1225).
-  Horizon 0.17.0: public GitHub projects open without a login, with reviews, signed deliveries and MCP access with limits (#1161); the new settings HORIZON_GITHUB_CLIENT_ID and HORIZON_GITHUB_APP_SLUG; the new Umbrel icon, gallery and browser icons (#1197, #1198); the image runs on Node 22.24.0 (#1182); the shared Kit UI gains an identity menu, keyboard help and a filter field (#1171).
-  Horizon 0.16.8: no change in behaviour, the README and vision keep only what no check carries.
-  Horizon 0.16.7: no change in use.
-  Horizon 0.16.6: no change in behaviour.
-  Horizon 0.16.5: no change in behaviour.
-  Horizon 0.16.4: docs only.
-  Horizon 0.16.3: the MCP README keeps how to run and connect the server.
-  Horizon 0.16.2: no change in behaviour, the scale note in the docs keeps its
-  decisions, and the performance budgets are pinned by a test.
+  Community members can vote in polls. Jobs support private handoffs and
+  public submissions. You can review GitHub changes before sending them.
 developer: Bitsperity
-website: https://github.com/Bitsperitybtc/umbrel-community-app-store/tree/master/bitsperity-horizon
+website: https://github.com/Bitsperitybtc/umbrel-community-app-store#horizon
 dependencies:
   - bitsperity-beacon
 repo: https://github.com/Bitsperitybtc/umbrel-community-app-store

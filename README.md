@@ -1,300 +1,114 @@
-# Bitsperity App Store
+![Bitsperity for umbrelOS · Community App Store](store.png)
 
-Community app store for umbrelOS. Add this repository URL in umbrelOS: **App Store → Community App Stores**.
+Six apps you can run on your own Umbrel. Try **[Wave](#wave)** offline, explore interactive works in **[Ascent](#ascent)** or start with **[Moonstone](#moonstone)** to use one Nostr identity across apps.
 
-Apps in this store use the `bitsperity-` ID prefix. That prefix is required by umbrelOS for community listings. The official Umbrel App Store package will use `horizon` with the same compose shape.
+## Add the store
 
-## Apps
-
-**Private listings.** Forester, Lunation, Notus and Spero require an authorized Umbrel and access to the private registry. On an authorized device, choose **Update** to keep existing settings and data. A version ending in `+registry.1` changes the download location and keeps the existing image. Weaver also requires private registry access.
-
-| App | Community app ID | Host port | Source | Depends on |
-|---|---|---|---|---|
-| Beacon | `bitsperity-beacon` | `8749` (Nostr relay, `ws://umbrel.local:8749`) | [Bitsperitybtc/beacon](https://github.com/Bitsperitybtc/beacon) | none |
-| Horizon | `bitsperity-horizon` | `3847` (SPA, `/relay` and `/mcp`) | [Bitsperitybtc/horizon](https://github.com/Bitsperitybtc/horizon) | `bitsperity-beacon` |
-| Lunation | `bitsperity-lunation` | `8748` | [Bitsperitybtc/lunation](https://github.com/Bitsperitybtc/lunation) | none |
-| Forester | `bitsperity-studio` | `8750` | [Bitsperitybtc/bitsperity](https://github.com/Bitsperitybtc/bitsperity) `apps/forester` | none |
-| Moonstone | `bitsperity-moonstone` | `8740` (UI, Umbrel login) and `8741` (mailbox relay, published) | [Bitsperitybtc/bitsperity](https://github.com/Bitsperitybtc/bitsperity/tree/main/apps/moonstone) | none |
-| Notus | `bitsperity-notus` | `8796` (the container listens on `8096`) | [Bitsperitybtc/notus](https://github.com/Bitsperitybtc/notus) | none |
-| Spero | `bitsperity-spero` | `8787` (observe API of the forest) | [Bitsperitybtc/bitsperity](https://github.com/Bitsperitybtc/bitsperity) `apps/spero` | `bitsperity-notus` |
-
-The ports are the `port:` of each `umbrel-app.yml`, plus `8741` published by the Moonstone compose file. Moonstone's mailbox relay runs the Beacon image, but it is not the Beacon app and has no dependency on it. No other compose file in this store publishes a host port. Studio listens on container port `3000`; the host port is `8750`.
-
-## Requirements: umbrelOS, manifest, architectures
-
-Every package declares `manifestVersion: 1`. umbreld normalizes it to `1.0.0` (`tryNormalizeVersion` in `modules/apps/schema.ts`) and, since umbrelOS 2.0.0, marks an app incompatible only when that version is newer than the OS (`manifest-compatibility.ts`), so `1` installs on every umbrelOS release.
-
-The minimum supported umbrelOS is **2.0.0** for every app here. Beacon, Horizon, Lunation, Moonstone, Studio and Spero declare `environment:` settings (App Settings → Environment); umbrelOS 1.7.4 has no `environment` field in its manifest schema, and 2.0.0 is the first release with it (read from `packages/umbreld/source/modules/apps/schema.ts` at tags `1.7.4` and `2.0.0`). Moonstone also needs the 2.0 app gateway: its session cookie is issued for `MOONSTONE_PROXY_HOST=10.21.0.1`. Notus uses no 2.0-only field, but it is tested only on 2.0.x.
-
-Architectures of the pinned images. Notus was read on 3 Nov 2026. Horizon `0.15.0` was read on 13 Nov 2026, Beacon `0.4.3` and Moonstone `0.9.2` on 15 Nov 2026, Lunation `2.12.0` on 18 Nov 2026, Spero `v1.0.22` on 19 Nov 2026, Studio `v3.4.3` on 20 Nov 2026, from the registry API without a login (the platforms of each pinned index digest, see [Check an image digest](#check-an-image-digest)):
-
-| App | Image | linux/amd64 | linux/arm64 |
-|---|---|---|---|
-| Beacon | `ghcr.io/bitsperitybtc/beacon:0.5.1` | yes | yes |
-| Horizon | `ghcr.io/bitsperitybtc/horizon:0.19.0` | yes | yes |
-| Lunation | `192.168.178.67:5443/bitsperitybtc/lunation:2.73.1` | yes | yes |
-| Forester | `192.168.178.67:5443/bitsperitybtc/forester:4.0.0` | yes | yes |
-| Moonstone | `ghcr.io/bitsperitybtc/moonstone:0.10.0` | yes | yes |
-| Notus | `192.168.178.67:5443/bitsperitybtc/notus:4.0.0` | yes | **no** (single-arch manifest; the listing says "Runs on amd64 only") |
-| Notus | `postgres:16-alpine`, `ghcr.io/ggml-org/llama.cpp:server-b11946` | yes | yes |
-| Spero | `192.168.178.67:5443/bitsperitybtc/spero:3.0.2` | yes | yes |
-
-Icons and screenshots: every package has an `icon.png` (square, no rounded corners; Beacon 256×256, the others 512×512) drawn from the bitsperity brand artwork (CC BY-SA 4.0). Studio's icon is `brand/icons/canopy.png`. Horizon and Moonstone have 1440×900 gallery screenshots. Beacon's app is served on the relay port and Notus, Lunation, Studio and Spero list `gallery: []`; umbrelOS shows such a listing without screenshots.
-
-Port check (13 Nov 2026, [getumbrel/umbrel-apps](https://github.com/getumbrel/umbrel-apps)): `8750` appears only inside image digests, not as an app `port:`. The earlier check (2 Nov 2026, `7a94db0`) found none of `3847`, `8740`, `8741`, `8748`, `8749` or `8796` as a `port:`. Re-run it with:
-
-```sh
-grep -rn -w -E '3847|8740|8741|8748|8749|8750|8796' --include='*.yml' --include='*.yaml' --include='*.sh' --include='*.env*' .
-```
-
-## bitsperity Horizon
-
-| | |
-|---|---|
-| Community app ID | `bitsperity-horizon` |
-| Official app ID (later) | `horizon` |
-| Host URL | `http://umbrel.local:3847` |
-| Source | [Bitsperitybtc/horizon](https://github.com/Bitsperitybtc/horizon) |
-
-bitsperity Horizon is a Nostr client. The `web` container serves the production SPA and its `/relay`, which by default forwards to the Beacon app. Sign-in is NIP-46. Lightning is NWC in Settings. The `mcp` container, from the same image, serves the Horizon MCP at `/mcp` on the app port; it needs a bearer token. `PROXY_AUTH_WHITELIST` is `*` and only `/mcp-token` is blocked, so `/mcp-token` is the one path behind the Umbrel login and everything else is open.
-
-The container image is `ghcr.io/bitsperitybtc/horizon`. The public Beacon, Horizon and Moonstone images were checked on 2 Nov 2026 without a login and listed `linux/amd64` and `linux/arm64`. The community app id and display name do not alias the previous listing.
-
-#### Check an image digest
-
-Run this after every pin change, with no login. A `401` or `404` means the package is private or the digest is wrong.
-
-```sh
-repo=bitsperitybtc/horizon   # package name under ghcr.io
-ref=0.14.0                   # a tag, or the sha256:… digest from docker-compose.yml
-token=$(curl -s "https://ghcr.io/token?scope=repository:$repo:pull" | jq -r .token)
-accept='Accept: application/vnd.oci.image.index.v1+json'
-# The index digest of the tag (this is the value to pin):
-curl -sI -H "Authorization: Bearer $token" -H "$accept" "https://ghcr.io/v2/$repo/manifests/$ref" | grep -i docker-content-digest
-# The platforms in that index; both linux/amd64 and linux/arm64 must be there:
-curl -s -H "Authorization: Bearer $token" -H "$accept" "https://ghcr.io/v2/$repo/manifests/$ref" \
-  | jq -r '.manifests[].platform | select(.architecture != "unknown") | "\(.os)/\(.architecture)"'
-```
-
-The digest printed for a tag must equal the one in `docker-compose.yml`. `docker buildx imagetools inspect ghcr.io/$repo:$ref` shows the same index.
-
-### How umbrelOS updates this app
-
-Two layers. Refreshing the community store only git-clones this repo (catalog). The installed app stays on the old compose and `umbrel-app.yml` until its **Update** button is used.
-
-Umbrel shows **Update** when `version` in the catalog `umbrel-app.yml` differs from the copy in `app-data`. `version` is compared as a string (`!==`), not as semver, so any different value counts, a lower one too. Changing `icon.png` without bumping `version` does nothing on an already-installed app.
-
-The desktop/store icon is the `icon:` HTTP URL, not the file in the clone. `raw.githubusercontent.com/.../master/...` is cached: after replacing `icon.png`, point `icon:` at the commit that contains the new PNG (not `master`).
-
-Update stops the app, runs the installed `hooks/pre-update`, and copies only `docker-compose.yml`, `*.template`, `exports.sh`, `torrc` and `hooks/` into `app-data`. It then pulls the images, and only after that copies `umbrel-app.yml`. Every other file in the folder (`icon.png`, `gallery/`, config files) is not copied, and the data directories stay. A package that needs a changed file outside that list must rewrite it itself in a hook (Horizon's `hooks/pre-start` does this for its two JSON config files). Same image pin → pull is a no-op; the running app does not change.
-
-Source: [`app-script`](https://github.com/getumbrel/umbrel/blob/821cca5/packages/umbreld/source/modules/apps/legacy-compat/app-script) (`UPDATE_FILES_WHITELIST_PRE` and `UPDATE_FILES_WHITELIST_POST` in the `update` and `pre-patch-update` commands) and `updates` in [`apps/routes.ts`](https://github.com/getumbrel/umbrel/blob/821cca5/packages/umbreld/source/modules/apps/routes.ts), both read at commit `821cca5`.
-
-### Image pin
-
-Compose pins the multi-arch index digest (`linux/amd64` + `linux/arm64`), not an architecture-specific blob:
+1. On your Umbrel, open **App Store** and choose **Community App Stores** from the menu.
+2. Paste the address below and add the store.
+3. Open **Bitsperity** and choose an app. If you see **Private** on a listing, it needs separate registry access.
 
 ```text
-ghcr.io/bitsperitybtc/horizon:<version>@sha256:<index digest>
+https://github.com/Bitsperitybtc/umbrel-community-app-store
 ```
 
-Both services (`web`, `mcp`) use the same image line; keep them identical. The current pin is in `bitsperity-horizon/docker-compose.yml`.
+Use umbrelOS 2.0 or later. All six public images support **amd64** and **arm64**. Install only the apps you want and their listed dependencies.
 
-To ship a new Horizon, follow the [release checklist](#release-checklist), then on the Umbrel: community store refresh, then **Update** on bitsperity Horizon. Do not use `latest` in compose. The package must be public or Umbrel cannot pull it.
+## What to install
 
-Listing-only (icon/copy, same container): bump `version`, keep the image pin, and set `icon:` to the commit that holds the PNG if the PNG changed.
+| App | What you can do | Install first |
+| --- | --- | --- |
+| [Moonstone](#moonstone) | Manage identities, approve sign-ins and send private messages | None |
+| [Beacon](#beacon) | Run a Nostr relay and follow conversations across relays | None |
+| [Ascent](#ascent) | Explore games, simulations and interactive stories | None |
+| [Cairn](#cairn) | Contribute computing power to Nostr posts and profiles | [Beacon](#beacon) |
+| [Horizon](#horizon) | Find jobs, fund ideas and reward contributions | [Beacon](#beacon) |
+| [Wave](#wave) | Discuss local issues and compare proposals on a map | None |
 
-Do not use compose `build:`. `APP_PORT` stays `80`.
+**Signing in.** We recommend Moonstone for approving actions with your Nostr identity. If you already use a NIP-07 browser extension, you can use it in Beacon, Ascent, Cairn, Horizon and Wave instead. You do not need a signer to explore Wave’s offline example.
 
-### Official App Store PR
+## Explore the apps
 
-Copy `bitsperity-horizon/` to a `horizon/` folder in a fork of [getumbrel/umbrel-apps](https://github.com/getumbrel/umbrel-apps):
+The galleries use example data. Select an image to open it at full size.
 
-- `id` and directory name become `horizon`
-- `APP_HOST` becomes `horizon_web_1`
-- Drop `icon:` — Umbrel hosts official icons
-- Keep `gallery: []` in the package; attach screenshots and the logo in the PR body
-- Fill `submission` with the umbrel-apps PR URL
-- Run `npm run lint:apps -- horizon --check-images`
+### Moonstone
 
+Create or import an identity, then approve requests from your other apps. Pairing works on its own. For contacts and profiles, install Beacon or add your own relays under **Relays** and turn off the node defaults. Choose an inbox relay for private messages.
 
-## bitsperity Moonstone
+[![Moonstone keyring with four example identities](bitsperity-moonstone/gallery/1.png)](bitsperity-moonstone/gallery/1.png)
 
-| | |
-|---|---|
-| Community app ID | `bitsperity-moonstone` |
-| Official app ID (later) | `moonstone` |
-| UI | `http://umbrel.local:8740` (Umbrel login) |
-| Mailbox | `ws://umbrel.local:8741` (no Umbrel cookie) |
-| Source | [Bitsperitybtc/moonstone](https://github.com/Bitsperitybtc/moonstone) |
+[Contacts](bitsperity-moonstone/gallery/2.png) · [Messages](bitsperity-moonstone/gallery/3.png) · [Source code](https://github.com/bitsperity-oss/moonstone)
 
-Standalone NIP-46 remote signer. Holds identities on the node, approves clients
-per identity, signs over a bundled kind-24133 mailbox. Any compliant NIP-46
-client can pair.
+### Beacon
 
-Existing installs do not migrate. Umbrel keeps the data directory under the previous app id `bitsperity-nostr-signer`.
+Look up a profile, trace replies and save a conversation as a canvas. To connect a Nostr client on your network, use `ws://umbrel.local:8749` with your own Umbrel hostname.
 
-### Image pin
+**Anyone who can reach Beacon can read and publish by default.** To limit publishing, set `RELAY_WRITE_PUBKEYS` in App Settings. Reading stays open.
 
-Compose pins the multi-arch index digest (`linux/amd64` + `linux/arm64`) of the Moonstone tag build for `signer`, and the Beacon image `ghcr.io/bitsperitybtc/beacon:<version>@sha256:<index digest>` for the `relay` mailbox sidecar:
+[![Beacon canvas showing the posts behind a radio story](bitsperity-beacon/gallery/1.png)](bitsperity-beacon/gallery/1.png)
 
-```text
-ghcr.io/bitsperitybtc/moonstone:<version>@sha256:<index digest>
-```
+[Relay activity](bitsperity-beacon/gallery/2.png) · [Event selection](bitsperity-beacon/gallery/3.png)
 
-Both packages are public. The current pins are in `bitsperity-moonstone/docker-compose.yml`. To bump, follow the [release checklist](#release-checklist). Do not use `latest`. Do not use compose `build:`. Keep the mailbox sidecar digest-pinned.
+### Ascent
 
-## bitsperity Beacon
+Browse interactive works, collect favorites in playlists and talk to their makers. Choose which relays to read. To publish your own work, start with a public GitHub repository. To contribute proof of work, add Beacon and Cairn.
 
-| | |
-|---|---|
-| Community app ID | `bitsperity-beacon` |
-| Relay for clients on the network | `ws://umbrel.local:8749` |
-| Relay for other apps on this Umbrel | `ws://bitsperity-beacon_relay_1:7777` |
-| Source | [Bitsperitybtc/beacon](https://github.com/Bitsperitybtc/beacon) |
+[![Ascent universe with interactive works arranged across a night sky](bitsperity-ascent/gallery/1.png)](bitsperity-ascent/gallery/1.png)
 
-Nostr relay (strfry) for the apps on this Umbrel, and an app on the same port: query relays, see where each event lives, read an event in full, walk what it points to, save a canvas. Events you select appear on the canvas, and you can send, download or import them. A card says a relay lacks an event only when that relay answered. Signed in, you can delete your own events. The Umbrel login is not put in front of the app (`PROXY_AUTH_ADD: "false"`) because Nostr clients cannot do it; the relay gates writes itself: empty `RELAY_WRITE_PUBKEYS` (the default) accepts every author, a list accepts only those keys. The database is the strfry LMDB in `${APP_DATA_DIR}/data`. The healthcheck reads the NIP-11 document on `127.0.0.1:7777`.
+[Playlist](bitsperity-ascent/gallery/2.png) · [Topic discussion](bitsperity-ascent/gallery/3.png)
 
-Horizon declares `dependencies: [bitsperity-beacon]`, so install Beacon first.
+### Cairn
 
-### Image pin
+Install Beacon first. Set `CAIRN_OWNER` to your public Nostr key (`npub`) in App Settings. Paste a Nostr link and choose a level. Each stone represents a completed level of proof of work. Mining needs a compatible GPU on your Umbrel or a separate computer running the Cairn miner. If Beacon limits publishing, allow the miner’s public key from the Cairn log.
 
-Compose pins the multi-arch index digest (`linux/amd64` + `linux/arm64`) of the Beacon tag build:
+[![Cairn showing four completed levels and the next target](bitsperity-cairn/gallery/1.png)](bitsperity-cairn/gallery/1.png)
 
-```text
-ghcr.io/bitsperitybtc/beacon:<version>@sha256:<index digest>
-```
+[Orders and miners](bitsperity-cairn/gallery/2.png) · [Change a target](bitsperity-cairn/gallery/3.png)
 
-The current pin is in `bitsperity-beacon/docker-compose.yml`. To bump, follow the [release checklist](#release-checklist).
+### Horizon
 
-## Lunation
+Install Beacon first. Read the feed, open a job or review a delivery. Horizon also supports remote signers through Nostr Connect and `bunker://` links. Connect a Nostr Wallet Connect wallet only if you want to pay over Lightning. Check the recipients before sending. Funding goes to them even if a goal is missed.
 
-| | |
-|---|---|
-| Community app ID | `bitsperity-lunation` |
-| UI | `http://umbrel.local:8748` |
-| Source | [Bitsperitybtc/lunation](https://github.com/Bitsperitybtc/lunation) |
+[![Horizon feed with jobs and contributions](bitsperity-horizon/gallery/2.png)](bitsperity-horizon/gallery/2.png)
 
-Lunation is the Bitsperity planning server. It keeps one SQLite database under `${APP_DATA_DIR}/data` and serves the plan over HTTP. Sign-in is Nostr. Umbrel login is not put in front of the app: `PROXY_AUTH_WHITELIST` is `*` and only `/mcp-token` is blocked, so `/mcp-token` is the one path behind the Umbrel login. umbrelOS sets `APP_SEED`, and compose passes it through unchanged. `hooks/pre-start` creates `data/` with uid 1000, so a linter error about a missing `data/` directory in the package is harmless here.
+[Ideas](bitsperity-horizon/gallery/1.png) · [Jobs](bitsperity-horizon/gallery/3.png) · [Communities](bitsperity-horizon/gallery/4.png)
 
-Sign in via `http://umbrel.local:8748` or `http://<device hostname>:8748` (Tailscale MagicDNS). A raw IP is not an allowed origin.
+### Wave
 
-The source package lives in `apps/lunation/umbrel/bitsperity-lunation/` in `Bitsperitybtc/bitsperity`.
+Explore the globe and open the offline example. Choose Nostr relays for public issues. Compare the wording of two proposals and see which version each group supported. For proof of work, add Beacon and Cairn. Wave is an early preview. Public posts carry your key, and each key can cast a vote.
 
-### Image pin
+[![Wave’s globe and entry point for exploring local issues](bitsperity-wave/gallery/1.png)](bitsperity-wave/gallery/1.png)
 
-The private Lunation image is pinned by digest in `bitsperity-lunation/docker-compose.yml` for amd64 and arm64. Use **Update** on an authorized Umbrel.
+[Local discussion](bitsperity-wave/gallery/2.png) · [Agreed proposal](bitsperity-wave/gallery/3.png)
 
-## Forester
+## Private apps
 
-| | |
-|---|---|
-| Community app ID | `bitsperity-studio` |
-| UI | `http://umbrel.local:8750` (Umbrel login) |
-| MCP | `http://umbrel.local:8750/mcp` (no Umbrel login; off until a token is set) |
-| Source | [Bitsperitybtc/bitsperity](https://github.com/Bitsperitybtc/bitsperity) `apps/forester` |
+The following five entries are visible in the catalog for authorized installations. **Adding this store does not grant access to their images.** None of the six public apps needs a private app.
 
-Forester retains the original `bitsperity-studio` ID. Connect forests in Settings. The app keeps forest connections, agent permissions and access logs in its data directory.
+### Forester
 
-### Image pin
+[Monitor agents](bitsperity-studio/gallery/1.png), compare failed jobs and inspect handoffs. Opens with a sample bookshop. No additional app is required. Existing installations keep the `bitsperity-studio` ID.
 
-The private Forester image is pinned by digest in `bitsperity-studio/docker-compose.yml`. The source package lives in `apps/forester/umbrel/bitsperity-studio/`.
+### Lunation
 
-## Notus
+[Plan a project](bitsperity-lunation/gallery/1.png) and review questions from agents. No additional app is required. Owners can use Moonstone or a NIP-07 browser signer.
 
-| | |
-|---|---|
-| Community app ID | `bitsperity-notus` |
-| UI / API | `http://umbrel.local:8796`; other apps use `http://bitsperity-notus_web_1:8096` |
-| Source | [Bitsperitybtc/notus](https://github.com/Bitsperitybtc/notus) |
+### Notus
 
-Notus collects market news, prices and fundamentals into Postgres 16 and scores thesis relations with local llama.cpp models (d1, EmbeddingGemma-2). amd64 only. Secrets live in `${APP_DATA_DIR}/notus.env`; `hooks/pre-start` creates `db.env`, `relation.env` and the data directories (uid 1000) before compose starts.
+[Review a simulated portfolio](bitsperity-notus/gallery/2.png). Requires Moonstone for the supplied sign-in setup, an amd64 host, a prepared database and a dedicated Alpaca paper account. The paper order writer is enabled.
 
-A one-shot `restore` service restores `${APP_DATA_DIR}/restore/notus.dump` (sha256-checked) into an empty database, then opens the gate for `web`, which migrates and serves. Runbook: `docs/operations/umbrel-cutover.md` in the notus repo.
+### Spero
 
-The canonical copy is `umbrel/bitsperity-notus/` in `Bitsperitybtc/notus`. This folder has an identical copy, except `icon` and `submission` in `umbrel-app.yml`, plus `icon.png` from the brand assets.
+[Follow a weekly research decision](bitsperity-spero/gallery/1.png). Install Notus and Moonstone first. Agents sign their work through Moonstone. The dashboard is in German.
 
-### Image pin
+### Weaver
 
-The private Notus image and its public dependencies are pinned by digest in `bitsperity-notus/docker-compose.yml`.
+[Follow a change from planning to release](bitsperity-weaver/gallery/1.png). Install Lunation and Moonstone first. Agents need paired identities and access to the project. The console is in German.
 
-## Spero
+## Updates and support
 
-| | |
-|---|---|
-| Community app ID | `bitsperity-spero` |
-| UI | `http://umbrel.local:8787` (observe API, Umbrel login); the window is Studio |
-| Source | [Bitsperitybtc/bitsperity](https://github.com/Bitsperitybtc/bitsperity) `apps/spero` |
-| Depends on | `bitsperity-notus` |
+Refresh the store to see the latest listings. When a new app version is available, choose **Update** on the existing installation. Back up your data and read the release notes before a major upgrade.
 
-Spero is a paper-and-research trading desk forest on the Canopy runtime. It places no orders. The image holds the runtime and the forest, so the package copies nothing onto the Umbrel. The vault is the folder `data/vault` of the Notus app: Spero writes it and Notus shows it, so Notus must not sync that folder from git. The keys are App Settings: `NOTUS_INTERNAL_API_KEY`, the credential of the model driver, and `CANOPY_CONTROL_TOKEN`. Until they are set the runner stops, says which one is missing, and Docker starts it again.
+For help, [open a store issue](https://github.com/Bitsperitybtc/umbrel-community-app-store/issues). Include the app name, version and umbrelOS version. Keep keys, pairing links, credentials and personal information out of public reports.
 
-Two containers: `bitsperity-spero_runner_1` (control API on `8788`) and `bitsperity-spero_observe_1` (observe API on `8787`). Point Studio at both and give it the same `CANOPY_CONTROL_TOKEN`. Steer and notify are on; Nostr signs through the Moonstone app once the identities are paired in Studio (Identities). The vault push is off in this package.
-
-The canonical copy is `apps/spero/umbrel/bitsperity-spero/` in `Bitsperitybtc/bitsperity`. This folder is an identical copy.
-
-### Image pin
-
-The private Spero image is pinned by digest in `bitsperity-spero/docker-compose.yml`. Install Notus first.
-
-## Release checklist
-
-The same steps for every app. Order of apps: Beacon, then Moonstone, then Horizon and Lunation (Horizon depends on Beacon, and Moonstone's mailbox runs the Beacon image).
-
-1. **Tag.** Tag `vX.Y.Z` on the app repo's `main`. CHANGELOG and, in `umbrel-app.yml`, `version` and `releaseNotes` are already in the release PR. The tag must match `version`.
-2. **Image.** The repo's workflow builds the multi-arch image (`linux/amd64` + `linux/arm64`) from the tag.
-3. **Index digest.** Read the **index** digest of the tag without a login, and check that amd64 and arm64 are both listed (see [Check an image digest](#check-an-image-digest)). Note the digest.
-4. **Pin PR** in the app repo: compose on `image: ghcr.io/bitsperitybtc/<app>:X.Y.Z@sha256:<index digest>`.
-5. **Store PR** here: copy the package folder 1:1 from the app repo (`umbrel/bitsperity-<app>/`, for Moonstone `bitsperity-moonstone/`). `diff -r <app repo folder> bitsperity-<app>` must print nothing (only intentional differences may remain, for example `icon.png` or Notus's `icon` and `submission`; read the diff, do not hide it). Merge to `master`. This repo changes only by pull request.
-6. **Backup** the app's data if it has any: Horizon `mcp/` and the two JSON configs, Moonstone and Lunation `data/`, Beacon the relay database (`data/`, a strfry LMDB).
-7. **Update on the Umbrel through the UI** (refresh the community store, then **Update**; no reinstall, so the update path is tested). `version` must differ from the installed one, and the files listed under "How umbrelOS updates this app" are what changes.
-8. **Smoke test and logs.** Health is green, sign-in works, one core path works (Beacon: a client connects to `ws://<umbrel>:8749`, an event round-trips and survives a restart), `docker logs` is clean. Write the result into the release issue.
-
-A change to the pinned image needs steps 1 to 4 first. A listing-only change (text, icon, gallery) needs only a new `version` in the store copy and in the app repo.
-
-## Layout
-
-```text
-umbrel-app-store.yml          Store id + display name
-bitsperity-beacon/
-  umbrel-app.yml              Listing
-  docker-compose.yml          app_proxy + relay (strfry)
-  data/.gitkeep               Bind-mount source for the relay database
-  icon.png                    256×256 square PNG, no rounded corners (umbrelOS masks)
-bitsperity-horizon/
-  umbrel-app.yml              Listing
-  docker-compose.yml          app_proxy + web + mcp (same image)
-  hooks/pre-start             Refreshes the two JSON configs when they still hold an old default
-  relay-config.json           SPA relay config (served as a file)
-  signer-config.json          SPA signer config (Moonstone UI port)
-  icon.png                    512×512 square PNG, no rounded corners (umbrelOS masks)
-  gallery/1.png … 4.png       Store screenshots
-bitsperity-lunation/
-  umbrel-app.yml              Listing
-  docker-compose.yml          app_proxy + web image
-  hooks/pre-start             Creates data/ with uid 1000
-  icon.png                    512×512 square PNG, no rounded corners (umbrelOS masks)
-bitsperity-studio/
-  umbrel-app.yml              Listing
-  docker-compose.yml          app_proxy + Studio image (writes forests.yaml on start)
-  icon.png                    512×512 square PNG, no rounded corners (umbrelOS masks)
-bitsperity-moonstone/
-  umbrel-app.yml              Listing
-  docker-compose.yml          app_proxy + signer + mailbox relay (Beacon image)
-  icon.png                    512×512 square PNG, no rounded corners (umbrelOS masks)
-  gallery/                    Store screenshots
-bitsperity-spero/
-  umbrel-app.yml              Listing
-  docker-compose.yml          app_proxy + runner + observe (one image: Canopy runtime and the forest)
-  hooks/pre-start             Creates data/logs and the work folder data/workspaces/cash with uid 1000
-  icon.png                    512×512 square PNG, no rounded corners (umbrelOS masks)
-bitsperity-notus/
-  umbrel-app.yml              Listing
-  docker-compose.yml          app_proxy + postgres + restore + web + llama.cpp
-  hooks/                      pre-install, pre-start, restore.sh, row-counts.sql, fetch-models.sh
-  icon.png                    512×512 square PNG, no rounded corners (umbrelOS masks)
-```
-
-## License
-
-Packaging files are Apache-2.0 ([LICENSE](LICENSE)); icons and gallery images are CC BY-SA 4.0. Each app's code licence is in its source repository; the Beacon image (strfry) is GPL-3.0-only. Details in [NOTICE](NOTICE).
+[Package details](PACKAGES.md) · [Packaging license](LICENSE) · [Artwork and credits](NOTICE)
