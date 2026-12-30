@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-weaver
 category: developer
 name: Weaver
-version: "0.3.59"
+version: "0.3.60"
 tagline: Builds what you decide in Lunation
 description: >-
   Weaver is a forest of five agents on the Canopy runtime. The owner plans and
@@ -23,10 +23,12 @@ description: >-
   The agents sign through the Moonstone app; pair the five identities once, in
   the app's page (Einrichtung, Lunation) or in Forester (Identities). The app's page shows what Weaver does and steers
   nothing. Only the owners named in WEAVER_OWNERS get in; they sign in with
-  Moonstone. Forester, its own app, shows the forest too; its entry for Weaver
-  needs both tokens: observeToken and controlToken.
+  Moonstone. Forester, its own app, shows the forest too: connect Weaver in its
+  Settings, with the observe token for reading and the control token for steering.
 releaseNotes: >-
-  Weaver 0.3.59: the page Jetzt is calm: what needs you (Braucht dich) stands first and is the only lit thing, each agent is one row under a column head, each station of a pull request shows its word, every state carries the library's state mark, and CI holds the page to the design check. Nothing changes in what Weaver does. The update needs nothing from you.
+  Weaver 0.3.60, on Canopy 4.0.0: a fix Weaver builds is checked with every step of the report it fixes. The builder gets the steps of each observation the Work fixes, a build whose "How to check" leaves one out does not become a pull request, and the Evidence at the merge holds them all, so the report counts as fixed once the check works. Each step of "How to check" now stands on one line. The version also brings what was merged since 0.3.59, such as stopping the rest of a red CI run when its repair begins, and room for 4096 processes in the runner. The update needs nothing from you.
+
+  Earlier, in 0.3.59: the page Jetzt is calm: what needs you (Braucht dich) stands first and is the only lit thing, each agent is one row under a column head, each station of a pull request shows its word, every state carries the library's state mark, and CI holds the page to the design check. Nothing changes in what Weaver does. The update needs nothing from you.
 
   Earlier, in 0.3.58: the brand-catalogue accent of the web page, released again so it can be checked in the repository. Nothing changes in behaviour. The update needs nothing from you.
 
@@ -302,10 +304,10 @@ environment:
     note: "The token of claude setup-token: the Claude plan, which the models run on once the API has no credit left."
   - name: CANOPY_CONTROL_TOKEN
     services: [runner, web]
-    note: "Token of the control API. Choose one and give Forester the same value (controlToken of its forest entry); without it the runner does not start. The app's page sends one call with it: pairing an identity (Einrichtung, Lunation)."
+    note: "Token of the control API. Choose one and enter it in Forester's Settings as the key for steering; without it the runner does not start. The app's page sends one call with it: pairing an identity (Einrichtung, Lunation)."
   - name: CANOPY_OBSERVE_TOKEN
     services: [runner, observe, web]
-    note: "Token of the observe API, different from the control token. Choose one and give Forester the same value (observeToken of its forest entry). The observe service answers only to it, the runner reads what a Work cost with it, and the app's page reads Weaver with it; runner and observe do not start without it."
+    note: "Token of the observe API, different from the control token. Choose one and enter it in Forester's Settings as the key for reading. The observe service answers only to it, the runner reads what a Work cost with it, and the app's page reads Weaver with it; runner and observe do not start without it."
   - name: WEAVER_OWNERS
     services: [web]
     default: npub1r22hluhx79hymaa3g83lhd43d75lhuyh0pgt3v46vvv5vpsmtvusegap9v

@@ -26,9 +26,9 @@
 # with the one control call it sends, POST /v1/pair (it gets CANOPY_CONTROL_TOKEN for that). Beyond that it steers
 # nothing; it mounts the settings folder and can read every value saved there, so a token kept in the settings file
 # is not withheld from it. It writes WEAVER_AGENT_KEYS there from the identities it checked, for the runner's next start.
-# Forester is its own app (bitsperity-studio): it reads http://bitsperity-weaver_observe_1:8787 and controls
-# http://bitsperity-weaver_runner_1:8788. Its App Settings take both of Weaver's tokens: CANOPY_OBSERVE_TOKEN
-# and CANOPY_CONTROL_TOKEN, the same values as here.
+# Forester is its own app (bitsperity-studio): connect Weaver in its Settings, http://bitsperity-weaver_observe_1:8787
+# for reading with the value of CANOPY_OBSERVE_TOKEN and http://bitsperity-weaver_runner_1:8788 for steering with
+# the value of CANOPY_CONTROL_TOKEN.
 # Nostr signs through the Moonstone app; pair the five identities in Forester (Identities).
 version: "3.7"
 
@@ -41,8 +41,8 @@ services:
       PROXY_AUTH_WHITELIST: "*"
 
   runner:
-    # Multi-arch (linux/amd64 + linux/arm64) weaver:0.3.59, which runs on canopy:3.20.0. Tag only here; the community-store copy adds the digest.
-    image: ghcr.io/bitsperitybtc/weaver:0.3.59@sha256:c42bd773d0ff6e355b9ba017c272b7d562d1479095a580dd1ae8cc85d7f1d662
+    # Multi-arch (linux/amd64 + linux/arm64) weaver:0.3.60, which runs on canopy:4.0.0. Tag only here; the community-store copy adds the digest.
+    image: ghcr.io/bitsperitybtc/weaver:0.3.60@sha256:8908328ab0ce143eb8220fb5a24a0fc0974354f3c7c57596dd38bcca8ec5b237
     restart: unless-stopped
     stop_grace_period: 1m
     init: true
@@ -72,7 +72,7 @@ services:
     mem_limit: 6g
 
   observe:
-    image: ghcr.io/bitsperitybtc/weaver:0.3.59@sha256:c42bd773d0ff6e355b9ba017c272b7d562d1479095a580dd1ae8cc85d7f1d662
+    image: ghcr.io/bitsperitybtc/weaver:0.3.60@sha256:8908328ab0ce143eb8220fb5a24a0fc0974354f3c7c57596dd38bcca8ec5b237
     restart: unless-stopped
     init: true
     # observe-http on 0.0.0.0, for the web service and Forester in their own containers, after the settings file
@@ -93,7 +93,7 @@ services:
   web:
     # Weaver's web front end (apps/weaver-web), multi-arch like the runner's image and released with it:
     # the same tag as weaver above, always. Tag only here; the community-store copy adds the digest.
-    image: ghcr.io/bitsperitybtc/weaver-web:0.3.59@sha256:aa91e718e20b756bb630387b5e700f19f09d785d3961bac54f1926928b3c7d63
+    image: ghcr.io/bitsperitybtc/weaver-web:0.3.60@sha256:ca1a32b11cbf4159e085b08dafeb4d387396116827eb62418a12bedef21b6e05
     restart: unless-stopped
     init: true
     environment:
