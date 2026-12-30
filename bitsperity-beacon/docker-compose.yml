@@ -10,7 +10,7 @@ services:
 
   relay:
     # Multi-arch (linux/amd64 + linux/arm64). Tag only here; the community-store copy adds the digest.
-    image: ghcr.io/bitsperitybtc/beacon:0.5.1@sha256:0a90d76ce8af705ef71a988735a819ba2d590d8bd083aa7fa2b0255538f9eb8a
+    image: ghcr.io/bitsperitybtc/beacon:0.6.0@sha256:b7ed8dc07bed128a030d45341b6603503705dc2528e3fc1780bd4a52185f0b15
     user: "1000:1000"
     restart: on-failure
     stop_grace_period: 1m
@@ -27,5 +27,6 @@ services:
       - ${APP_DATA_DIR}/data:/app/strfry-db
     environment:
       RELAY_WRITE_PUBKEYS: ""
+      BEACON_OWNER: ""
       # The browser app on the same port. Unset (Moonstone's mailbox) means relay only.
       BEACON_UI: "on"

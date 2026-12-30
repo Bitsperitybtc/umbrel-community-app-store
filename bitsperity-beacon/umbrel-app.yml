@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-beacon
 category: social
 name: Beacon
-version: "0.5.1"
+version: "0.6.0"
 tagline: Run a Nostr relay and explore conversations
 description: >-
   Keep a copy of the Nostr events you care about on your Umbrel. Search for a
@@ -15,16 +15,26 @@ description: >-
   recommend Moonstone. You can also use a NIP-07 browser signer.
 
 
+  To save selected events automatically, set BEACON_OWNER to your npub and
+  choose which keys and relays to follow in Saving. Encrypted inbox copies
+  require the recipient’s approval.
+
+
   Anyone who can reach the relay can read and publish by default. To limit
   publishing, set RELAY_WRITE_PUBKEYS in App Settings. Reading stays open.
 releaseNotes: >-
-  Beacon 0.5.1 updates strfry to 1.1.4 and fixes a crash when reading deeply
-  nested JSON. Existing events stay on your relay. Sending an article with its
-  replies and quotes now includes notes that quote its address.
+  Beacon 0.6.0 keeps selected Nostr events at home while your browser is closed.
+  Set BEACON_OWNER to your npub in Umbrel and open Saving. Choose public keys,
+  event types and relays. Follow signed relay lists to pick up changes
+  automatically.
 
+  Save a reaction, bookmark or collection together with the original events it
+  references. Check the local copies and recover an entry from an earlier list
+  when you have enabled history.
 
-  Upgrading from 0.4? Set up your relay list again. Old canvas and search
-  links no longer open saved views.
+  Encrypted inbox copies require the recipient’s approval. They stay separate
+  from the public relay. Automatic saving starts off. Your public events and
+  existing relay settings stay in place.
 developer: Bitsperity
 website: https://github.com/Bitsperitybtc/umbrel-community-app-store#beacon
 dependencies: []
@@ -32,6 +42,7 @@ repo: https://github.com/Bitsperitybtc/umbrel-community-app-store
 support: https://github.com/Bitsperitybtc/umbrel-community-app-store/issues
 port: 8749
 gallery:
+  - https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-beacon/gallery/4.png
   - https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-beacon/gallery/1.png
   - https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-beacon/gallery/2.png
   - https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-beacon/gallery/3.png
@@ -42,6 +53,11 @@ icon: https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store
 submitter: Bitsperity
 submission: https://github.com/Bitsperitybtc/umbrel-community-app-store
 environment:
+  - name: BEACON_OWNER
+    services:
+      - relay
+    default: ""
+    note: "One public key (npub or hex) to manage automatic saving. Sign in with this key in Beacon. Leave empty to turn automatic saving off. Never enter a secret key."
   - name: RELAY_WRITE_PUBKEYS
     services:
       - relay
