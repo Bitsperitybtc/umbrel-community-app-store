@@ -3,43 +3,29 @@ id: bitsperity-moonstone
 category: social
 name: Moonstone
 version: "0.10.0"
-tagline: Manage your Nostr identities, private messages and app access
+tagline: Manage Nostr identities, sign requests and send messages
 description: >-
-  Keep your Nostr keys on your own node. Create or import an identity, share
-  its public key and approve the apps that can sign with it. Moonstone encrypts
-  keys at rest with NIP-49. Choose a passphrase or let the node unlock an
-  identity after a restart.
+  Create or import a Nostr identity on your Umbrel. Pair an app by QR code,
+  review what it wants to do and choose which requests it can sign. Keep
+  separate identities for personal use, projects and agents.
 
 
-  Edit your profile, manage who you follow and see followers found on your
-  relays. Publish read and write relays, choose an inbox and exchange encrypted
-  one-to-one text messages with people who have a NIP-17 inbox. Your follow
-  list and advertised relay addresses are public.
+  No other app is required. Pairing and signing work on their own. For
+  profiles and contacts, use Beacon or add your own relays under Relays. If
+  you skip Beacon, turn off the node defaults there.
 
 
-  The bundled Nostr Connect relay handles NIP-46 signing for paired apps.
-  The UI uses port 8740 behind Umbrel login. The mailbox is available at
-  wss://<host>:8740/mailbox or on port 8741 with NIP-46 access control.
-  Add a shared relay in Settings for clients outside your network.
-
-
-  Pairing and signing work with Moonstone alone. For profiles, contacts and
-  inbox discovery, use bitsperity Beacon or add identity relays under Relays.
-  Disable node defaults there if Beacon is unavailable.
+  Choose an inbox relay for encrypted private messages. Your follow list and
+  advertised relay addresses are public. Protect your keys with a passphrase
+  or let the node unlock them after a restart.
 releaseNotes: >-
-  Moonstone 0.10.0. A new keyring brings profiles, contacts, followers, private messages and relay settings together. Share a public key or pair an app by QR. New names stay local unless you choose to publish. Existing keys and approvals carry over. The bundled signing relay now runs directly from the Moonstone image. Set up a DM inbox under Relays to start messaging.
-  Earlier, in 0.9.16. Every page shows the running version.
-  Earlier, in 0.9.15: New icon and gallery on the Umbrel, new icons in the browser tab, image on Node 22.24.0; no change in how signing works.
-  Earlier, in 0.9.14: No change in behaviour; the README and the brand note are shorter.
-  Earlier, in 0.9.13: No change in behaviour; the package README keeps only the direction the package checks do not carry.
-  Earlier, in 0.9.12: No change to what you see or how it works; the architecture notes on data and relays are shorter and their rules are tests.
-  Earlier, in 0.9.11: No change in behaviour; the package README, the agent identities note, the interop note and the vision text keep only their reasons.
-  Earlier, in 0.9.10: The profile editor says "Nostr Connect relay" like the rest of the app.
-  Earlier, in 0.9.9: Documentation trimmed and new tests, no change in behaviour.
-  Earlier, in 0.9.8: No change to what you see or how it works; the signer notes keep only their reasons. Your keys stay on this node.
-  Earlier, in 0.9.7: No change to what you see; the architecture notes are shorter and their rules are tests.
-  Earlier, in 0.9.6: No change to what you see; the licence notices list the packages the image carries.
-  Earlier, in 0.9.5: No change in behaviour; the README names the build step before the e2e.
+  Moonstone 0.10.0 brings profiles, contacts, private messages and relays into
+  the keyring. Pair apps by QR code and share an identity’s public key.
+  Existing keys and approvals carry over.
+
+
+  The signing relay is now part of Moonstone. Set up an inbox under Relays to
+  start messaging.
 developer: Bitsperity
 website: https://github.com/bitsperity-oss/moonstone
 dependencies: []

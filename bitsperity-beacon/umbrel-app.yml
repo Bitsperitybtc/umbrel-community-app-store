@@ -3,48 +3,33 @@ id: bitsperity-beacon
 category: social
 name: Beacon
 version: "0.5.1"
-tagline: Your own Nostr relay, a steady light at home
+tagline: Run a Nostr relay and explore conversations
 description: >-
-  bitsperity Beacon is the Nostr relay on your own node, with an app to see
-  and move what is on your relays. Horizon, Moonstone and Lunation publish to
-  it and read from it, and any Nostr client on your network can too. It keeps
-  every addressable event (jobs, offers, profiles, lists), honours deletes,
-  and runs on amd64 and arm64. Built on strfry.
+  Keep a copy of the Nostr events you care about on your Umbrel. Search for a
+  profile, follow a conversation across relays and arrange related posts on a
+  canvas. Download signed events or send them to another relay.
 
-  Explore opens with the newest events on your Beacon. Look up an event
-  or a profile, or query several relays at once. Open Relays to see what
-  each holds. Choose events to put on a canvas, follow their links and watch
-  new replies arrive. Zoom out to see groups, tidy up or undo a change,
-  then save your canvas or share it by link. Send, download or import
-  signed events. Sign in to delete your own.
 
-  Other apps on this Umbrel reach it at ws://bitsperity-beacon_relay_1:7777.
-  Clients on your network use ws://umbrel.local:8749. Anyone can write by
-  default; list your keys under RELAY_WRITE_PUBKEYS to accept only your own
-  events (signed in with one of them, you can still store others' events).
-  Anyone can read.
+  No other app is required. Connect a Nostr client at ws://umbrel.local:8749
+  using your Umbrel’s hostname. For actions that need a signature, we
+  recommend Moonstone. You can also use a NIP-07 browser signer.
+
+
+  Anyone who can reach the relay can read and publish by default. To limit
+  publishing, set RELAY_WRITE_PUBKEYS in App Settings. Reading stays open.
 releaseNotes: >-
-  Beacon 0.5.1 updates the relay to strfry 1.1.4. This fixes a crash when
-  reading deeply nested JSON. Your stored events stay on your relay.
+  Beacon 0.5.1 updates strfry to 1.1.4 and fixes a crash when reading deeply
+  nested JSON. Existing events stay on your relay. Sending an article with its
+  replies and quotes now includes notes that quote its address.
 
-  When you send an article with its replies and quotes, notes that quote
-  its address go with it. New replies keep their “New” label when you
-  visit Relays and come back.
 
-  Changes since 0.4. If you set up a relay
-  list in Beacon 0.4, set it up again after updating. Old canvas and search
-  links no longer open their saved views.
-
-  Explore opens with your relay’s newest events. In Relays, pick an author
-  or a kind to see those events in Explore. Your selection follows you
-  between pages. On the canvas, follow links, watch new replies arrive
-  and zoom out to see groups. Tidy up the layout or undo up to 20 steps.
-  Use the keyboard to read an event or inspect its raw JSON.
+  Upgrading from 0.4? Set up your relay list again. Old canvas and search
+  links no longer open saved views.
 developer: Bitsperity
-website: https://github.com/Bitsperitybtc/beacon
+website: https://github.com/Bitsperitybtc/umbrel-community-app-store#beacon
 dependencies: []
-repo: https://github.com/Bitsperitybtc/beacon
-support: https://github.com/Bitsperitybtc/beacon/issues
+repo: https://github.com/Bitsperitybtc/umbrel-community-app-store
+support: https://github.com/Bitsperitybtc/umbrel-community-app-store/issues
 port: 8749
 gallery:
   - https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-beacon/gallery/1.png

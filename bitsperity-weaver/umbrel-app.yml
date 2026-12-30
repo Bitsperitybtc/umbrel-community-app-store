@@ -3,294 +3,37 @@ id: bitsperity-weaver
 category: developer
 name: Weaver
 version: "0.3.61"
-tagline: Builds what you decide in Lunation
+tagline: Private · Turn project decisions into reviewed changes
 description: >-
-  Weaver is a forest of five agents on the Canopy runtime. The owner plans and
-  decides in Lunation; Weaver derives the work below those decisions, builds it,
-  has it checked by an agent that did not write it, merges it, updates the app
-  and checks it live. It asks the owner only in Lunation, at
-  http://bitsperity-lunation_web_1:8080.
+  Private app. Installation and updates require access to private GitHub
+  container images.
 
 
-  The keys are App Settings: the API key and the plan token the models run on, the control
-  and the observe token, each agent's own Lunation token, the ids of the GitHub
-  App Weaver pushes as, and the address and token of this Umbrel's MCP server,
-  and the GitHub App's private key. The keys of the five agents are no App
-  Setting: the page Einrichtung (step Lunation) works them out from the identities
-  it checked. Until every value is set the runner stops and says which one is missing.
+  Follow a decision from Lunation to a GitHub pull request. Separate agents
+  plan, build and check changes. The owner can review progress and see which
+  questions still need an answer. The console is in German.
 
 
-  The agents sign through the Moonstone app; pair the five identities once, in
-  the app's page (Einrichtung, Lunation) or in Forester (Identities). The app's page shows what Weaver does and steers
-  nothing. Only the owners named in WEAVER_OWNERS get in; they sign in with
-  Moonstone. Forester, its own app, shows the forest too: connect Weaver in its
-  Settings, with the observe token for reading and the control token for steering.
+  Install Lunation and Moonstone first. Agents sign through Moonstone. Owners
+  can also sign in with a NIP-07 browser signer. Configure model access, a
+  GitHub App, agent tokens and the Umbrel MCP server. Forester is optional for
+  monitoring.
 releaseNotes: >-
-  Weaver 0.3.61: between the build and the merge, no step of the report a fix is checked with gets lost unseen. When a repair rewrites the description of a pull request and leaves out such a step, or Lunation cannot be read, the old description stays, and the rest of the repair goes on. When a step is missing in the Evidence that closes the Work all the same, a comment at the Work names the observation and each missing step. The update needs nothing from you.
-
-  Earlier, in 0.3.60, on Canopy 4.0.0: a fix Weaver builds is checked with every step of the report it fixes. The builder gets the steps of each observation the Work fixes, a build whose "How to check" leaves one out does not become a pull request, and the Evidence at the merge holds them all, so the report counts as fixed once the check works. Each step of "How to check" now stands on one line. The version also brings what was merged since 0.3.59, such as stopping the rest of a red CI run when its repair begins, and room for 4096 processes in the runner. The update needs nothing from you.
-
-  Earlier, in 0.3.59: the page Jetzt is calm: what needs you (Braucht dich) stands first and is the only lit thing, each agent is one row under a column head, each station of a pull request shows its word, every state carries the library's state mark, and CI holds the page to the design check. Nothing changes in what Weaver does. The update needs nothing from you.
-
-  Earlier, in 0.3.58: the brand-catalogue accent of the web page, released again so it can be checked in the repository. Nothing changes in behaviour. The update needs nothing from you.
-
-  Earlier, in 0.3.57: the top bar of the app's page now shows, as in every bitsperity app, a switch between light and dark (your choice is kept), the identity menu with Abmelden as its last entry, and "Weaver antwortet nicht" on every page when Weaver does not answer. The update needs nothing from you.
-
-  Earlier, in 0.3.56: the web page's accent is Weaver's colour from the brand catalogue, in light and dark. The update needs nothing from you.
-
-  Earlier, in 0.3.55, on Canopy 3.20.0: Weaver now records in Lunation what it did on a pull request that has no Work: a push of `npm run deps:sync` by the fixer (which files, which commit, no model call) and the merge of such a pull request with the authors of its commits, both at the decision all pull requests are examined under. The update needs nothing from you.
-
-  Earlier, in 0.3.54: Weaver's own notes now say where it is checked live: on the build laptop, not on the Umbrel, so a check of a Weaver change is followed in the repository and in Lunation. The update needs nothing from you.
-
-  Earlier, in 0.3.53, on Canopy 3.20.0: an observation whose steps the checker cannot run is answered in Lunation with `cannot` and the checker's
-  note, and is not tried again every day: it gets a new job only when Lunation offers it again after a change. The update
-  needs nothing from you.
-
-  Earlier, in 0.3.52, on Canopy 3.20.0: on a Dependabot branch the fixer brings the standalone lockfiles in line with `npm run deps:sync`
-  before it repairs anything, by script and without a model call, and pushes the result as a commit of its own, so a group
-  update no longer waits for a person to fix a stale lockfile. Nothing changes for you; the App Settings are the same.
-
-  Earlier, in 0.3.51, on Canopy 3.20.0: Weaver no longer keeps its own copies of what Canopy now does for every forest that writes code. Canopy makes the clone in each job's workspace and runs the clone's set-up, the weekly look at main and the monthly count as the model user, so Weaver's own code for cloning and for running things as that user is gone. Which build, which check and which merge is under way is a lock of Canopy's (`building`, `checking`, `landing`), freed by Canopy when its job ends or is cancelled. And a job that an update of Weaver finds in the middle of its work keeps what it was started with and the events it took, instead of starting over or waiting for an event that came before, so an update at any time goes on where the job was. The page Jetzt shows what waits for a lock from Canopy's facts. The update needs nothing from you.
-
-  Earlier, in 0.3.50: the planner's skills now place a reproduced observation by any row of lunation-change (a fix, a new requirement, a changed decision, technical debt, or a cause outside) and write the new requirement a chosen fix needs before its Work. The update needs nothing from you.
-
-  Earlier, in 0.3.49: the checker reproduces an observation where its steps run. One that says `on: repository` is followed in a
-  fresh clone at the reported commit, set up like the builder's; one that says `on: live` stays on the live system; one
-  that says nothing is placed once (a URL is live, a commit is the repository). A test that fails only at times is
-  confirmed by two independent sightings or by ten runs, and ten green runs wait for the next sighting. The update needs
-  nothing from you.
-
-  Weaver 0.3.48: a test that fails at times without a change is reported in Lunation as a finding of the repository
-  (on: repository) at its commit, and its first step is the command that runs it, so the checker can reproduce it in a
-  fresh clone. The update needs nothing from you.
-
-  Weaver 0.3.47: released so that what the park of a pull request writes can be checked on the live system. The question about a parked pull request is archived with one sentence: "Pull request #N is back in the row: someone else pushed <sha12> to it.", "Pull request #N is back in the row: the label weaver:parked was taken off.", "Pull request #N was merged." or "Pull request #N was closed without a merge."; a pull request that is parked again has one open question, archived with "Replaced by the question <id> of the new park of pull request #N." No sentence says "without your answer", since the owner may have answered "Leave it". Nothing to do on the update.
-
-  Earlier, in 0.3.46, on Canopy 3.19.3: the proof that repairs no longer get anywhere, the comparison of a red check with main and the set-up of
-  a clone once per lockfile are now Canopy's coding pack's (`coding.stuck`, the skill `coding.red-check`), no longer
-  Weaver's own scripts. Nothing changes for you; the App Settings are the same.
-
-  Earlier, in 0.3.45, on Canopy 3.18.0: Weaver builds a Work only within one part of the repository, as you divided it into
-  views in Lunation. When the plan of a Work reaches into more than one view, the builder opens no branch and no pull
-  request, counts no attempt and asks nobody: it gives the Work back and wakes the planner, which writes one Work per
-  view under the same design, the one that uses the other after it. A Work an agent wrote is archived; one you wrote
-  stays as it is, with an objection below it. Areas without views are built as before. The update needs nothing from you.
-
-  Weaver 0.3.44, on Canopy 3.18.0: Weaver's README now keeps only the owner's decisions, the environment, the limits that hold from outside and the steps to run it, and its research notes keep only what no check carries; the text it keeps about its own code no longer grows. Nothing changes in how Weaver works. The update needs nothing from you.
-
-  Earlier, in 0.3.43: no change to what Weaver does; the build and repair prompts name only the field the model sets for each rule the code enforces, and each app's README says what its E2E suite needs. The update needs nothing from you.
-
-  Earlier, in 0.3.42: what the model's processes see is one allowlist (`MODEL_ENV`), no longer a list of forbidden names in one
-  script and a list of allowed ones in another. A setting, `WEAVER_MODEL_USER`, which the image sets to `model`, says
-  that the model has a user of its own; no script looks for `/home/model`, `/state` or an owner any more. Nothing to do
-  on the update.
-
-  Weaver 0.3.41, on Canopy 3.18.0: the page Jetzt shows for each agent its last tick and its next scheduled run, worked
-  out from the schedules in canopy.yaml, and marks an agent that is more than two beats late. Each waiting job and pull
-  request says why in one sentence, on Jetzt and on its way: its place in the row, that it waits for CI, that it is
-  being merged, which release it waits for, or which lock holds it back. A call that went on with the subscription says
-  so. The update needs nothing from you.
-
-  Weaver 0.3.40: the page Jetzt shows which Weaver runs, as "<version> · <commit>", and how many commits main is ahead
-  under apps/weaver/, with "ausrollen" when there are any. The image now writes its version and commit into the forest
-  (version.json); an image built without them shows "Version unbekannt". Nothing to do on the update.
-
-  Weaver 0.3.39: the checker that counts the green CI jobs at the head commit as the apps' checks (a red job is a finding,
-  ranked by red-check.mjs; it runs itself only the plan's commands, the new tests and the page), released again so it can
-  be checked. Nothing changes in behaviour. The update needs nothing from you.
-
-  Weaver 0.3.38: a build or a check that was cancelled no longer holds Weaver up. At its next look Weaver finds the lock
-  of a job Canopy shows as cancelled, lets it go, gives the Work back in Lunation without counting a failed attempt (a
-  build), asks the check again (a check) and records the fact weaver.cancelled. The update needs nothing from you.
-
-  Weaver 0.3.37: with Lunation 2.51.0, an observation says where its steps run (`on`: live or repository). Weaver's flaky-test
-  and baseline reports now send `on: repository`, and its reproductions send `on: live` for a report that does not say it.
-  Nothing to do on the update.
-
-  Weaver 0.3.36: where a pull request stands, why its CI job failed and whether to run it again once per commit are now
-  read by Canopy's coding pack (`coding.pr_state`, `coding.failed_jobs`, `coding.rerun_jobs`), no longer by Weaver's
-  own scripts. Nothing changes for you; the App Settings are the same.
-
-  Weaver 0.3.35: the question to the owner about a parked pull request is archived, with a sentence why, once the pull
-  request is back in the row without an answer (pushed to, label taken off), merged or closed. A pull request that is
-  parked again has one open question: the new one replaces the old. Nothing to do on the update.
-
-  Weaver 0.3.34, on Canopy 3.18.0: Weaver takes two tasks from outside, handed to the fixer alone. "unpark" takes the
-  label weaver:parked off a pull request and "rerun-ci" starts the red jobs of the pull request at turn again; each
-  is refused with its reason when the pull request is not parked or not at turn, and the facts pr.unparked and
-  pr.ci_rerun say who handed it in. Nothing changes until someone hands one in. The update needs nothing from you.
-
-  Weaver 0.3.33: the builder and the checker say why a job waits, as a fact of their own, `weaver.lock_waiting`. A look that
-  starts nothing because a Work holds the `building` lock says which Work holds it, and a check that waits for its turn
-  at `checking` says which check holds it. Only a change is said, and `none` when the lock is gone. Nothing to do on the
-  update.
-
-  Weaver 0.3.32: Weaver now says why a pull request waits, as facts of its own. The fixer says where a pull request stands
-  in the row and which check runs are not through yet; the merger says that it is about to merge it and which release it
-  waits for after the merge, since when. Each is said once, when it changes. Nothing in Weaver reads them back yet. The
-  update needs nothing from you.
-
-  Weaver 0.3.31: Weaver reaches GitHub with the client code of Canopy's coding pack, the same code its web front end now
-  reads GitHub with: the App's key, the installation token, the git credential helper and the rules for sending a
-  request again (a read after no answer, a write only when it never connected, an answer never). Nothing changes for
-  you; the App Settings are the same.
-
-  Weaver 0.3.30: the update of a Dependabot pull request that is behind main with GitHub's update of the branch (0.3.23), released
-  again so it can be checked on the live system. Nothing changes in behaviour. Nothing to do on the update.
-
-  Weaver 0.3.29: the live check is handed the checks the checker filed (the newest twenty, with the files each covered and
-  what it ran), so a step about what the checker ran on a pull request can be read without GitHub. It waits when no
-  filed check fits yet. The update needs nothing from you.
-
-  Weaver 0.3.28, on Canopy 3.17.0: the model's program and every step of its workspace (the clone and its checkout, the
-  copy of the skills, the removal) run as the one user `model`, named once in `canopy.yaml` (`workspace.run_as`) instead of
-  in ten places. The image's sudo rule lets `node` run anything as `model` and nothing as another user. Claude Code's
-  sessions now live under `/work/.home`, on the work volume. Nothing to do on the update.
-
-  Weaver 0.3.27, on Canopy 3.16.0: Canopy itself reads the settings file (only the names the forest lists, again when the
-  file changes) and writes the GitHub App's key to a file only its user reads, which Weaver's start script did by hand.
-  The update needs nothing from you. Names the forest never read (WEAVER_OWNERS, WEAVER_BIND) are no longer passed to the
-  runner from the settings file.
-
-  Weaver 0.3.26, on Canopy 3.15.0: the schemas of the forest keep each part they share once (`schemas/shared.json`), and
-  the scripts keep `short()`, the report of an observation and `run` once. Nothing changes in what Weaver does. Nothing
-  to do on the update.
-
-  Weaver 0.3.25: a check that did not finish is a wait, not a verdict. When the checker could not finish a check in its
-  time and found nothing else, the pull request is no longer parked: the check is asked again. A repair that has nothing
-  to commit, after a check whose every change was kept, sends the pull request back to the checker once at the same head
-  instead of parking it. The update needs nothing from you.
-
-  Weaver 0.3.24: the checker is told which jobs GitHub Actions ran at the commit it checks, and with what result, by a
-  script and not by the model. A green job counts as that app's check having run, a red one is a finding ranked by its
-  class, and the checker itself runs only what CI does not show: the commands of the plan and of the "Done when", the
-  changed and new tests, the new test on the commit the pull request starts from, and the page. The update needs nothing
-  from you.
-
-  Weaver 0.3.23: a pull request of Dependabot that is behind main is brought up to date by GitHub's update of the branch,
-  like every other. Weaver no longer asks Dependabot to rebase it, which Dependabot refuses from the App, so the row no
-  longer stands still on it. Nothing to do on the update.
-
-  Weaver 0.3.22: Weaver's three outside clients (GitHub, Lunation, the Umbrel) share one set of rules: every try has a
-  time limit of 60 s, a read that got no answer is sent once more, and a write only when its connection was never made,
-  so a comment or a merge is never done twice. Canopy's HTTP capability follows the same rules and can take a token
-  from a command. Nothing to do on the update.
-
-  Weaver 0.3.21: Weaver no longer reads its own sentences. A park for a major version bump of Dependabot is told by a field
-  (why major) instead of by the words of its reason, a Work whose check failed is read up to the link field of its line
-  instead of up to Lunation's instruction to the agent, and the two Lunation decisions Weaver's questions follow from are
-  the App Settings WEAVER_PR_DECISION and WEAVER_STALL_DECISION instead of ids in the code. The update needs nothing from
-  you: the defaults are the ids that stood in the code.
-
-  Weaver 0.3.20: asking the checker, the minute-by-minute wait and a pull request with or without its Work each stand once
-  as a subtree of the forest (trees/ask.xml, poll.xml, pr.xml), where the fixer and the merger had built them each by hand.
-  Weaver's behaviour is unchanged. Nothing to do on the update.
-
-  Weaver 0.3.19: the merger waits for the run that replaces a CI run cancelled a moment ago, as the fixer does, instead of
-  counting the cancel as red. Nothing to do on the update.
-
-  Weaver 0.3.18: one function (scripts/red-check.mjs) says for every red check whether it is the pull request's own, main's,
-  the environment's or a flaky test, and a table says what follows. Nothing changes in behaviour. Nothing to do on the update.
-
-  Weaver 0.3.17: what Weaver cost stays readable after Canopy drops its events. Every day at 00:20 UTC the planner files, for the
-  day before, one line per agent (cost, calls, calls without a price) in the new ledger costs, which adds up to Canopy's
-  /v2/cost?by=day for that day. Nothing to do on the update.
-
-  Weaver 0.3.16: the builder puts a rule or convention a Work needs into the repository as a test, lint rule or type, not as a
-  paragraph of text about the code, and the checker answers a new paragraph of that kind with changes wanted, naming the
-  check that should carry it. Nothing to do on the update.
-
-  Weaver 0.3.15, on Canopy 3.14.0: Canopy records a tick only when it changed, and its read API answers every read the
-  web polls in milliseconds, also on a long run. The web reads where each running job stands from what Canopy keeps per
-  instance. Nothing to do on the update.
-
-  Weaver 0.3.14: the pages of the web front end show what they hold at once and refresh it in the background, so a
-  switch between pages no longer waits for GitHub, Lunation or Canopy. A page no longer asks Canopy for /v2/now or for a
-  job's correlation: what an agent did last and what woke a running job come from the stream the server follows.
-
-  Weaver 0.3.12: the planner places a reproduced observation like any other input, by any row of `lunation-change`: a fix
-  design or fix question, but also a new requirement, a changed decision or technical debt (a flaky test is a Work, not
-  a question). Everything it writes follows from the observation. Nothing to do on the update.
-
-  Weaver 0.3.11: a merge whose version a conflict moved keeps its "How to check" on that version: the fixer moves every place
-  that names the old one with it.
-
-  Weaver 0.3.10, on Canopy 3.13.1: the same bounded reads at start and per tick as 0.3.2, released again so they can
-  be checked on the live system. Nothing changes in behaviour. Nothing to do on the update.
-
-  Weaver 0.3.9: after each release of an Area the merger has every Work that waited there (waiting:<Area>) checked on the
-  live system, one check for each with a key of its own (live:<pr>:<merge>:<work>), whoever's pull request brought the
-  release, a pull request without a Work (Dependabot's, the owner's) included; the list is empty afterwards. A check that
-  fails goes the way of every failed check.
-
-  Weaver 0.3.8: on the page Einrichtung, "GitHub-App anlegen" creates the GitHub App from a template in one click: GitHub
-  shows the App with exactly Weaver's rights, you confirm there, and the App's number and key are saved without you copying
-  anything. A second step, "Auf dem Repo installieren", leads to GitHub and saves the installation. Each step must be finished
-  within an hour. "Erneut prüfen" then turns GitHub green. Entering an existing App by hand works as before.
-
-  Weaver 0.3.7, on Canopy 3.13.0: the files of a clone belong to the model's user. Weaver and Canopy clone without a
-  working tree and check it out as `model`, so `npm ci` in a clone no longer stops with EPERM; a script the model
-  runs no longer starts git or npm through sudo a second time.
-
-  Weaver 0.3.6: the repository Weaver keeps is a setting of the installation, WEAVER_REPO (owner/repository), which
-  the App Settings and the settings file in Weaver's data folder can change; it is no longer fixed in the image. The
-  update keeps it at Bitsperitybtc/bitsperity. Without it the runner does not start and says so.
-
-  Weaver 0.3.5: the page Einrichtung has the step Lunation. For the planner, builder, checker, merger, tester and the reader
-  it has one row each: a link that opens Lunation where the agent is added and gets its token, a field for the token, the
-  link to approve the pairing in Moonstone for an identity that is not paired yet (the button "Paaren"; before, only
-  `canopy pair` in a terminal gave it), and the result: signed in as which identity, paired or not, and that the reader's
-  token cannot write. WEAVER_AGENT_KEYS is no App Setting any more: "Speichern und prüfen" writes it from the checked
-  identities. The runner starts without it, so that "Paaren" can reach it on a fresh install; after the update, open
-  Einrichtung, Lunation once and press "Speichern und prüfen" so that the look at Lunation has the keys. The tokens and the control token you set as App Settings now also reach the app's page.
-
-  Weaver 0.3.4: when the settings file in the data folder (weaver.env) changes, the runner and the observe service
-  end by themselves within ten seconds and Docker starts them again with the new values; a running job is taken up
-  from Canopy's journal, and the app's page says "Weaver startet neu" meanwhile. No hand restart after a change.
-
-  Weaver 0.3.3: a merge whose build named a release no longer waits 45 minutes for the Umbrel to say one. The pull request is
-  merged, its Work is closed with the line "waits for the next release", and it is noted under waiting:<Area> until the next
-  release of its Area; nothing is updated or checked for it at the merge, in the repository neither.
-
-  Weaver 0.3.2, on Canopy 3.12.0: the runner is back at work within seconds of a restart however long its history.
-  What it reads at its start (the events a wait has still to take up, the spend of its budgets, the tasks still
-  open) is only what it needs, through the store's indexes. Nothing to do on the update.
-
-  Weaver 0.3.1: the page Einrichtung takes the GitHub settings (the App's id, installation and key): "Speichern und prüfen"
-  saves them to the settings file in Weaver's data folder, which only Weaver's user reads, and then checks them against
-  GitHub. No answer of the page ever holds a value; a setting from the App Settings or the env file shows as
-  "von außen gesetzt" and has no field. Every change is logged with its time and name. The runner reads the file at its next start.
-
-  Weaver 0.3.0, on Canopy 3.11.0: the model runs as its own user. Claude Code starts as `model`, which cannot read the
-  GitHub App's key, the runner's environment or its state; it works in its clone under /work through a shared group,
-  and everything that acts as the App stays with Weaver's own scripts. Sessions of the model are kept in the
-  container, so an update starts a conversation again.
-
-  Weaver 0.2.0, on Canopy 3.10.0: the event store keeps its facts in typed columns with an index for every
-  reader (store version 3). Weaver migrates its store by itself at its first start on this version, keeping every
-  sequence number, so the update can take a while on a long history and the runner is back when it is done; the
-  old file stays beside it as events.sqlite.v2 (going back to it is safe only before the first new write, and
-  Forester needs 3.10.0 to show the new store). Delete events.sqlite.v2 when you no longer need it. Tick facts
-  older than two days are not carried over.
-
-  Weaver 0.1.2: the checker first says whether a pull request as a whole is worth merging. A no parks it with the
-  reason not-worth and the checker's comment, with no repair, and Weaver closes no pull request itself any more.
-  A Dependabot pull request that bumps a dependency to a new major version waits for the owner.
-
-  Weaver 0.1.1: before the planner asks how to fix a reproduced observation, or files a Work of its own accord, it judges whether that is worth doing. An intended observation gets the recommended answer "Leave as is, it is intended" with the reason; a Work not worth doing is not filed. Weaver 0.1.0 was the first package: the planner plans, the builder builds, the checker checks, the fixer brings
-  each pull request to a merge, and the merger merges, on Canopy 3.8.5. What Weaver does in which Area is
-  .weaver.json in the repository it keeps. Run one Weaver per repository: do not start this one while another
-  Weaver (such as one on a laptop) works on the same repository.
+  Weaver 0.3.61 keeps the previous pull request description if a revision
+  drops a verification step or Lunation is unavailable. If evidence is
+  incomplete, a comment identifies the missing steps. No setup changes are
+  needed.
 developer: Bitsperity
-website: https://github.com/Bitsperitybtc/bitsperity
+website: https://github.com/Bitsperitybtc/umbrel-community-app-store#weaver
 dependencies:
   - bitsperity-lunation
   - bitsperity-moonstone
-repo: https://github.com/Bitsperitybtc/bitsperity
-support: https://github.com/Bitsperitybtc/bitsperity/issues
+repo: https://github.com/Bitsperitybtc/umbrel-community-app-store
+support: https://github.com/Bitsperitybtc/umbrel-community-app-store/issues
 # The web front end (service web). Check the host port is free on the Umbrel before install.
 port: 8786
-gallery: []
+gallery:
+  - https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-weaver/gallery/1.png
 path: ""
 defaultUsername: ""
 defaultPassword: ""
@@ -306,7 +49,7 @@ environment:
     note: "The token of claude setup-token: the Claude plan, which the models run on once the API has no credit left."
   - name: CANOPY_CONTROL_TOKEN
     services: [runner, web]
-    note: "Token of the control API. Choose one and enter it in Forester's Settings as the key for steering; without it the runner does not start. The app's page sends one call with it: pairing an identity (Einrichtung, Lunation)."
+    note: "Token of the control API. Choose one and enter it in Forester's Settings as the key for steering; without it the runner does not start. The app's page sends one call with it: pairing an identity (Setup, Lunation)."
   - name: CANOPY_OBSERVE_TOKEN
     services: [runner, observe, web]
     note: "Token of the observe API, different from the control token. Choose one and enter it in Forester's Settings as the key for reading. The observe service answers only to it, the runner reads what a Work cost with it, and the app's page reads Weaver with it; runner and observe do not start without it."

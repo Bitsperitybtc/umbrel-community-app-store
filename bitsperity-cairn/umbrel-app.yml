@@ -3,48 +3,39 @@ id: bitsperity-cairn
 category: social
 name: Cairn
 version: "0.3.0"
-tagline: Your graphics card lifts what you care about on Nostr
+tagline: Add proof of work to Nostr posts and profiles
 description: >-
-  A level is work that people put behind a Nostr event: a note, an idea, a
-  profile. Every step rests on the one below it, like the stones of a cairn,
-  and everybody can check it.
+  Paste a Nostr link, choose a target level and watch each completed level add
+  a stone to your cairn. Your miner keeps working when you close the page.
+  Other miners can contribute, and anyone can verify the result.
 
 
-  Open an event in Cairn by its Nostr link, choose a level and approve the
-  order in Moonstone. The graphics unit at home does the work, also while your
-  phone is off. Several miners and several people can raise the same event
-  together, and one small event proves the whole level.
+  Install Beacon first. We recommend Moonstone for signing orders. You can
+  also use a NIP-07 browser signer. Mining needs a compatible GPU on your
+  Umbrel or a separate computer running the Cairn miner.
 
 
-  The graphics unit of an Umbrel is small. Another computer with a stronger
-  card can run the same miner: it shows up in Cairn beside this one.
-
-
-  Before the first order, write your npub into the app settings. In Cairn you
-  then say who else may give orders, the hours, the share of the time it works
-  and the highest level.
-
-
-  Cairn needs the Beacon app, and Moonstone to sign in. The miner reports to
-  Beacon, and the page listens there. If your Beacon accepts only the keys
-  listed under RELAY_WRITE_PUBKEYS, add the miner's key to them too: Cairn's log
-  names it.
+  Set CAIRN_OWNER to your public Nostr key (npub) in App Settings before your
+  first order. If Beacon restricts publishing, add the miner’s public key from
+  the Cairn log to RELAY_WRITE_PUBKEYS.
 releaseNotes: >-
-  Cairn 0.3.0 shows every level as a stone: what you raise stands as cairns on
-  still water, the work of your miners is light, and each stone says who found it.
-  You see your orders and miners beside it all the time, raise something of
-  your own without a link, check a proof yourself, and hold the scene still
-  when you like. After the update, write your npub into CAIRN_OWNER in the app
-  settings: until then the miner works for nobody. The hours, the share, the
-  limits and the other people you now set in Cairn, at the miner.
+  Cairn 0.3.0 shows each level as a stone, with the miner that found it. View
+  orders and miners together, verify proofs or pause the animation.
+
+
+  After updating, set CAIRN_OWNER in App Settings. The miner stays idle until
+  you do. Set working hours, limits and additional users in Cairn.
 developer: Bitsperity
-website: https://github.com/Bitsperitybtc/bitsperity
+website: https://github.com/Bitsperitybtc/umbrel-community-app-store#cairn
 dependencies:
   - bitsperity-beacon
-repo: https://github.com/Bitsperitybtc/bitsperity
-support: https://github.com/Bitsperitybtc/bitsperity/issues
+repo: https://github.com/Bitsperitybtc/umbrel-community-app-store
+support: https://github.com/Bitsperitybtc/umbrel-community-app-store/issues
 port: 8753
-gallery: []
+gallery:
+  - https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-cairn/gallery/1.png
+  - https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-cairn/gallery/2.png
+  - https://raw.githubusercontent.com/Bitsperitybtc/umbrel-community-app-store/master/bitsperity-cairn/gallery/3.png
 path: ""
 defaultUsername: ""
 defaultPassword: ""
@@ -57,4 +48,4 @@ environment:
   - name: CAIRN_OWNER
     services: [miner]
     default: ""
-    note: "Your npub. The miner works for you, and only you say in Cairn how it works and for whom else. Empty: it works for nobody."
+    note: "Your public Nostr key (npub). Leave empty to keep the miner idle. Only the owner can change limits and approve other users."

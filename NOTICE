@@ -1,23 +1,50 @@
-bitsperity umbrel community app store
-Copyright 2026 bitsperity
+Bitsperity Community App Store
+Copyright 2026 Bitsperity
 
-Packaging files (umbrel-app-store.yml, every umbrel-app.yml and
-docker-compose.yml, the hooks/ scripts, the JSON config files, README.md)
-are licensed under the Apache License, Version 2.0. See LICENSE.
+The packaging files, hooks, configuration and documentation are licensed under
+the Apache License, Version 2.0. See LICENSE.
 
-Artwork (each app's icon.png and gallery/ images) is licensed under
-Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0),
-https://creativecommons.org/licenses/by-sa/4.0/. Source of the artwork:
-https://github.com/Bitsperitybtc/bitsperity-brand. The licence does not
-grant rights to the names and logos as trademarks.
+The store banner, app icons and gallery images are licensed under Creative
+Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), subject to
+the third-party credits below. The artwork license does not grant trademark
+rights to the names or logos.
+https://creativecommons.org/licenses/by-sa/4.0/
 
-The apps themselves are not part of this repository. Each container image
-carries its own licence; see the app's source repository:
+Wave gallery
 
-  Beacon     https://github.com/Bitsperitybtc/beacon
-             Image based on strfry, GPL-3.0-only.
-  Horizon    https://github.com/Bitsperitybtc/horizon
-  Lunation   https://github.com/Bitsperitybtc/lunation
-  Moonstone  https://github.com/Bitsperitybtc/moonstone
-             (its mailbox relay runs the Beacon image, GPL-3.0-only)
-  Notus      https://github.com/Bitsperitybtc/notus
+Globe | Blue Marble Next Generation, July 2004 with topography and bathymetry.
+Reto Stöckli, NASA Earth Observatory, NASA Goddard Space Flight Center.
+Wave uses two resolutions and applies lighting to a spherical view.
+https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/
+https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+Earth clouds | Solar System Scope 2K, CC BY 4.0. Wave adds this layer, with
+shading, on top of the globe. This attribution also applies to the composite.
+https://www.solarsystemscope.com/textures/
+https://creativecommons.org/licenses/by/4.0/
+
+Place data | Overture Maps Foundation Divisions, release 2026-12-16.0
+© OpenStreetMap contributors. The derived place and name database is
+available under the Open Database License (ODbL) 1.0.
+https://www.openstreetmap.org/copyright
+https://docs.overturemaps.org/attribution/#divisions
+https://opendatacommons.org/licenses/odbl/1-0/
+Divisions also includes geoBoundaries, Esri Community Maps contributors
+and Land Information New Zealand (LINZ) under CC BY 4.0.
+https://www.geoboundaries.org/
+https://communitymaps.arcgis.com/
+https://www.linz.govt.nz/
+https://creativecommons.org/licenses/by/4.0/
+
+Wave selects countries, dependencies, regions and localities, simplifies
+names and identifiers, rounds coordinates and ranks points for display.
+
+Geography | Natural Earth, public domain.
+https://www.naturalearthdata.com/about/terms-of-use/
+
+The source organizations have not endorsed this project.
+
+The applications are distributed separately. Each container image carries
+its own license. Beacon uses strfry under GPL-3.0-only. Moonstone includes
+its own signing relay. Its source is available at
+https://github.com/bitsperity-oss/moonstone
