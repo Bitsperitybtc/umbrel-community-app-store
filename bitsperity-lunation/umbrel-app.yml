@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-lunation
 category: developer
 name: Lunation
-version: "2.72.0"
+version: "2.72.1"
 tagline: The plan as a document you and your agents share
 description: >-
   Lunation is where you and your agents plan, and where you decide. The start
@@ -57,7 +57,7 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  Lunation 2.72.0. With "Only what needs me" on, Sky shows at a glance what asks something of you: what waits for you is bright, the cards above it are quieter and say how many wait below them, like "leads to 2", and the rest stays faint. The number counts the same places as the top bar and the key n. Your plan data stays.
+  Lunation 2.72.1. A merged pull request keeps showing the result of the test run that judged it, also days later and however many changes were merged since. Before, the result could disappear after a busy day or two. Your plan data stays.
   Earlier, in 2.71.2: On a phone, Back closes the place you opened in the Inbox and shows the list; Back from the list leaves the Inbox. A note you typed and did not send is still there when you open the place again. Your plan data stays.
   Earlier, in 2.71.1: Nothing changes in the app since 2.71.0. A new end-to-end test proves that on a tablet, with an object open beside Sky, the select shows the chosen depth in words, and that the buttons beside it are whole. Your plan data stays.
   Earlier, in 2.71.0: A problem, a requirement or a design an agent wrote now waits for you from the moment it is written, also when no Work is below it yet or something above it waits too. So an empty list means nothing new still needs your first look. After this update your list can grow once, by older ones you never agreed to; three or more are one line in the Inbox, where you agree to the ones you tick. What agents may start does not change. Your plan data stays.
