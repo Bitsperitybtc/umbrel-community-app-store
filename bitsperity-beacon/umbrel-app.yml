@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-beacon
 category: social
 name: Beacon
-version: "0.6.0"
+version: "0.7.0"
 tagline: Run a Nostr relay and explore conversations
 description: >-
   Keep a copy of the Nostr events you care about on your Umbrel. Search for a
@@ -23,18 +23,18 @@ description: >-
   Anyone who can reach the relay can read and publish by default. To limit
   publishing, set RELAY_WRITE_PUBKEYS in App Settings. Reading stays open.
 releaseNotes: >-
-  Beacon 0.6.0 keeps selected Nostr events at home while your browser is closed.
-  Set BEACON_OWNER to your npub in Umbrel and open Saving. Choose public keys,
-  event types and relays. Follow signed relay lists to pick up changes
-  automatically.
+  Beacon 0.7.0 clears one relay of everything you published. Sign in and press
+  “My events” on the canvas to select it all, then choose one relay to delete it
+  from. Beacon shows what that relay holds, repeats the request until nothing is
+  left and tells you if the relay kept something.
 
-  Save a reaction, bookmark or collection together with the original events it
-  references. Check the local copies and recover an entry from an earlier list
-  when you have enabled history.
+  Profile, follows and relay list stay unless you tick them. For more than 50
+  events you type the relay’s name first.
 
-  Encrypted inbox copies require the recipient’s approval. They stay separate
-  from the public relay. Automatic saving starts off. Your public events and
-  existing relay settings stay in place.
+  A deletion now stays on the relay you sent it to. Saving keeps your copies at
+  home, and sending events to another relay no longer takes your deletions along.
+  Earlier versions deleted at most 500 events of a kind and left profiles and
+  lists on some relays.
 developer: Bitsperity
 website: https://github.com/Bitsperitybtc/umbrel-community-app-store#beacon
 dependencies: []

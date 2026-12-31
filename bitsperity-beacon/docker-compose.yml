@@ -10,7 +10,7 @@ services:
 
   relay:
     # Multi-arch (linux/amd64 + linux/arm64). Tag only here; the community-store copy adds the digest.
-    image: ghcr.io/bitsperitybtc/beacon:0.6.0@sha256:b7ed8dc07bed128a030d45341b6603503705dc2528e3fc1780bd4a52185f0b15
+    image: ghcr.io/bitsperitybtc/beacon:0.7.0@sha256:3d2c5468e13b7122e1780d5ef4e88b7b6e94e5ca240834235f57f38d10c00333
     user: "1000:1000"
     restart: on-failure
     stop_grace_period: 1m
