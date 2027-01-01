@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-notus
 category: finance
 name: Notus
-version: "4.0.0+registry.1"
+version: "4.0.1"
 tagline: Private · Review research and track paper trades
 description: >-
   Private app. Installation and updates require access to the private Bitsperity registry.
@@ -17,24 +17,20 @@ description: >-
   a prepared database and a dedicated Alpaca paper account. The paper order
   writer is enabled. Spero supplies signed weekly decisions.
 releaseNotes: >-
-  Notus 4.0.0+registry.1 uses the private registry. The image is unchanged.
-  On an authorized Umbrel, use Update to keep your data and settings.
+  Notus 4.0.1 ends false alarms of the book guard. A stop that has just
+  triggered counts as cover while its sell is on the way to the exchange. When
+  nothing is off any more, the guard says so in its thread and settles it.
+  Orders and stops work as before. Nothing to do for this update.
 
 
-  Notus 4.0.0 corrects the direction of exits and prevents duplicate entries
-  while fills or broker replies are pending. Weekly decisions require separate
-  graph and committee signatures. Earlier decisions remain readable.
+  Earlier, in 4.0.0: exits go in the right direction, and nothing is bought
+  twice while fills or broker replies are pending. Weekly decisions require
+  separate graph and committee signatures.
 
 
-  Back up both apps. Leave room to rewrite the price table and indexes. Update
-  Notus first, then Spero 3 before the next weekly run. Keep the same paper
-  account. Check positions, stops and pending orders in Portfolio.
-
-
-  The paper order writer stays on. Leave NOTUS_WEEKLY_BOOK empty to keep the
-  current mode. Select reviewed only after checking a dedicated account. Use
-  the signed rounds API for decisions. Job toggles require an explicit
-  boolean.
+  Coming from 3.x: back up Notus and Spero, leave room to rewrite the price
+  table and indexes, and update Notus first, then Spero 3 before the next
+  weekly run. Keep the same paper account.
 developer: Bitsperity
 website: https://github.com/Bitsperitybtc/umbrel-community-app-store#notus
 dependencies:
