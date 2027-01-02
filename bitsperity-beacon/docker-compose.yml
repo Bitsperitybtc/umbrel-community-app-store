@@ -5,18 +5,17 @@ services:
     environment:
       APP_HOST: bitsperity-beacon_relay_1
       APP_PORT: "7777"
-      # Nostr clients cannot do the Umbrel login; the relay gates writes itself.
-      PROXY_AUTH_ADD: "false"
+      # Nostr clients cannot do the Umbrel login; the relay gates writes itself. Only /claim, where
+      # the Saving page names the owner once, asks for it.
+      PROXY_AUTH_WHITELIST: "*"
+      PROXY_AUTH_BLACKLIST: "/claim"
 
   relay:
-    # Multi-arch (linux/amd64 + linux/arm64). Tag only here; the community-store copy adds the digest.
-    image: ghcr.io/bitsperitybtc/beacon:0.7.0@sha256:3d2c5468e13b7122e1780d5ef4e88b7b6e94e5ca240834235f57f38d10c00333
+    image: ghcr.io/bitsperitybtc/beacon:0.7.1@sha256:d0cc0a5501e44aa16d95c20cd92a9ed5244b0ac6aec5115b6e174f3457935f82
     user: "1000:1000"
     restart: on-failure
     stop_grace_period: 1m
     init: true
-    # NIP-11 info document from the relay port, with the busybox wget and the
-    # jq that are in the image (no curl). CI runs this exact command.
     healthcheck:
       test: ["CMD-SHELL", "wget -q -T 5 -O - --header 'Accept: application/nostr+json' http://127.0.0.1:7777/ | jq -e .supported_nips >/dev/null"]
       interval: 30s
@@ -28,5 +27,6 @@ services:
     environment:
       RELAY_WRITE_PUBKEYS: ""
       BEACON_OWNER: ""
-      # The browser app on the same port. Unset (Moonstone's mailbox) means relay only.
+      # umbreld's app gateway. /claim answers only that address, so the Umbrel login applies.
+      BEACON_GATEWAY: "10.21.0.1"
       BEACON_UI: "on"

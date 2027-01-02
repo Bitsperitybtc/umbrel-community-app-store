@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-beacon
 category: social
 name: Beacon
-version: "0.7.0"
+version: "0.7.1"
 tagline: Run a Nostr relay and explore conversations
 description: >-
   Keep a copy of the Nostr events you care about on your Umbrel. Search for a
@@ -15,26 +15,17 @@ description: >-
   recommend Moonstone. You can also use a NIP-07 browser signer.
 
 
-  To save selected events automatically, set BEACON_OWNER to your npub and
-  choose which keys and relays to follow in Saving. Encrypted inbox copies
+  To save selected events automatically, sign in under Saving and choose which
+  keys and relays to follow. Encrypted inbox copies
   require the recipient’s approval.
 
 
   Anyone who can reach the relay can read and publish by default. To limit
   publishing, set RELAY_WRITE_PUBKEYS in App Settings. Reading stays open.
 releaseNotes: >-
-  Beacon 0.7.0 clears one relay of everything you published. Sign in and press
-  “My events” on the canvas to select it all, then choose one relay to delete it
-  from. Beacon shows what that relay holds, repeats the request until nothing is
-  left and tells you if the relay kept something.
-
-  Profile, follows and relay list stay unless you tick them. For more than 50
-  events you type the relay’s name first.
-
-  A deletion now stays on the relay you sent it to. Saving keeps your copies at
-  home, and sending events to another relay no longer takes your deletions along.
-  Earlier versions deleted at most 500 events of a kind and left profiles and
-  lists on some relays.
+  Beacon 0.7.1 is easier to read. The shortcut on the “Run” button of the query
+  editor has full contrast in the light theme, and the field for the Moonstone
+  address in the sign-in dialog has a border you can see.
 developer: Bitsperity
 website: https://github.com/Bitsperitybtc/umbrel-community-app-store#beacon
 dependencies: []
@@ -57,7 +48,7 @@ environment:
     services:
       - relay
     default: ""
-    note: "One public key (npub or hex) to manage automatic saving. Sign in with this key in Beacon. Leave empty to turn automatic saving off. Never enter a secret key."
+    note: "Optional. You name the account under Saving in Beacon. A public key here (npub or hex) replaces it. Never enter a secret key."
   - name: RELAY_WRITE_PUBKEYS
     services:
       - relay
