@@ -11,7 +11,7 @@ services:
       PROXY_AUTH_BLACKLIST: "/claim"
 
   relay:
-    image: ghcr.io/bitsperitybtc/beacon:0.7.1@sha256:d0cc0a5501e44aa16d95c20cd92a9ed5244b0ac6aec5115b6e174f3457935f82
+    image: ghcr.io/bitsperitybtc/beacon:0.7.2@sha256:5e1bc7276624795070b3127dbe69a41bd8c307e69195a26941a748eb00adf331
     user: "1000:1000"
     restart: on-failure
     stop_grace_period: 1m

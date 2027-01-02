@@ -2,7 +2,7 @@ manifestVersion: 1
 id: bitsperity-beacon
 category: social
 name: Beacon
-version: "0.7.1"
+version: "0.7.2"
 tagline: Run a Nostr relay and explore conversations
 description: >-
   Keep a copy of the Nostr events you care about on your Umbrel. Search for a
@@ -23,9 +23,10 @@ description: >-
   Anyone who can reach the relay can read and publish by default. To limit
   publishing, set RELAY_WRITE_PUBKEYS in App Settings. Reading stays open.
 releaseNotes: >-
-  Beacon 0.7.1 is easier to read. The shortcut on the “Run” button of the query
-  editor has full contrast in the light theme, and the field for the Moonstone
-  address in the sign-in dialog has a border you can see.
+  Beacon 0.7.2 reads every message a client sends and passes on to the relay
+  exactly what it read, however the message is written. Binary messages and
+  messages that are not valid JSON get a notice that says so and go no further.
+  Nostr clients send text, so nothing changes for them.
 developer: Bitsperity
 website: https://github.com/Bitsperitybtc/umbrel-community-app-store#beacon
 dependencies: []
